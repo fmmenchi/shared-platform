@@ -1,0 +1,32 @@
+{
+  "name": "@fmmenchi/prettier-config",
+  "version": "0.0.1",
+  "description": "The Prettier options shared by every fmmenchi repository.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmmenchi/shared-platform.git",
+    "directory": "packages/tools/prettier-config"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src",
+    "!**/*.spec.js"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.js"
+  },
+  "nx": {
+    "tags": [
+      "scope:tools",
+      "type:util"
+    ]
+  },
+  "peerDependencies": {
+    "prettier": "^3.0.0"
+  }
+}
