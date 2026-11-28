@@ -88,6 +88,13 @@ to "fix" what it cannot parse would silently break the ramp, which is exactly ho
 that). A consumer on an aggressive CSS pipeline should check its output, not
 assume it.
 
+> **Update (2026-11-28).** The docs site no longer goes through `postcss-calc`: it minifies with
+> Lightning CSS (`future.faster.lightningCssMinimizer` in `docusaurus.config.ts`), which parses
+> relative colour. The 189 warnings are gone and the output still has its 191 `oklch(from …)`,
+> differing only in a dropped leading zero. Lightning CSS is also the minifier that downlevelled
+> `:dir()` in the UI build; here it targets the workspace Baseline `browserslist`, and nothing in
+> the site's CSS was downlevelled. The advice to consumers above stands: cssnano still warns.
+
 **Relative colour is not gracefully degradable**, and that is what makes this a waiver rather than an
 enhancement. Where it is unsupported the declaration is invalid at computed-value time, the `var()`
 chain does not resolve, and components lose their colour outright — there is no "degraded" state.

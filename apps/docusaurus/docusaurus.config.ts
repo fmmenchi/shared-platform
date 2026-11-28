@@ -13,6 +13,10 @@ const config: Config = {
   favicon: 'img/favicon.svg',
   // Every in-site link must resolve — a broken cross-package link fails the build.
   onBrokenLinks: 'throw',
+  // Lightning CSS, not the default cssnano: cssnano's postcss-calc cannot parse the channel
+  // keywords of the tokens' relative colours (`calc(l + 0.4)`, ADR-0032) and logs a
+  // warning per ramp step. Only the CSS minimizer: the rest of `faster` is a bundler swap.
+  future: { faster: { lightningCssMinimizer: true } },
   markdown: {
     // .md stays CommonMark (docs prose with <placeholders> and {braces} must
     // not be parsed as JSX); .mdx opts into MDX explicitly.
