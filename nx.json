@@ -134,6 +134,7 @@
         "{workspaceRoot}/eslint.config.mjs",
         "{workspaceRoot}/eslint.baseline.mjs",
         "{workspaceRoot}/eslint.react.mjs",
+        "{workspaceRoot}/packages/tools/eslint-config/src/**/*",
         "{workspaceRoot}/tools/eslint/**/*",
         "{workspaceRoot}/tools/eslint-rules/**/*"
       ]

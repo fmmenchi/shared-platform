@@ -80,7 +80,7 @@ allowBuilds:
 # Refuse the install, rather than warn, on a Node outside the root `engines` range (.nvmrc).
 engineStrict: true
 # eslint-plugin-react and -jsx-a11y have no release declaring eslint 10. They run on it through
-# `@eslint/compat` (eslint.react.mjs), so the unmet peer is expected. Scoped to these two, and
+# `@eslint/compat` (packages/tools/eslint-config), so the unmet peer is expected. Scoped to these two, and
 # retired with that adapter — see docs/known-issues.
 peerDependencyRules:
   allowedVersions:

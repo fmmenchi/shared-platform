@@ -14,7 +14,7 @@ exception is the internal docs site under `apps/` (see the `apps/` row). Human r
 | `client/`  | browser                         | `client`, `shared`  | design system (tokens + ui), analytics client          |
 | `server/`  | Node                            | `server`, `shared`  | data access, security, MCP                             |
 | `plugins/` | Nx, dev-time                    | `plugins`, `shared` | Nx plugins (generators, executors)                     |
-| `tools/`   | Node, dev/ops-time              | `tools`, `shared`   | scripts                                                |
+| `tools/`   | Node, dev/ops-time              | `tools`, `shared`   | shared lint and format configs (ADR-0037)              |
 | `apps/`    | the docs site (dev-time)        | any layer           | Docusaurus site (`@fmmenchi/docs`) — **not published** |
 
 No runtime scope depends on `plugins`/`tools`; nothing depends on `apps/`. `apps/` is **excluded

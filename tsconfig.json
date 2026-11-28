@@ -59,6 +59,15 @@
     },
     {
       "path": "./packages/server/email"
+    },
+    {
+      "path": "./packages/tools/eslint-config"
+    },
+    {
+      "path": "./packages/tools/stylelint-config"
+    },
+    {
+      "path": "./packages/tools/prettier-config"
     }
   ],
   "compilerOptions": {}

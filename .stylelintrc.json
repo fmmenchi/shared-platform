@@ -1,45 +1,14 @@
 {
-  "extends": ["stylelint-config-recommended"],
+  "extends": ["@fmmenchi/stylelint-config"],
   "plugins": [
-    "stylelint-declaration-strict-value",
     "./tools/stylelint/no-tailwind-arbitrary.cjs",
     "./tools/stylelint/no-unresolvable-var.cjs"
   ],
-  "rules": {
-    "at-rule-no-unknown": [
-      true,
-      {
-        "ignoreAtRules": [
-          "tailwind",
-          "apply",
-          "layer",
-          "config",
-          "theme",
-          "screen",
-          "variants",
-          "responsive",
-          "reference",
-          "custom-variant",
-          "plugin",
-          "utility",
-          "variant",
-          "source"
-        ]
-      }
-    ],
-    "at-rule-prelude-no-invalid": [
-      true,
-      {
-        "ignoreAtRules": ["apply"]
-      }
-    ],
-    "import-notation": null
-  },
   "overrides": [
     {
       "files": ["packages/client/ui/src/**/*.module.css"],
+      "extends": ["@fmmenchi/stylelint-config/tokens"],
       "rules": {
-        "color-no-hex": true,
         "function-disallowed-list": [
           [
             "rgb",
@@ -54,43 +23,7 @@
             "color"
           ],
           {
-            "message": "Use a semantic colour token var(--fm-color-\u2026), not a raw colour function"
-          }
-        ],
-        "scale-unlimited/declaration-strict-value": [
-          [
-            "/color$/",
-            "fill",
-            "stroke",
-            "font-family",
-            "font-size",
-            "font-weight"
-          ],
-          {
-            "ignoreValues": [
-              "transparent",
-              "currentColor",
-              "inherit",
-              "initial",
-              "unset",
-              "none",
-              "ButtonText",
-              "GrayText",
-              "Highlight",
-              "HighlightText",
-              "Canvas",
-              "CanvasText"
-            ],
-            "ignoreFunctions": true,
-            "message": "Use a semantic design token (var(--fm-color-\u2026) / var(--fm-font-\u2026)), not a hardcoded value"
-          }
-        ],
-        "declaration-property-value-disallowed-list": [
-          {
-            "/^(transition|animation)/": ["/[0-9]+m?s/", "/cubic-bezier/"]
-          },
-          {
-            "message": "Motion: no raw durations (ms/s) or curves (cubic-bezier). Use the tokens var(--fm-duration-*) / var(--fm-ease-*) or the transition/animation utilities. See @fmmenchi/tokens"
+            "message": "Use a semantic colour token var(--fm-color-…), not a raw colour function"
           }
         ],
         "fmmenchi/no-tailwind-arbitrary": true,
