@@ -126,6 +126,18 @@
     }
   },
   "targetDefaults": {
+    "lint": {
+      "//": "The inferred inputs name only `eslint.config.mjs` and `eslint` itself, so an edit to a SHARED config or rule it imports, or a plugin bump, was served a cached result. No `externalDependencies` here on purpose: without the key every dependency is hashed.",
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/eslint.baseline.mjs",
+        "{workspaceRoot}/eslint.react.mjs",
+        "{workspaceRoot}/tools/eslint/**/*",
+        "{workspaceRoot}/tools/eslint-rules/**/*"
+      ]
+    },
     "test": {
       "dependsOn": ["^build"]
     },

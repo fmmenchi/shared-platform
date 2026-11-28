@@ -205,11 +205,7 @@ function FormikSetter() {
   const { setFieldValue, values } = useFormikContext<{ city: string }>();
   return (
     <>
-      <button
-        type="button"
-        onClick={() => void setFieldValue('city', '1')}
-        // eslint-disable-next-line react/jsx-no-literals -- a test fixture's label
-      >
+      <button type="button" onClick={() => void setFieldValue('city', '1')}>
         Da fuori
       </button>
       <output data-testid="held">{values.city}</output>

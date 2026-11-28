@@ -9,7 +9,7 @@ it before upgrading a dependency or diagnosing an odd build/CI failure, and **ad
 
 - **`typescript`** — Nx needs the programmatic compiler API that TS 7 dropped;
 - **`@babel/*`** — `@nx/js` hard-pins `@babel/core@7`, so Babel-8 presets break the Storybook build;
-- **`eslint`** — `eslint-plugin-react`/`jsx-a11y` peer-cap at eslint 9 (Nx 24.1 adopts 10 by dropping their rules);
+- **`eslint`** — moves with `nx migrate`; on 10 the React and a11y plugins run through `eslint.react.mjs`, which React projects spread instead of Nx's preset;
 
 are blocked and **ignored in Dependabot** (`.github/dependabot.yml`). The ledger also tracks the
 **Baseline exceptions in flight** (ADR-0010 — currently `@starting-style` approved for the Dialog,

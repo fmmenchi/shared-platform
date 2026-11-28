@@ -165,6 +165,7 @@ const run = (cmd: string[], cwd: string, env: Record<string, string> = {}) => {
     const e = error as { stdout?: string; stderr?: string; message: string };
     throw new Error(
       `command failed: node ${cmd.join(' ')}\n--- stdout\n${e.stdout ?? ''}\n--- stderr\n${e.stderr ?? ''}`,
+      { cause: error },
     );
   }
 };

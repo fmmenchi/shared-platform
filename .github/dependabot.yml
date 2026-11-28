@@ -34,9 +34,8 @@ updates:
       - dependency-name: '@babel/*'
         update-types:
           - version-update:semver-major
-      # ESLint 10 changed the rule-context API; eslint-plugin-react/jsx-a11y/import still peer-cap
-      # at eslint 9 (even on their latest) and break under 10. Moves when those plugins ship eslint-10
-      # support. See docs/known-issues.
+      # ESLint majors move with Nx (nx migrate), which adapts the configs and plugins with them.
+      # See docs/known-issues.
       - dependency-name: eslint
         update-types:
           - version-update:semver-major

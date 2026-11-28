@@ -77,6 +77,7 @@ function readExportedTheme(from: string, validate: boolean): RoleDeclaration[] {
   } catch (error) {
     throw new Error(
       `Could not read a theme from ${path}: ${(error as Error).message}`,
+      { cause: error },
     );
   }
 
