@@ -142,8 +142,8 @@ const shouldStage = shouldCommit || nxReleaseConfig.git.stageChanges;
 // inherits the consumer's top-level `push` — so with `git.push: true` this step pushes right
 // after staging the version bumps, before anything has been committed or tagged. Caught in a
 // rehearsal, twice: once by the code this file replaced, and again here the day its `gitPush:
-// false` was dropped on the way over. nx's own top-level command has the same gap; it just
-// does not show on a config that leaves `push` unset.
+// false` was dropped on the way over. nx's own top-level command had the same gap until
+// nx 24.1; the subcommand called here still has the fallback.
 const { workspaceVersion, projectsVersionData, releaseGraph } =
   await releaseVersion({
     dryRun,
