@@ -1,3 +1,13 @@
+## 0.0.24 (2026-11-29)
+
+### 🚀 Features
+
+- **nx-docusaurus:** declare a scaffolded site's browserslist when none is inherited ([9112420](https://github.com/fmmenchi/shared-platform/commit/9112420))
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.23 (2026-11-29)
 
 ### 🚀 Features
