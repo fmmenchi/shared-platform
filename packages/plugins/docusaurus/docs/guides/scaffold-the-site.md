@@ -32,7 +32,8 @@ as `doc:<category>` tags.
 
 Under `apps/docs/` (for `name: docs`):
 
-- **`docusaurus.config.ts`** — `path: 'docs'`, `routeBasePath: '/'`, and `onBrokenLinks: 'throw'`.
+- **`docusaurus.config.ts`** — `path: 'docs'`, `routeBasePath: '/'`, `onBrokenLinks: 'throw'`, and
+  Lightning CSS as the CSS minifier.
 - **`package.json`** — `private: true`, tagged `scope:app`, `type:site`, with Docusaurus 3 + React
   19 deps and the Nx targets below.
 - **`docs/index.md`** — the workspace landing page (`slug: /`).
@@ -45,6 +46,14 @@ Under `apps/docs/` (for `name: docs`):
 
 The generator also appends `build` and `.docusaurus` paths to the workspace `.prettierignore` if one
 exists.
+
+:::note[A site scaffolded by an earlier version]
+
+The generator runs once, so upgrading the plugin does not change an existing site. To switch one, add
+`@docusaurus/faster` as a dev dependency (same version as `@docusaurus/core`) and
+`future: { faster: { lightningCssMinimizer: true } }` to `docusaurus.config.ts`.
+
+:::
 
 ## Step 2: Understand the wired targets
 

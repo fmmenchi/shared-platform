@@ -39,7 +39,7 @@ Full reference: [`docs/reference`](./docs/reference/index.md). Design: ADR-0004 
   project (so its docs land in that sidebar group).
 - **generator `site`** — scaffolds the aggregating site under `apps/<name>` (default `docs`;
   `scope:app`, `type:site`, `private: true`) with `docusaurus.config` (`path: 'docs'`,
-  `onBrokenLinks: 'throw'`), a co-located `docs/` (landing page + one `<category>/_category_.json`
+  `onBrokenLinks: 'throw'`, the Lightning CSS minifier via `@docusaurus/faster`), a co-located `docs/` (landing page + one `<category>/_category_.json`
   marker per `--categories` entry, default `libraries,plugins`), `sidebars.ts`, `src/css/custom.css`,
   and a `.gitignore` for the manifest.
 

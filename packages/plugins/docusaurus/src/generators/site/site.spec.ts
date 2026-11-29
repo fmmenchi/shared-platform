@@ -51,6 +51,23 @@ describe('site generator', () => {
     expect(pkg.dependencies['@fmmenchi/nx-docusaurus']).toBe('workspace:*');
   });
 
+  it('minifies with Lightning CSS', async () => {
+    await siteGenerator(tree, { name: 'docs' });
+    const config = tree.read(
+      'apps/docs/docusaurus.config.ts',
+      'utf-8',
+    ) as string;
+    const pkg = JSON.parse(
+      tree.read('apps/docs/package.json', 'utf-8') as string,
+    );
+
+    expect(config).toContain('lightningCssMinimizer: true');
+    // Docusaurus throws without the package.
+    expect(pkg.devDependencies['@docusaurus/faster']).toBe(
+      pkg.dependencies['@docusaurus/core'],
+    );
+  });
+
   it('scaffolds a landing page and the Libraries/Plugins category markers', async () => {
     await siteGenerator(tree, { name: 'docs', title: 'my-repo' });
 
