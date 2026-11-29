@@ -1,6 +1,22 @@
-import { formatFiles, generateFiles, type Tree } from '@nx/devkit';
+import {
+  formatFiles,
+  generateFiles,
+  readJson,
+  updateJson,
+  type Tree,
+} from '@nx/devkit';
 import * as path from 'path';
 import type { SiteGeneratorSchema } from './schema';
+
+/** Whether the workspace root already says which browsers to compile for. */
+function rootDeclaresBrowserslist(tree: Tree) {
+  return (
+    tree.exists('.browserslistrc') ||
+    tree.exists('browserslist') ||
+    (tree.exists('package.json') &&
+      readJson(tree, 'package.json').browserslist !== undefined)
+  );
+}
 
 /**
  * Scaffolds a single-instance Docusaurus site that AGGREGATES per-package docs.
@@ -23,6 +39,16 @@ export async function siteGenerator(tree: Tree, options: SiteGeneratorSchema) {
     repoUrl: options.repoUrl ?? 'https://github.com',
     directory,
   });
+
+  // Without targets Docusaurus compiles the CSS for browserslist's defaults, which
+  // flattens `oklch()` tokens to hex and rewrites `:dir()`. The nearest declaration
+  // wins, so the site only declares one when there is none to inherit.
+  if (!rootDeclaresBrowserslist(tree)) {
+    updateJson(tree, path.join(directory, 'package.json'), (pkg) => ({
+      ...pkg,
+      browserslist: ['baseline widely available'],
+    }));
+  }
 
   // One sidebar-group marker per docs category — these mirror the `doc:<category>`
   // tags packages carry (see the project-doc generator). Positioned high so the

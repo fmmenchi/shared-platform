@@ -68,6 +68,27 @@ describe('site generator', () => {
     );
   });
 
+  it('declares the browsers it compiles for when the workspace does not', async () => {
+    await siteGenerator(tree, { name: 'docs' });
+    const pkg = JSON.parse(
+      tree.read('apps/docs/package.json', 'utf-8') as string,
+    );
+    expect(pkg.browserslist).toEqual(['baseline widely available']);
+  });
+
+  it.each([
+    ['package.json', JSON.stringify({ browserslist: ['last 1 version'] })],
+    ['.browserslistrc', 'last 1 version'],
+    ['browserslist', 'last 1 version'],
+  ])('inherits the browsers the workspace declares in %s', async (f, text) => {
+    tree.write(f, text);
+    await siteGenerator(tree, { name: 'docs' });
+    const pkg = JSON.parse(
+      tree.read('apps/docs/package.json', 'utf-8') as string,
+    );
+    expect(pkg.browserslist).toBeUndefined();
+  });
+
   it('scaffolds a landing page and the Libraries/Plugins category markers', async () => {
     await siteGenerator(tree, { name: 'docs', title: 'my-repo' });
 
