@@ -95,10 +95,9 @@ releaseGraph }` and nothing else: it computes the tags and the rendered notes in
   is committed or tagged. Caught in a rehearsal twice, the second time on the day it was dropped
   while moving the git operations into this script. Rehearse with `RELEASE_VERBOSE=true` and read
   the `git` commands: that is the only way this one is visible.
-  **`nx release` itself still has this defect** — measured, on `git: { push: true }` with no hosted
-  release configured: `nx release` runs `add → push → commit → tag` where this script runs
-  `add → commit → tag → push`. It is the one place the two deliberately differ, and the contract
-  test pins BOTH sequences so that a fix upstream shows up as a red test rather than a surprise.
+  `nx release` itself had this defect until nx 24.1 (`add → push → commit → tag`); the contract
+  test pinned that divergence, went red on the upgrade as intended, and now holds both to
+  `add → commit → tag → push`. The `releaseVersion` subcommand called here keeps the fallback.
 - **The contract test is what covers the ORDER.** Composing nx's subcommands means owning the
   sequence, and no type covers a sequence. `contract` builds throwaway nx workspaces and compares
   the git commands this script would run against the ones `nx release` would. It is verified to

@@ -34,8 +34,10 @@ is not a function`), along with every other tool that reads the API.
 
 - `nx.json` lists **both** packages in the `typecheck` `externalDependencies`: without
   `@typescript/native` there, a compiler bump would not invalidate the cache.
-- An existing checkout can keep **stale `tsc` shims** under a package's `node_modules/.bin`, so
-  that package silently type-checks on 6.0. A clean install has none. Check with
+- An existing checkout can hold **`tsc` shims pointing at 6.0** under a package's
+  `node_modules/.bin`, so that package silently type-checks on 6.0. They are left over from before
+  the migration, and an **incremental** `pnpm install` can also create them: seen in the four plugin
+  packages while upgrading Nx to 24.1. A clean install has none, so CI is unaffected. Check with
   `pnpm --dir packages/plugins/trivy exec tsc --version`; if it says 6, delete the `node_modules`
   folders and reinstall.
 - typescript-eslint 8.74 declares an optional peer on a 7.1 build of `@typescript/native`, so
@@ -71,42 +73,40 @@ untested against Nx's declared range and could break the build — don't.
 
 **What unblocks it.** Nx moving its Babel toolchain to 8, adopted via `nx migrate`.
 
-## ESLint 10 costs the `react/` and `jsx-a11y/` rules
+## ESLint 10 runs `eslint-plugin-react` and `jsx-a11y` through an adapter
 
-**Status:** adoptable with a rule loss · **Since:** 2026-07, updated 2026-11 · **Applies to:** `eslint` major 10 ·
+**Status:** workaround in place · **Since:** 2026-07, adopted 2026-11 · **Applies to:** `eslint` 10 ·
 **Tracking:** [jsx-eslint/eslint-plugin-react#4022](https://github.com/jsx-eslint/eslint-plugin-react/pull/4022),
 [jsx-eslint/eslint-plugin-jsx-a11y#1081](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081)
 
-ESLint 10 changed the rule-context API (it removed `context.getFilename()`, for one). `eslint-plugin-react`,
-`eslint-plugin-jsx-a11y` and `eslint-plugin-import` still use the old API and declare an `eslint` peer of
-**`≤ 9`**, and no release of theirs supports 10. Loading them under 10 breaks lint:
+ESLint 10 changed the rule-context API (it removed `context.getFilename()`, for one). No release of
+`eslint-plugin-react` or `eslint-plugin-jsx-a11y` supports it, and loading them as they are breaks lint:
 
 ```
 TypeError: Error while loading rule 'react/no-direct-mutation-state':
   contextOrFilename.getFilename is not a function
 ```
 
-**Nx 24.1 made 10 adoptable.** `nx migrate` to 24.1 moves eslint 9 to 10, and its
-`update-24-1-0-migrate-to-eslint-v10` migration:
+Nx's answer is to drop them: its eslint-v10 migration removes both packages, and
+`@nx/eslint-plugin`'s `flat/react` stops applying their rules on 10 (and all but two `react-hooks`
+rules). A design system cannot give up those a11y and React rules.
 
-- replaces `eslint-plugin-import` with its maintained fork `eslint-plugin-import-x`;
-- **removes** `eslint-plugin-react` and `eslint-plugin-jsx-a11y`, without a replacement;
-- on ESLint 10, `@nx/eslint-plugin`'s `flat/react` preset then stops applying their rules
-  (`isEslint10OrLater` in `flat-configs/react-jsx.js`). It also trims `react-hooks` to
-  `rules-of-hooks` and `exhaustive-deps`, even on react-hooks 7.
+**What we do today.** The root `eslint.react.mjs` is the React lint set: Nx's `flat/react`, then both
+plugins wrapped in `fixupPluginRules` from [`@eslint/compat`](https://github.com/eslint/rewrite),
+which gives them the removed methods back, with the same rules Nx applies below 10, plus the React
+Compiler rules. Every project that renders JSX spreads it **instead of**
+`nx.configs['flat/react']`; one that spreads the Nx preset alone lints without these rules, silently.
 
-To keep the React Compiler rules, spread `reactHooks.configs.flat.recommended` (the plugin's own default)
-after `flat/react`. Otherwise they go silent. The `react/` and `jsx-a11y/` rules (all `warn` in the Nx
-preset) have no maintained equivalent. Forks exist (`eslint-plugin-jsx-a11y-x`, `@eslint-react`), but
-jsx-a11y-x is pre-1.0. Runtime axe checks keep gating a11y, but only on markup a story or a test renders.
+- Measured when adopting: no rule enabled on ESLint 9 is missing on 10, and a fixture violating the
+  32 `react/` and `jsx-a11y/` rules reports the same lines, rules and messages on 9.39.5 and 10.16.0.
+- `pnpm-workspace.yaml` allows the unmet `eslint` peer for these two plugins only.
+- `eslint-plugin-import` was replaced by its maintained fork, `eslint-plugin-import-x`.
+- A later `nx migrate` may offer to remove the two plugins again: decline.
 
-**Where we are.** This repo stays on **9.x**, and Dependabot **ignores `eslint` major bumps**
-(`.github/dependabot.yml`). andes-routes took 10 through Nx 24.1 (fmmenchi/andes-routes#364), restored
-`react-hooks`, and tracks the rule loss in fmmenchi/andes-routes#366.
-
-**What unblocks it fully.** `eslint-plugin-react` and `eslint-plugin-jsx-a11y` releasing with `^10` in their
-`eslint` peer (the PRs above), and the Nx preset applying them again on 10. Check with
-`npm view eslint-plugin-react peerDependencies.eslint`.
+**What retires it.** Both plugins releasing with `^10` in their `eslint` peer (the PRs above): drop the
+`fixupPluginRules` wrapper, `@eslint/compat` and the peer allowance, and use the Nx preset again if it
+applies them on 10. Check with `npm view eslint-plugin-react peerDependencies.eslint`. Dependabot keeps
+**ignoring `eslint` major bumps** (`.github/dependabot.yml`): they move with `nx migrate`.
 
 ## A stale Docusaurus cache reports false broken links
 

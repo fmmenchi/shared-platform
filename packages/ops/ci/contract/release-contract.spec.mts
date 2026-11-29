@@ -165,6 +165,7 @@ const run = (cmd: string[], cwd: string, env: Record<string, string> = {}) => {
     const e = error as { stdout?: string; stderr?: string; message: string };
     throw new Error(
       `command failed: node ${cmd.join(' ')}\n--- stdout\n${e.stdout ?? ''}\n--- stderr\n${e.stderr ?? ''}`,
+      { cause: error },
     );
   }
 };
@@ -234,26 +235,13 @@ describe('fmmenchi-release agrees with `nx release`', () => {
     expect(mine.some((c) => c.includes('CHANGELOG.md'))).toBe(true);
   });
 
-  // THE ONE DIVERGENCE, pinned deliberately — and it is the one place this script is RIGHT and
-  // `nx release` is wrong. Measured, on `git: { push: true }` with no hosted release configured:
-  //
-  //   ours:       add → commit → tag → push
-  //   nx release: add → push → commit → tag
-  //
-  // nx's top-level command never passes `gitPush: false` to its version step, so that step falls
-  // back to the resolved `release.version.git.push`, which INHERITS the consumer's top-level
-  // `push`. It therefore pushes right after staging the bumps — before the release commit exists
-  // and before anything is tagged, so `--follow-tags` carries nothing and the trunk receives a push
-  // that describes no release. Its own later push (which it decides from "does a changelog ask for
-  // a hosted release?", never from `git.push`) does not happen here at all.
-  //
-  // This script had the identical defect for exactly as long as it took to run one verbose
-  // rehearsal, which is what `RELEASE_VERBOSE` and this test exist for. The fix is the explicit
-  // `gitPush: false` on the version step.
-  //
-  // If nx ever fixes it upstream, this test goes red, and the exception gets deleted rather than
-  // outliving the reason for it.
-  it('pushes ONCE and LAST, where nx release pushes before it has committed', () => {
+  // THE PUSH, the one operation whose place in the order has already been got wrong, twice here
+  // and once upstream. The version step falls back to the resolved `release.version.git.push`,
+  // which INHERITS the consumer's top-level `push`: not told `gitPush: false`, it pushes right
+  // after staging the bumps — before the release commit exists and before anything is tagged, so
+  // `--follow-tags` carries nothing. `nx release` did exactly that until nx 24.1, and this
+  // scenario pinned the divergence; it agrees now, so both are held to the one order.
+  it('pushes ONCE and LAST, as nx release does', () => {
     const dir = makeFixture({
       projectsRelationship: 'independent',
       releaseTag: { pattern: '{projectName}@{version}' },
@@ -265,23 +253,14 @@ describe('fmmenchi-release agrees with `nx release`', () => {
     });
 
     const mine = ours(dir);
-    const nx = theirs(dir);
-    const verb = (commands: string[]) =>
-      commands.map((c) => c.split(' ').slice(0, 2).join(' '));
-
-    expect(verb(mine)).toEqual([
+    expect(mine).toEqual(theirs(dir));
+    // Equal is not enough: both pushing early would compare equal too.
+    expect(mine.map((c) => c.split(' ').slice(0, 2).join(' '))).toEqual([
       'git add',
       'git commit',
       'git tag',
       'git push',
     ]);
-
-    // Documenting nx, not endorsing it: the push lands second, before the commit.
-    expect(verb(nx)).toEqual(['git add', 'git push', 'git commit', 'git tag']);
-
-    // Whatever the order, the operations themselves must still match one for one.
-    const sorted = (commands: string[]) => [...commands].sort();
-    expect(sorted(mine)).toEqual(sorted(nx));
   });
 
   // A FIXED GROUP: one tag for the whole set, one record per project. The record is right to

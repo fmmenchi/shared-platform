@@ -1,8 +1,8 @@
-import nx from '@nx/eslint-plugin';
 import baseConfig from '../../eslint.config.mjs';
+import reactConfig from '../../eslint.react.mjs';
 
 export default [
-  ...nx.configs['flat/react'],
+  ...reactConfig,
   ...baseConfig,
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
