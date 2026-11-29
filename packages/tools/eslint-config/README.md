@@ -40,3 +40,6 @@ matters: on ESLint 10 the Nx preset trims `react-hooks` to two rules, and the la
 ## Releasing a change
 
 A rule that can turn a consumer's CI red is a breaking change, or lands as `warn` first.
+
+The [package page](./docs/index.md) has the full reference. Decision:
+[ADR-0037](../../../apps/docusaurus/docs/adr/0037-shared-lint-and-format-configs.md).

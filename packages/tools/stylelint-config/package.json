@@ -24,7 +24,8 @@
   "nx": {
     "tags": [
       "scope:tools",
-      "type:util"
+      "type:util",
+      "doc:tools"
     ]
   },
   "dependencies": {

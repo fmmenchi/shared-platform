@@ -28,3 +28,6 @@ The repository names the files: the stylesheet that defines the tokens has to br
 
 `stylelint` is a peer. Remove `stylelint-config-recommended` and `stylelint-declaration-strict-value`
 from the manifest: they come with this package.
+
+The [package page](./docs/index.md) has the full reference. Decision:
+[ADR-0037](../../../apps/docusaurus/docs/adr/0037-shared-lint-and-format-configs.md).
