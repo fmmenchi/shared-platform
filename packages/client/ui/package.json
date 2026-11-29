@@ -732,7 +732,8 @@
         "cache": true,
         "inputs": [
           "default",
-          "{workspaceRoot}/.stylelintrc.json"
+          "{workspaceRoot}/.stylelintrc.json",
+          "{workspaceRoot}/packages/tools/stylelint-config/src/**/*"
         ],
         "options": {
           "command": "stylelint \"{projectRoot}/src/**/*.module.css\""

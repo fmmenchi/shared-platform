@@ -91,11 +91,12 @@ Nx's answer is to drop them: its eslint-v10 migration removes both packages, and
 `@nx/eslint-plugin`'s `flat/react` stops applying their rules on 10 (and all but two `react-hooks`
 rules). A design system cannot give up those a11y and React rules.
 
-**What we do today.** The root `eslint.react.mjs` is the React lint set: Nx's `flat/react`, then both
-plugins wrapped in `fixupPluginRules` from [`@eslint/compat`](https://github.com/eslint/rewrite),
+**What we do today.** [`@fmmenchi/eslint-config/react`](./adr/0037-shared-lint-and-format-configs.md)
+wraps both plugins in `fixupPluginRules` from [`@eslint/compat`](https://github.com/eslint/rewrite),
 which gives them the removed methods back, with the same rules Nx applies below 10, plus the React
-Compiler rules. Every project that renders JSX spreads it **instead of**
-`nx.configs['flat/react']`; one that spreads the Nx preset alone lints without these rules, silently.
+Compiler rules. The root `eslint.react.mjs` composes it after Nx's `flat/react`, and every project
+that renders JSX spreads that file **instead of** `nx.configs['flat/react']`; one that spreads the Nx
+preset alone lints without these rules, silently.
 
 - Measured when adopting: no rule enabled on ESLint 9 is missing on 10, and a fixture violating the
   32 `react/` and `jsx-a11y/` rules reports the same lines, rules and messages on 9.39.5 and 10.16.0.

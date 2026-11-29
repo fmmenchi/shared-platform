@@ -1,0 +1,38 @@
+{
+  "name": "@fmmenchi/stylelint-config",
+  "version": "0.0.1",
+  "description": "Stylelint configs shared by every fmmenchi repository: the Tailwind at-rules, and the token rules for component styles.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmmenchi/shared-platform.git",
+    "directory": "packages/tools/stylelint-config"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src",
+    "!**/*.spec.js"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.js",
+    "./tokens": "./src/lib/tokens.js"
+  },
+  "nx": {
+    "tags": [
+      "scope:tools",
+      "type:util",
+      "doc:tools"
+    ]
+  },
+  "dependencies": {
+    "stylelint-config-recommended": "^19.1.0",
+    "stylelint-declaration-strict-value": "^1.13.0"
+  },
+  "peerDependencies": {
+    "stylelint": "^18.0.0"
+  }
+}

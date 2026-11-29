@@ -147,6 +147,15 @@ stylesheets. Point the target at your theme files and let CI run it:
 Versions follow each package's own changelog (`packages/<scope>/<name>/CHANGELOG.md` in this
 repo) and the git tags `@fmmenchi/<name>@<version>`; releases also appear as GitHub Releases.
 
+### Lint and format
+
+Three packages carry the rules every repository shares; each page has the setup and what the
+repository still owns:
+
+- [`@fmmenchi/eslint-config`](./tools/eslint-config/index.md) — React, accessibility and React Compiler
+- [`@fmmenchi/stylelint-config`](./tools/stylelint-config/index.md) — Tailwind at-rules, values from tokens
+- [`@fmmenchi/prettier-config`](./tools/prettier-config/index.md) — the Prettier options
+
 ## Troubleshooting
 
 - **401/403 on install** — missing/expired token, or the token lacks `read:packages`.
