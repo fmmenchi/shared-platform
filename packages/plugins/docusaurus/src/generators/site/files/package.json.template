@@ -55,5 +55,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "@fmmenchi/nx-docusaurus": "workspace:*"
+  },
+  "devDependencies": {
+    "@docusaurus/faster": "^3.10.2"
   }
 }
