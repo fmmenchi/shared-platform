@@ -35,7 +35,9 @@ Under `apps/docs/` (for `name: docs`):
 - **`docusaurus.config.ts`** — `path: 'docs'`, `routeBasePath: '/'`, `onBrokenLinks: 'throw'`, and
   Lightning CSS as the CSS minifier.
 - **`package.json`** — `private: true`, tagged `scope:app`, `type:site`, with Docusaurus 3 + React
-  19 deps and the Nx targets below.
+  19 deps and the Nx targets below. It also gets a `browserslist` (`baseline widely available`) when
+  the workspace root declares none: otherwise the CSS is compiled for browserslist's defaults, which
+  turn `oklch()` tokens into hex and rewrite `:dir()`.
 - **`docs/index.md`** — the workspace landing page (`slug: /`).
 - **`docs/<category>/_category_.json`** — one sidebar-group marker per category you use (the
   generator scaffolds `libraries` and `plugins` as a starting point; rename/add to match your own
