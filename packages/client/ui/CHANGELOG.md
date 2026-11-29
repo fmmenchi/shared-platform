@@ -1,3 +1,11 @@
+## 0.7.24 (2026-11-29)
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/formatting to 0.0.11
+- Updated @fmmenchi/tokens to 0.0.44
+- Updated @fmmenchi/theme to 0.0.8
+
 ## 0.7.23 (2026-11-05)
 
 ### 🧱 Updated Dependencies

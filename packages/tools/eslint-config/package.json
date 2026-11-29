@@ -1,6 +1,6 @@
 {
   "name": "@fmmenchi/eslint-config",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "ESLint flat configs shared by every fmmenchi repository: the React, accessibility and React Compiler rules.",
   "license": "UNLICENSED",
   "repository": {

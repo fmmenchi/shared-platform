@@ -1,3 +1,7 @@
+## 0.0.21 (2026-11-29)
+
+This was a version bump only for @fmmenchi/notify to align it with other projects, there were no code changes.
+
 ## 0.0.20 (2026-11-05)
 
 This was a version bump only for @fmmenchi/notify to align it with other projects, there were no code changes.

@@ -1,3 +1,9 @@
+## 0.0.44 (2026-11-29)
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/theme to 0.0.8
+
 ## 0.0.43 (2026-11-05)
 
 ### 🧱 Updated Dependencies

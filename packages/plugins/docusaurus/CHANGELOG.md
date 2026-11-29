@@ -1,3 +1,13 @@
+## 0.0.23 (2026-11-29)
+
+### 🚀 Features
+
+- **nx-docusaurus:** scaffold sites that minify css with lightning css ([5c190d3](https://github.com/fmmenchi/shared-platform/commit/5c190d3))
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.22 (2026-11-26)
 
 ### 🩹 Fixes
