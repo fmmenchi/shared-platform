@@ -14,34 +14,6 @@
 #          expired_at: 2026-12-31
 #
 vulnerabilities:
-  - id: CVE-2026-14257
-    # brace-expansion DoS (unbounded expansion). Fixed only in 5.0.8 — no patch exists for the
-    # 1.x/2.x lines, and forcing them to 5.x breaks the CJS `require('brace-expansion')()` call
-    # (5.x is ESM-only). The 1.1.16 instances are transitive, reached only by build-time tooling
-    # (minimatch/glob) on our own trusted patterns — never runtime input. The fixable 5.x line is
-    # bumped to >=5.0.9 in pnpm-workspace.yaml; this suppresses only the unfixable older lines.
-    statement: 'No patch for brace-expansion 1.x/2.x; build-time-only, trusted input; 5.x is fixed via override.'
-    expired_at: 2026-12-31
-
-  # image-size 2.0.2 — DoS via a crafted image (71329) and a crafted ICNS (71330). Trivy
-  # reports both as `affected`: there is no fixed version upstream at any version, so an
-  # override has nothing to point at.
-  #
-  # WHAT REACHES IT. One resolved line, pulled only by `@docusaurus/mdx-loader`, which reads
-  # image dimensions while BUILDING the internal docs site. The images it measures are the ones
-  # committed to this repository; nothing user-supplied, nothing at runtime, and `@fmmenchi/docs`
-  # is `scope:app` and never published. A denial of service against a build that only ever reads
-  # our own files is a build we broke ourselves.
-  #
-  # WHAT RETIRES THIS: an upstream image-size release that fixes either CVE, or Docusaurus
-  # moving off it. Re-checked when the date below expires, whichever comes first.
-  - id: CVE-2025-71329
-    statement: 'No upstream fix for image-size at any version; build-time only, and the only images it reads are this repository’s own.'
-    expired_at: 2026-12-31
-  - id: CVE-2025-71330
-    statement: 'No upstream fix for image-size at any version; build-time only, and the only images it reads are this repository’s own.'
-    expired_at: 2026-12-31
-
   # ── FIX OUTSIDE THE DEPENDENT'S RANGE ─────────────────────────────────────────────────────
   # tinypool 1.1.1 — two prototype-pollution-to-RCE bugs in the worker options. Fixed only in
   # 2.1.1/2.1.2; the 1.x line has no patch, and its one dependent, @docusaurus/core (3.10.2,
@@ -63,22 +35,47 @@ vulnerabilities:
     statement: 'Fix only in tinypool 2.x, outside Docusaurus’ ^1.0.2. Unreached: the SSG thread pool is off (no future.faster flag), the docs build never imports tinypool.'
     expired_at: 2026-12-31
 
-  # ── NO FIX UPSTREAM ───────────────────────────────────────────────────────────────────────
-  # Trivy reports both as `affected`: no fixed version exists at any version, so there is
-  # nothing for an override to point at. Pinned by `purls` like the block above, so a new
-  # release is scanned on its own merits. WHAT RETIRES THEM: an upstream release with the fix.
+  # websocket-driver 0.7.5 — eight CVEs in the frame parser and the draft-75/76 handshake, fixed
+  # across 0.8.0–0.8.3. Its dependents are sockjs (0.3.24, unreleased since 2020, `^0.7.4`) and
+  # faye-websocket (`>=0.5.1`); the fix is outside sockjs' range, and 0.8.0 turns the draft
+  # protocols off by default — a contract change, the "outside the range" case of AGENTS.md.
+  # It cannot be PROVEN here because nothing runs it: the only path in is webpack-dev-server
+  # (Docusaurus' dev server), which builds a sockjs server only for
+  # `webSocketServer: 'sockjs'`; its default is 'ws' (webpack-dev-server lib/Server.js), and
+  # nothing in this workspace sets it. `docusaurus build` and CI never start a dev server at all.
   #
-  # braces 3.0.3 — pulled by chokidar and micromatch, i.e. file watching and glob matching in
-  # the build tooling, over patterns written in this repository's own configuration.
-  - id: CVE-2026-93687
-    purls: ['pkg:npm/braces@3.0.3']
-    statement: 'No upstream fix. Stack overflow on deeply nested patterns; build-time globbing over this repository’s own patterns.'
-    expired_at: 2026-12-31
-  # http-cache-semantics 4.2.0 — pulled by `got` (via cacheable-request), which fetches from
-  # the npm registry for Docusaurus' update check and downloads the swc binary for @swc/cli.
-  # A cache-directive information disclosure needs a shared cache in front of private
-  # responses; these are anonymous GETs of public files from a build.
-  - id: CVE-2026-93748
-    purls: ['pkg:npm/http-cache-semantics@4.2.0']
-    statement: 'No upstream fix. max-stale information disclosure; only anonymous GETs of public registry/release files, at build time.'
-    expired_at: 2026-12-31
+  # WHAT RETIRES THIS: webpack-dev-server dropping sockjs, or a sockjs release on
+  # websocket-driver >=0.8.3. Setting `webSocketServer: 'sockjs'` makes it reachable — re-read
+  # these entries before doing it.
+  - id: CVE-2026-140000
+    purls: ['pkg:npm/websocket-driver@0.7.5']
+    statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
+  - id: CVE-2026-140001
+    purls: ['pkg:npm/websocket-driver@0.7.5']
+    statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
+  - id: CVE-2026-140002
+    purls: ['pkg:npm/websocket-driver@0.7.5']
+    statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
+  - id: CVE-2026-140003
+    purls: ['pkg:npm/websocket-driver@0.7.5']
+    statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
+  - id: CVE-2026-140004
+    purls: ['pkg:npm/websocket-driver@0.7.5']
+    statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
+  - id: CVE-2026-140005
+    purls: ['pkg:npm/websocket-driver@0.7.5']
+    statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
+  - id: CVE-2026-144302
+    purls: ['pkg:npm/websocket-driver@0.7.5']
+    statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
+  - id: CVE-2026-144303
+    purls: ['pkg:npm/websocket-driver@0.7.5']
+    statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
