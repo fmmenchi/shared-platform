@@ -54,7 +54,7 @@
   "devDependencies": {
     "@conform-to/react": "^1.21.3",
     "@fmmenchi/ui": "workspace:*",
-    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-form": "^1.33.6",
     "formik": "^2.4.9",
     "react-hook-form": "^7.92.0"
   },
