@@ -53,6 +53,19 @@ Slack answers **HTTP 200 even when it refuses** (`{ "ok": false }`). The Slack t
 body and throws with the error code, so a caller can't report success and deliver nothing — the one
 behaviour a shell script can't guarantee and a unit test can.
 
+## Error reporting
+
+`errorReporter({ transport, appName, url, redact? })` returns `report(error, { where, fields? })`:
+an app's server errors as error notifications, without flooding the channel or leaking data.
+
+- Only the error's name, a capped message and its causes' names are read — never the thrown
+  value's other properties.
+- `redact` runs over everything that leaves; if it throws, nothing is sent.
+- The same error goes out once per hour, then with `+N since HH:MM UTC`; distinct errors are
+  capped at 20 per hour, and what the cap dropped is reported once when the hour turns.
+- State is in memory, per process: a restart resets it.
+- It never throws and never waits more than 3 s; it answers `'sent'`, `'suppressed'` or `'failed'`.
+
 ## Reference
 
 - Fire these from CI on release: `@fmmenchi/ci`'s `fmmenchi-notify` bin

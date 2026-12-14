@@ -6,3 +6,5 @@ export * from './lib/transports/slack/slack.js';
 export * from './lib/transports/slack/slack.types.js';
 export * from './lib/event.js';
 export * from './lib/event.types.js';
+export * from './lib/error-reporter/error-reporter.js';
+export * from './lib/error-reporter/error-reporter.types.js';

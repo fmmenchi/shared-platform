@@ -41,6 +41,15 @@ export interface Notification {
   attachments?: Attachment[];
 }
 
+/** What an error notification may carry besides its one-line message. */
+export interface ErrorDetail {
+  /** Markdown detail — the failed steps, a trace. Keeps the title readable. */
+  body?: string;
+  attachments?: Attachment[];
+  /** The button's label. Defaults to `See the run`. */
+  actionLabel?: string;
+}
+
 /** One line of a changelog: a short sha and the commit subject. */
 export interface Commit {
   sha: string;
