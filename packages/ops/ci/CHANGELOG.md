@@ -1,3 +1,9 @@
+## 0.2.7 (2026-12-14)
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/notify to 0.0.22
+
 ## 0.2.6 (2026-11-29)
 
 ### 🧱 Updated Dependencies

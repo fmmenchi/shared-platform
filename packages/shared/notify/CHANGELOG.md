@@ -1,3 +1,13 @@
+## 0.0.22 (2026-12-14)
+
+### 🚀 Features
+
+- **notify:** add an error reporter that throttles and redacts app errors ([4683008](https://github.com/fmmenchi/shared-platform/commit/4683008))
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.21 (2026-11-29)
 
 This was a version bump only for @fmmenchi/notify to align it with other projects, there were no code changes.
