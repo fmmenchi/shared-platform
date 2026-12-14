@@ -1,6 +1,6 @@
 import type {
-  Attachment,
   Changelog,
+  ErrorDetail,
   Notification,
   ReleaseChangelog,
 } from './notification.types.js';
@@ -55,12 +55,16 @@ export function releaseNotification(
   };
 }
 
-/** An error alert with a link back to whatever produced it. */
+/**
+ * An error alert with a link back to whatever produced it. The button reads `See the run`
+ * (what a CI caller links to) unless `detail.actionLabel` says otherwise — an app linking to
+ * its logs or an admin page is not pointing at a run.
+ */
 export function errorNotification(
   appName: string,
   message: string,
   url: string,
-  detail: { body?: string; attachments?: Attachment[] } = {},
+  detail: ErrorDetail = {},
 ): Notification {
   return {
     kind: 'error',
@@ -71,6 +75,6 @@ export function errorNotification(
     title: `${appName} — ${message}`,
     ...(detail.body ? { body: detail.body } : {}),
     ...(detail.attachments?.length ? { attachments: detail.attachments } : {}),
-    actions: [{ label: 'See the run', url }],
+    actions: [{ label: detail.actionLabel ?? 'See the run', url }],
   };
 }

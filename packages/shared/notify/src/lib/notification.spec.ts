@@ -54,6 +54,13 @@ describe('errorNotification', () => {
       url: 'https://ci/run/1',
     });
   });
+
+  it('takes another button label for a link that is not a run', () => {
+    const n = errorNotification('app', 'boom', 'https://logs', {
+      actionLabel: 'See the logs',
+    });
+    expect(n.actions).toEqual([{ label: 'See the logs', url: 'https://logs' }]);
+  });
 });
 
 describe('formatChangelog', () => {
