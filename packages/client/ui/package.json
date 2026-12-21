@@ -771,7 +771,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@floating-ui/dom": "^1.8.0",
+    "@floating-ui/dom": "^1.8.1",
     "@fmmenchi/formatting": "workspace:*",
     "@fmmenchi/tokens": "workspace:*",
     "class-variance-authority": "^0.7.1",
