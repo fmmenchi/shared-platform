@@ -56,7 +56,7 @@ They were wrong twice over: they had no business in an artefact package, and the
 were a round trip — contract written in TypeScript, transcribed to CSS, parsed back out, serialised
 to JSON, loaded back into TypeScript. **If a file only exists so that something can read back what
 was already known one step earlier, do not ship the file.** What the theme-builder needed was a
-server-side read of `vars.css`; see `apps/theme-builder/app/theme-contract.server.ts`.
+server-side read of `vars.css`; see `apps/theme-builder/app/shared/logic/theme/declarations.server.ts`.
 
 **THERE IS NO TS SURFACE.** This package exports stylesheets and nothing else — no `.` entry, no
 `dist`, no build target. `COLOR_ROLES`, `tokenVars` and the types come from `@fmmenchi/theme`, and

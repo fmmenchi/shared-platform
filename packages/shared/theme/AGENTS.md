@@ -85,10 +85,9 @@ reasons it failed are the tests to apply to the next candidate:
   build palettes. So the const had no caller in this package's audience, which is the failure named
   below: _a model with no caller is a guess, and a guess belongs in the place that will call it._
 
-It lives in `apps/theme-builder/app/ramp.tsx`, with the measured divergence between its absolute
-lightnesses (ADR-0033) and the offsets `vars.css` writes — they agree only for a family based at
-0.55, and `warning` is out by ΔL 0.05. That resolves when `vars.css` is emitted from a ramp rather
-than writing its own offsets, and the ramp then belongs wherever that emitter's inputs live.
+It lives in `vars.css` and nowhere else: `readRamp` reads it back from whichever stylesheet it is
+given. What came back to this package is the READING, which holds no number; its callers are the
+generator, the wizard and the tokens' own tests.
 
 **THE WIZARD'S MODEL IS NOT HERE EITHER** — the form, its state, the record of which rung a person
 pinned. That was got wrong four times in one day by four different routes (a `ThemeSpec`, a package

@@ -2,11 +2,11 @@
 
 Seven brand colours in, one theme file out.
 
-**Internal, not published.** It runs locally, produces a JSON file, and the Nx generator installs
-that file into a consumer's repo. Nothing depends on this app.
+It runs two ways: **opened by the Nx generator** with `--gui`, on the tokens you have installed, or
+**on its own**, where it downloads a file the generator installs with `--from`.
 
 ```bash
-pnpm nx dev @fmmenchi/theme-builder     # http://localhost:4201
+pnpm nx dev @fmmenchi/theme-builder     # http://localhost:4200
 ```
 
 The app itself follows your system's light or dark theme, and the switcher in the header can pin
@@ -23,6 +23,11 @@ the reference bases is the palette
 [`@fmmenchi/tokens`](../../packages/client/tokens) actually ships.
 
 A theme built here is therefore the same KIND of object as the reference one, not a lookalike.
+
+## Simple or expert
+
+It opens on **Simple**: pick your brand colour, see what it becomes in light and dark, take the
+theme. **Expert**, in the header, is the four steps below. Your choices carry over both ways.
 
 ## The four steps
 
@@ -46,8 +51,8 @@ A theme built here is therefore the same KIND of object as the reference one, no
    them. Every declared pair shows its real sample and its measured contrast ratio beside the floor
    it has to clear.
 
-4. **Review and export** — the validator's verdict on the whole theme, then the download and the
-   command that installs it:
+4. **Review and export** — the validator's verdict on the whole theme, then either **Install**, when
+   the generator opened it, or the download and the command that installs it:
 
    ```bash
    npx nx g @fmmenchi/nx-theme-generator:theme acme --from=./acme.theme.json
@@ -68,7 +73,7 @@ left to recompute.
 
 ## Both themes
 
-It builds **two**, and exports two files:
+It builds **two**. Opened with `--gui`, the generator writes both; on its own it exports two files:
 
 ```bash
 npx nx g @fmmenchi/nx-theme-generator:theme acme      --from=./acme.theme.json      --scheme=light

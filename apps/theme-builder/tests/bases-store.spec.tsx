@@ -3,13 +3,9 @@ import { act, render } from '@testing-library/react';
 import { converter, formatHex, parse } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import {
-  BasesProvider,
-  DARK_BASE_LIGHTNESS,
-  REFERENCE_BASES,
-  REFERENCE_DARK_BASES,
-  useBases,
-} from '../app/bases';
+import { REFERENCE_BASES, REFERENCE_DARK_BASES } from './reference';
+import { DARK_BASE_LIGHTNESS } from '../app/shared/logic/theme/bases';
+import { BasesProvider, useBases } from '../app/shared/state/bases-store';
 
 /**
  * THE DARK SEVEN FOLLOW THE LIGHT SEVEN UNTIL SOMEBODY TYPES ONE, and both halves of
@@ -39,7 +35,7 @@ function withStore() {
   }
 
   render(
-    <BasesProvider>
+    <BasesProvider reference={REFERENCE_BASES}>
       <Probe />
     </BasesProvider>,
   );

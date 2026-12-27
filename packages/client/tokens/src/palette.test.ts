@@ -5,11 +5,11 @@ import {
   PALETTE_FAMILIES,
   generatePalette,
   parseCssVars,
+  readRamp,
   resolveCssVar,
   toTheme,
   validateTheme,
   type Bases,
-  type Ramp,
 } from '@fmmenchi/theme';
 import { converter, displayable, parse } from 'culori';
 import { describe, expect, it } from 'vitest';
@@ -44,19 +44,7 @@ const toOklch = converter('oklch');
  * resolves to precisely the same colour with nothing left for the browser to clamp.
  * The first test below is the one that keeps it that way.
  */
-const RAMP: Ramp = [
-  { step: 25, lightness: 0.975, chroma: 0.01 },
-  { step: 50, lightness: 0.95, chroma: 0.021 },
-  { step: 100, lightness: 0.9, chromaFactor: 0.27 },
-  { step: 200, lightness: 0.82, chromaFactor: 0.54 },
-  { step: 300, lightness: 0.74, chromaFactor: 0.85 },
-  { step: 400, lightness: 0.66, chromaFactor: 1 },
-  { step: 500, lightness: 0.58, chromaFactor: 1 },
-  { step: 600, lightness: 0.5, chromaFactor: 1 },
-  { step: 700, lightness: 0.42, chromaFactor: 0.87 },
-  { step: 800, lightness: 0.34, chromaFactor: 0.7 },
-  { step: 900, lightness: 0.26, chromaFactor: 0.53 },
-];
+const RAMP = readRamp(declared);
 
 const bases = Object.fromEntries(
   PALETTE_FAMILIES.map((family) => [

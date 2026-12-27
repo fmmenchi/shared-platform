@@ -27,6 +27,22 @@
     "targets": {
       "build": {
         "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build",
+          {
+            "projects": [
+              "@fmmenchi/theme-builder"
+            ],
+            "target": "build"
+          }
+        ],
+        "inputs": [
+          "production",
+          "^production",
+          {
+            "dependentTasksOutputFiles": "**/*"
+          }
+        ],
         "outputs": [
           "{projectRoot}/dist"
         ],
@@ -48,6 +64,7 @@
     "tslib": "^2.3.0"
   },
   "peerDependencies": {
+    "@fmmenchi/tokens": "workspace:>=0.0.44",
     "@nx/devkit": "^23.1.1 || ^24.0.4"
   },
   "generators": "./generators.json",

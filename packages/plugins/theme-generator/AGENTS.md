@@ -1,6 +1,6 @@
 # AGENTS.md — @fmmenchi/nx-theme-generator
 
-Nx plugin: brand-theme scaffolding + CI validation for the design system. Part of
+Nx plugin: brand-theme generation (from colours, a wizard or a file) + CI validation for the design system. Part of
 `shared-platform`; workspace contract in [../../../AGENTS.md](../../../AGENTS.md). Scope
 `plugins`, type `plugin`.
 
@@ -21,18 +21,15 @@ pnpm nx test @fmmenchi/nx-theme-generator   # node vitest (Tree-based generator 
 Three pieces sharing one target name, `validate-themes`. Full arguments/options/defaults in
 [docs/reference/cli.md](./docs/reference/cli.md).
 
-- **generator `theme`** — writes `<projectRoot>/<directory>/<name>.css` (`--directory` default
-  `src/themes`): a COMPLETE `[data-theme='<name>']` assignment. **The text comes from
-  `emitTheme`** in `@fmmenchi/theme`, not from a template here: where the file GOES is this
-  generator's business, what it SAYS is knowledge about the contract. It was a literal in this file
-  until the theme builder needed to hand somebody the same bytes, and a second template would have
-  been a second renderer of one decision. **Two ways to get the values, one
-  way to write them.** Without `--from` it scaffolds from the **installed** `@fmmenchi/tokens`
-  `vars.css` (resolved at run time via `createRequire` from the consumer workspace root;
-  `--tokensPath` escape hatch), and the file header records the tokens version. With
-  `--from=<file.json>` it installs a theme a builder exported, reading **only its `declarations`
-  object** and VALIDATING before it writes anything. Then, unless `--skipValidation`, CALLS the `validation`
-  generator.
+- **generator `theme`** — writes `<projectRoot>/<directory>/<name>.css` and `<name>-dark.css`:
+  COMPLETE `[data-theme]` assignments. **Three ways to say what you want, one way to write it**
+  (ADR-0033); `theme.ts` only chooses between them:
+  - `simple.ts` — a few colours, completed by `completeTheme` from the installed reference, with the
+    fill moved to the closest legal rung and reported;
+  - `from-wizard.ts` + `lib/gui/` — `--gui`: serves the wizard and waits;
+  - `from-file.ts` — `--from=<file.json>`, reading **only `declarations` and `tokensVersion`**;
+  - `write-theme.ts` — the ONE write path: judge everything, then `emitTheme`, then the `validation`
+    generator. The text comes from `emitTheme` in `@fmmenchi/theme`, not from a template here.
   - **`--from` reads DECLARATIONS, not colours** — a flat map of `--fm-*` property to value, at
     whatever layer. That is what keeps a consumer's theme the same KIND of thing as the reference
     one: three layers (a base, a ramp derived from it, a role pointing at a rung), so a base change
@@ -56,6 +53,16 @@ Three pieces sharing one target name, `validate-themes`. Full arguments/options/
     for any later check to notice.
   - **`--skipValidation` means "do not gate this theme"** — it skips both the target wiring and the
     pre-write check. One flag, one meaning.
+- **`--gui`** (`lib/gui/`) — a server on `127.0.0.1`, random port, that serves `dist/app`,
+  `GET /declarations` (the INSTALLED tokens) and `POST /install`.
+  - **Only the page this command opened may answer**: one-time token in a custom header, `Host`
+    check, no CORS. Any page in the person's browser can reach localhost; do not relax these.
+  - **It returns themes and writes none**, so `--dry-run` holds. A refused theme goes back as a 422
+    and the wizard stays open.
+  - Without a TTY, or with `CI` set, it fails and names `--from`.
+  - `dist/app` is copied from `apps/theme-builder/build/client` by `vite.config.mts`; the build
+    depends on the app's by TASK, not by import, and fails if the app is missing. **Build through nx.**
+    A change to the app alone does not release this plugin.
 - **generator `validation`** — adds/updates the `validate-themes` target on the `--project` (points
   it at the `validate` executor; idempotent — merges, dedupes, sorts the theme list).
 - **executor `validate`** — parses each theme's declarations with `parseCssVars` and runs
@@ -64,6 +71,8 @@ Three pieces sharing one target name, `validate-themes`. Full arguments/options/
 
 ## Rules
 
+- **`@fmmenchi/tokens` is a peer**, with a lower bound: the version whose roles this plugin bundles.
+  Raise it when a role is added.
 - **CODE COMES FROM `@fmmenchi/theme`, VALUES FROM THE CONSUMER.** The contract, the rules and the
   colour maths are a static import of `@fmmenchi/theme` (`scope:shared`, which a plugin may depend
   on) — so they travel with this plugin and are typechecked. The STYLESHEET is still resolved at run
@@ -88,5 +97,7 @@ Three pieces sharing one target name, `validate-themes`. Full arguments/options/
   the reference theme itself, read from `@fmmenchi/tokens`' `vars.css` and resolved — which also
   means that suite fails if the shipped theme ever stops being allowed. The generator's spec still
   points `--tokensPath` at the real `vars.css` and asserts generated role set ≡ contract role set.
+- **Nx runs the SOURCE of this plugin inside this workspace**, so a green run here says nothing about
+  the bundle. To check `dist`, install the packed tarball in another workspace.
 
 `CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

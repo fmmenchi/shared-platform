@@ -1,226 +1,66 @@
-import {
-  formatFiles,
-  joinPathFragments,
-  readProjectConfiguration,
-  type Tree,
-} from '@nx/devkit';
-import { readFileSync } from 'node:fs';
-import { emitTheme } from '@fmmenchi/theme';
-import { createRequire } from 'node:module';
-import { isAbsolute, join } from 'node:path';
-import { judgeTheme } from '../../lib/judge';
-import { validationGenerator } from '../validation/validation';
+import { formatFiles, type Tree } from '@nx/devkit';
+import { readInstalledTokens } from '../../lib/judge';
+import { readReference, type InstalledReference } from '../../lib/reference';
+import { themeFromFile } from './from-file';
+import { askTheWizard } from './from-wizard';
+import { askForPrimary, pickedFrom } from './pick-colours';
 import type { ThemeGeneratorSchema } from './schema';
+import { simpleThemes } from './simple';
+import { writeThemes, type ThemeToWrite } from './write-theme';
 
-/** One `--fm-color-*` declaration: the variable name and the value to emit. */
-type RoleDeclaration = readonly [name: string, value: string];
-
-/**
- * The reference theme, read off the INSTALLED contract — the scaffold path.
- *
- * COMMENTS STRIPPED FIRST, for the reason `@fmmenchi/tokens`' own `parseCssVars`
- * documents at length: a role commented out during a retune still matches the
- * regex, and the scaffold would then carry a token the shipped CSS does not
- * define — the theme starts life already ahead of the contract it claims to
- * instantiate. Stripping is inlined rather than imported because the tokens
- * package resolved here is the INSTALLED one, whose version may predate the
- * export; two lines beat a version negotiation.
- */
-function readReferenceTheme(varsPath: string): RoleDeclaration[] {
-  const vars = readFileSync(varsPath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  const roles = [
-    ...vars.matchAll(/(--fm-color-[a-z0-9-]+)\s*:\s*([^;]+);/g),
-  ].map((m) => [m[1], m[2].replace(/\s+/g, ' ').trim()] as const);
-
-  if (roles.length === 0) {
-    throw new Error(`No --fm-color-* roles found in ${varsPath}.`);
-  }
-  return roles;
-}
-
-/**
- * A theme somebody else built — the install path.
- *
- * IT READS DECLARATIONS, NOT COLOURS, and that is the whole of why a consumer's
- * theme behaves like ours rather than merely looking like it. Ours is three
- * layers — a base, a ramp derived from it in relative colour, a role pointing at
- * a rung — so changing one base recomputes everything under it. A file carrying
- * only the eighty-four finished colours is a photograph of that: same pixels, and
- * nothing left to recompute from. So the file lists CSS custom properties with
- * their values, at whatever layer, and this writes them out unchanged.
- *
- * The generator therefore does not know what a base, a ramp or a role IS, and
- * does not need to: to it they are lines. That is also what lets a builder ship a
- * theme with a rung nudged by hand or a role re-pointed — those are declarations
- * too, and nothing here has to recognise them.
- *
- * ONLY `declarations` IS READ. A builder needs more than the theme to reopen its
- * own form, and all of that travels in the same file under keys this generator
- * never looks at. Two contracts in one document: `declarations` is small and
- * stable and belongs here; the rest belongs to the builder and may change shape
- * whenever it likes without a version negotiation across two packages.
- *
- * VALIDATED BEFORE ANYTHING IS WRITTEN, with the `validateTheme()` of the
- * INSTALLED tokens — the same function `validate-themes` runs in CI, so a builder
- * cannot promise a theme the pipeline would refuse. The roles are RESOLVED first,
- * against the file's own declarations, because a role here legitimately points at
- * a rung the file also carries; that resolution is what catches the reference
- * pointing at nothing, which would otherwise install a role that falls back to
- * its `@property` initial-value — opaque black, with nothing falsy to detect.
- */
-function readExportedTheme(from: string, validate: boolean): RoleDeclaration[] {
-  const path = isAbsolute(from) ? from : join(process.cwd(), from);
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(readFileSync(path, 'utf8'));
-  } catch (error) {
-    throw new Error(
-      `Could not read a theme from ${path}: ${(error as Error).message}`,
-      { cause: error },
-    );
-  }
-
-  const declared = (parsed as { declarations?: unknown } | null)?.declarations;
-  if (!declared || typeof declared !== 'object' || Array.isArray(declared)) {
-    throw new Error(
-      `${path} has no "declarations" object. A theme file is ` +
-        `{ "declarations": { "--fm-color-primary": "<value>", … } }; ` +
-        `anything else in it is ignored.`,
-    );
-  }
-  const entries = Object.entries(declared as Record<string, unknown>);
-  if (entries.length === 0) {
-    throw new Error(`${path} declares nothing.`);
-  }
-  const nonString = entries.filter(([, v]) => typeof v !== 'string');
-  if (nonString.length > 0) {
-    throw new Error(
-      `${path}: these declarations are not strings: ${nonString
-        .map(([k]) => k)
-        .join(', ')}.`,
-    );
-  }
-  const stray = entries.filter(([k]) => !k.startsWith('--fm-'));
-  if (stray.length > 0) {
-    throw new Error(
-      `${path}: these are not tokens of this contract: ${stray
-        .map(([k]) => k)
-        .join(', ')}.`,
-    );
-  }
-  const roles = entries as RoleDeclaration[];
-
-  if (validate) validateExported(path, roles);
-  return roles;
-}
-
-/**
- * Refuse a theme the pipeline would refuse, before it reaches the repo.
- *
- * `judgeTheme` IS THE EXECUTOR'S OWN FUNCTION, which it had a hand-written twin of
- * until the two disagreed. Both ask "is this an allowed theme", and the answer has a
- * shape that is easy to get subtly wrong twice: completeness is judged on the roles
- * the theme itself declares, while a `var()` may resolve from wider context.
- *
- * HERE THE CONTEXT IS THE FILE ALONE, which is the difference from the executor and
- * is deliberate. A `--from` handoff carries its own three layers — bases, rungs,
- * roles — so it must stand up by itself; a reference it cannot satisfy is a hole in
- * the export, not something to paper over with the reference stylesheet.
- */
-function validateExported(path: string, roles: RoleDeclaration[]): void {
-  const { ok, problems } = judgeTheme(new Map(roles));
-
-  if (!ok) {
-    throw new Error(
-      `${path} is not a valid theme, so nothing was written:\n  ` +
-        problems.join('\n  '),
-    );
-  }
-}
-
-/**
- * Write a brand theme into a consumer's repo — a COMPLETE `[data-theme='<name>']`
- * assignment of every color role, and the `validate-themes` target that gates it
- * in CI from day one (unless --skipValidation).
- *
- * TWO WAYS TO GET THE VALUES, one way to write them. Without `--from` it
- * scaffolds from the @fmmenchi/tokens contract INSTALLED in the workspace, so the
- * starting point is always in step with the tokens version the app actually uses;
- * with `--from` it installs a theme somebody else built and validates it first.
- * Everything after that — the template, the `color-scheme` line, the file, the
- * wiring — is identical, because where a colour came from is not this
- * generator's business and where the file goes is.
- */
-export async function themeGenerator(
-  tree: Tree,
-  options: ThemeGeneratorSchema,
-) {
+function assertOptions(options: ThemeGeneratorSchema): void {
   if (!/^[a-z][a-z0-9-]*$/.test(options.name)) {
     throw new Error(
       `Invalid theme name "${options.name}" — use a lowercase data-theme value (a-z, 0-9, -).`,
     );
   }
+  const colours = Object.keys(pickedFrom(options));
+  if (options.from && colours.length > 0) {
+    throw new Error(
+      `--from already states every colour, so it cannot be combined with --${colours.join(', --')}.`,
+    );
+  }
+  if (options.gui && (options.from || colours.length > 0)) {
+    throw new Error(
+      `--gui asks for everything itself, so it cannot be combined with --${options.from ? 'from' : colours.join(', --')}.`,
+    );
+  }
+}
 
-  // Resolve the INSTALLED tokens contract (never a bundled copy).
-  const req = createRequire(join(tree.root, 'package.json'));
-  let varsPath = options.tokensPath;
-  let tokensVersion = 'unknown';
-  try {
-    varsPath = varsPath ?? req.resolve('@fmmenchi/tokens/styles/vars.css');
-    const pkgPath = req.resolve('@fmmenchi/tokens/package.json');
-    tokensVersion = (
-      JSON.parse(readFileSync(pkgPath, 'utf8')) as { version: string }
-    ).version;
-  } catch {
-    if (!varsPath) {
-      throw new Error(
-        'Could not resolve @fmmenchi/tokens from the workspace root. ' +
-          'Install it, or pass --tokensPath=<path to its vars.css>.',
-      );
-    }
+async function themesFromColours(
+  options: ThemeGeneratorSchema,
+  installed: InstalledReference,
+): Promise<ThemeToWrite[]> {
+  const flags = pickedFrom(options);
+  const picked = Object.keys(flags).length > 0 ? flags : await askForPrimary();
+  return simpleThemes(options, picked, installed);
+}
+
+/**
+ * Write a brand theme into a project, and the `validate-themes` target that gates it.
+ *
+ * THREE WAYS TO SAY WHAT YOU WANT, ONE WAY TO WRITE IT (ADR-0033): a few colours
+ * completed from the installed reference, the wizard, or a file it exported. All end as
+ * complete declarations in `writeThemes`.
+ */
+export async function themeGenerator(
+  tree: Tree,
+  options: ThemeGeneratorSchema,
+) {
+  assertOptions(options);
+
+  if (options.from) {
+    const { version } = readInstalledTokens(tree.root, options.tokensPath);
+    const theme = themeFromFile({ ...options, from: options.from }, version);
+    await writeThemes(tree, options, [theme], version);
+  } else {
+    const installed = readReference(tree.root, options.tokensPath);
+    const themes = options.gui
+      ? await askTheWizard(options, installed)
+      : await themesFromColours(options, installed);
+    await writeThemes(tree, options, themes, installed.tokensVersion);
   }
 
-  // COMMENTS STRIPPED FIRST, for the reason `@fmmenchi/tokens`' own `parseCssVars`
-  // documents at length: a role commented out during a retune still matches the
-  // regex, and the scaffold would then carry a token the shipped CSS does not
-  // define — the theme starts life already ahead of the contract it claims to
-  // instantiate. Stripping is inlined rather than imported because the tokens
-  // package resolved here is the INSTALLED one, whose version may predate the
-  // export; two lines beat a version negotiation.
-  const roles = options.from
-    ? readExportedTheme(options.from, !options.skipValidation)
-    : readReferenceTheme(varsPath);
-
-  const project = readProjectConfiguration(tree, options.project);
-  const cssPath = joinPathFragments(
-    project.root,
-    options.directory ?? 'src/themes',
-    `${options.name}.css`,
-  );
-
-  // THE TEMPLATE THAT WAS HERE IS NOW `emitTheme`, in `@fmmenchi/theme`. It sat
-  // three lines above the `tree.write` and that put the only renderer of a theme
-  // behind the `Tree` API: nothing else could produce one, and nothing could test
-  // it except by running this generator against a virtual filesystem. Where the
-  // file GOES is still this generator's business; what it SAYS is knowledge about
-  // the contract, and the barrel over there says where that belongs.
-  const css = emitTheme({
-    name: options.name,
-    roles,
-    scheme: options.scheme ?? 'light',
-    generatedBy: '@fmmenchi/nx-theme-generator:theme',
-    tokensVersion,
-    validateWith: `nx run ${options.project}:validate-themes`,
-  });
-  tree.write(cssPath, css);
-
-  if (!options.skipValidation) {
-    await validationGenerator(tree, {
-      project: options.project,
-      themes: [cssPath],
-    });
-  }
   await formatFiles(tree);
 }
 

@@ -3,7 +3,7 @@
     "theme": {
       "factory": "./dist/generators/theme/theme",
       "schema": "./dist/generators/theme/schema.json",
-      "description": "Scaffold a complete @fmmenchi/ui brand theme from the installed tokens contract and wire its CI validation."
+      "description": "Make a complete @fmmenchi/ui brand theme, light and dark, from a few colours, the wizard (--gui) or a file, and wire its CI validation."
     },
     "validation": {
       "factory": "./dist/generators/validation/validation",

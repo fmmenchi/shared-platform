@@ -69,7 +69,7 @@ export function emitTheme(theme: ThemeArtefact): string {
   // the requirement when there is not. A file that told a stranger to run an Nx
   // target would be describing a workspace they do not have.
   const checked = validateWith
-    ? `Values must be sRGB-displayable literals and every\n * declared pair must keep WCAG contrast — \`${validateWith}\`\n * checks all of it and reports exact ratios. Starting values are the light\n * reference preset.`
+    ? `Values must be sRGB-displayable literals and every\n * declared pair must keep WCAG contrast — \`${validateWith}\`\n * checks all of it and reports exact ratios.`
     : `Values must be sRGB-displayable literals and every\n * declared pair must keep WCAG contrast.`;
 
   return `/**

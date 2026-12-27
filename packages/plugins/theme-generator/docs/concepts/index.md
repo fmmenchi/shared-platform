@@ -19,8 +19,8 @@ exists to remove both.
 ### 1. Completeness over convenience
 
 Miss a role and the components that consume it render unstyled — silently, because CSS has no
-"undefined variable" error. The `theme` generator scaffolds **every** role at once, instantiated
-from the contract, so a fresh theme is complete by construction. The editing rule is one line:
+"undefined variable" error. The `theme` generator writes **every** role at once, so a fresh theme is
+complete by construction. The editing rule is one line:
 change the values, never remove a role.
 
 ### 2. Accessibility is a gate, not a guideline
@@ -30,12 +30,18 @@ pairings (text on its background, a focus ring on the surface, an invalid signal
 `validate-themes` target enforces those pairings on every CI run and reports the **exact ratio** it
 measured, so a regression is a build failure with a number attached, not a design review comment.
 
-### 3. It cannot drift from the contract
+### 3. Compatible with what you have installed
 
-The plugin **bundles nothing**. Both the scaffold source and the validator are resolved at run time
-from the `@fmmenchi/tokens` version installed in the consumer workspace. Upgrade tokens and the next
-generation follows the new contract automatically; if the upgrade added a role, `validate-themes`
-fails until every theme assigns it. The contract and its enforcement move together.
+Every default — the seven bases, the ramp, where each role points — is read from the
+`@fmmenchi/tokens` in your workspace. Give one colour and the rest is yours already. The **rules**,
+the list of roles and the contrast pairs, travel with the plugin instead, which is why
+`@fmmenchi/tokens` is a peer dependency.
+
+### 4. Simple is expert with the defaults filled in
+
+There is one kind of theme. `--primary` fills in what you did not choose, the wizard lets you choose
+it, and both end as the same complete declarations: bases, a ramp under each, and roles pointing at
+the ramp. So a theme made from one colour can still be edited one base at a time.
 
 ---
 
@@ -46,12 +52,10 @@ target name (`validate-themes`).
 
 ### The composition
 
-1. **`theme` generator (the scaffold).** Resolves the installed `@fmmenchi/tokens/styles/vars.css`
-   from the workspace root (via `createRequire`), scans it for `--fm-color-*` declarations, and
-   writes a complete `[data-theme='<name>']` block to `<projectRoot>/<directory>/<name>.css` — the
-   starting values are the light reference preset. Unless `--skipValidation` is set, it then **calls
-   the `validation` generator** so the new file is gated from day one. The generated file's header
-   records the exact tokens version it was instantiated from.
+1. **`theme` generator.** Takes a few colours, the wizard's answer (`--gui`) or a file (`--from`),
+   completes them from the installed tokens, validates, and only then writes
+   `<projectRoot>/<directory>/<name>.css` and `<name>-dark.css`. Unless `--skipValidation` is set, it
+   then **calls the `validation` generator**. The file header records the tokens version.
 
 2. **`validation` generator (the wiring).** Adds — or updates — the `validate-themes` target on the
    project, pointing it at the `@fmmenchi/nx-theme-generator:validate` executor and registering the
@@ -59,28 +63,24 @@ target name (`validate-themes`).
    with the existing list, dedupes, and sorts, so registering the same theme twice is a no-op.
 
 3. **`validate` executor (the gate).** For each registered file it parses the `--fm-color-*`
-   declarations into a role map and runs the `validateTheme()` of the installed `@fmmenchi/tokens`
-   (a dynamic `import()` of the `@fmmenchi/theme`, bundled into this plugin). It prints
+   declarations into a role map, resolves what they point at, and runs `validateTheme()`. It prints
    `✓ <path> — allowed theme` per passing file and, for a failing one, `✗ <path> is NOT an allowed
 theme:` followed by one line per violation. Any violation fails the target.
 
 ### What `validateTheme` checks
 
-The executor delegates the verdict entirely to the installed contract's `validateTheme`, which
-returns one violation per problem across four checks:
+`validateTheme` is the one judge: the generator, the wizard and the executor all ask it. It returns one violation per problem across four checks:
 
 - **Completeness** — every color role is assigned, and no unknown role is present.
-- **Parsability** — every value is a real, parsable color (resolved literals, not `var()`
-  references).
+- **Parsability** — every value is a real, parsable color once its `var()` references are resolved.
 - **sRGB gamut** — every value is sRGB-displayable; out-of-gamut colors render differently per
   browser and falsify the contrast math, so they are rejected.
 - **WCAG contrast** — every _declared pair_ meets its minimum ratio: `4.5:1` for text pairings,
   `3:1` for non-text pairings (the focus ring on its surface, the invalid signal on a field, tinted
   alert borders). `-disabled` pairings are exempt per the WCAG 1.4.3 exception.
 
-### The scope boundary that forces run-time resolution
+### What `--gui` runs
 
-`@fmmenchi/nx-theme-generator` never statically imports `@fmmenchi/tokens` — the workspace's module
-boundaries forbid a `plugins` project from depending on a `client` one. That constraint is also what
-makes the plugin correct: because the tokens contract is only ever reached at run time, from the
-consumer's own installation, there is no bundled copy that could go stale.
+A small server on your own machine: it serves the wizard, gives it your installed tokens and waits
+for one answer. It listens on `127.0.0.1` only, and accepts a theme only from the page it opened. The
+wizard never touches your files; the generator writes them, so `--dry-run` works here too.

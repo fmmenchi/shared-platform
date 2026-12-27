@@ -152,3 +152,14 @@ export {
 } from './utils/emit-properties.js';
 export { emitTheme } from './utils/emit-theme.js';
 export type { ThemeArtefact } from './utils/emit-theme.js';
+
+/** A few colours in, a whole theme out: the simple mode of ADR-0033. */
+export { completeTheme, readBases } from './complete-theme.js';
+export type {
+  CompletedTheme,
+  RenderedFill,
+  ThemeReference,
+} from './complete-theme.js';
+export { declareTheme } from './utils/declare-theme.js';
+export { fitFills } from './utils/fit-fills.js';
+export { readRamp } from './utils/read-ramp.js';

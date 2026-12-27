@@ -7,8 +7,8 @@ import {
 import { converter, parse } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import { REFERENCE_BASES } from '../app/bases';
-import { REFERENCE_RAMP } from '../app/ramp';
+import { REFERENCE_BASES } from './reference';
+import { REFERENCE_RAMP } from './reference';
 import { DECLARED, GRID } from './grid';
 
 /**

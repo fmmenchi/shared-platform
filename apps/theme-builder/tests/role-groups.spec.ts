@@ -11,13 +11,13 @@ import {
 import { wcagContrast } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import { REFERENCE_BASES } from '../app/bases';
-import { REFERENCE_RAMP } from '../app/ramp';
+import { REFERENCE_BASES } from './reference';
+import { REFERENCE_RAMP } from './reference';
 import {
   ROLE_GROUPS,
   UNGROUPED_PAIRS,
   UNGROUPED_ROLES,
-} from '../app/role-groups';
+} from '../app/shared/logic/theme/role-groups';
 
 const require = createRequire(import.meta.url);
 const declared = parseTheme(

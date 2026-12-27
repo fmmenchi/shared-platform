@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/schema",
   "$id": "Theme",
   "title": "Generate a brand theme for @fmmenchi/ui",
-  "description": "Scaffolds a complete [data-theme] preset instantiated from the INSTALLED @fmmenchi/tokens contract (always in sync with your tokens version) and wires the validate-themes target so the theme is gated in CI.",
+  "description": "Writes a complete [data-theme] theme from a few colours, filled in from the INSTALLED @fmmenchi/tokens, or installs a theme file exported by the wizard. Validates before writing and wires the validate-themes target so the theme is gated in CI.",
   "type": "object",
   "properties": {
     "name": {
@@ -20,6 +20,43 @@
       "description": "The project the theme belongs to (gets the validate-themes target).",
       "x-prompt": "Which project owns the theme?"
     },
+    "primary": {
+      "type": "string",
+      "description": "Your brand colour, any CSS colour (e.g. \"#635bff\"). Enough for a whole theme, light and dark: the rest comes from the installed tokens. The generator reports the colour it arrived at, which is the closest one the contrast contract allows."
+    },
+    "secondary": {
+      "type": "string",
+      "description": "Optional: your secondary colour."
+    },
+    "accent": {
+      "type": "string",
+      "description": "Optional: your accent colour."
+    },
+    "negative": {
+      "type": "string",
+      "description": "Optional: the colour for errors and destructive actions."
+    },
+    "success": {
+      "type": "string",
+      "description": "Optional: the colour for success messages."
+    },
+    "warning": {
+      "type": "string",
+      "description": "Optional: the colour for warnings."
+    },
+    "info": {
+      "type": "string",
+      "description": "Optional: the colour for informational messages."
+    },
+    "gui": {
+      "type": "boolean",
+      "description": "Open the wizard in a browser, on the tokens installed here, and write the theme it hands back. Needs a terminal; the command waits until you install or press Ctrl+C.",
+      "default": false
+    },
+    "from": {
+      "type": "string",
+      "description": "Path to a theme file exported by the wizard, instead of colours. Its `declarations` object is written as it is and its `tokensVersion` is compared with the installed one; every other key is ignored. Validated before anything is written."
+    },
     "directory": {
       "type": "string",
       "description": "Directory for the theme file, relative to the project root.",
@@ -27,18 +64,13 @@
     },
     "skipValidation": {
       "type": "boolean",
-      "description": "Do not gate this theme: skips BOTH wiring the validate-themes target and the pre-write check on a --from file. One flag, one meaning — an escape hatch for installing a theme you already know is not finished.",
+      "description": "Do not gate this theme: skips BOTH the check before writing and the validate-themes target.",
       "default": false
     },
     "scheme": {
       "type": "string",
       "enum": ["light", "dark"],
-      "description": "Whether this is a light or a dark theme — emitted as `color-scheme`, so the parts the browser paints (a select's popup, a native checkbox) follow the theme. Without it a dark brand theme ships white native lists on Safari and Firefox.",
-      "default": "light"
-    },
-    "from": {
-      "type": "string",
-      "description": "Path to a theme file to install (as exported by a theme builder) instead of scaffolding from the reference contract. Only its `declarations` object is read — a flat map of `--fm-*` custom property to value, at whatever layer, so a base and a ramp step are as installable as a role. Every other key the file carries, including whatever the builder keeps to reopen its own form, is ignored. The theme is validated before anything is written."
+      "description": "With colours or --gui: write only this scheme, instead of `<name>` and `<name>-dark`. With --from: which scheme the file is (light by default). Emitted as `color-scheme`, so the parts the browser paints follow the theme."
     },
     "tokensPath": {
       "type": "string",

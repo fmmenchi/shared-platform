@@ -1,8 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { parseTheme } from '@fmmenchi/theme';
-
-import { REFERENCE_BASES, type Bases } from '../app/bases';
+import { REFERENCE_BASES } from './reference';
+import type { Bases } from '@fmmenchi/theme';
 
 /**
  * THE 144-BRAND GRID — the harness the ramp's numbers were chosen on.
@@ -18,12 +15,8 @@ import { REFERENCE_BASES, type Bases } from '../app/bases';
  * A second grid would be a second definition of "harsh", free to drift, and a claim
  * proved on one would be quoted about the other.
  */
-const require = createRequire(import.meta.url);
-
 /** The shipped contract, read through the package's own `exports`. */
-export const DECLARED = parseTheme(
-  readFileSync(require.resolve('@fmmenchi/tokens/styles/vars.css'), 'utf8'),
-);
+export { DECLARED } from './reference';
 
 /** The families, in the contract's order. */
 export const FAMILY_NAMES: readonly string[] = Object.keys(REFERENCE_BASES);

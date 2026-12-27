@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import type { RouteConfigEntry } from '@react-router/dev/routes';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -11,7 +12,8 @@ import {
   slugOf,
   statusOf,
   stepPath,
-} from '../app/steps';
+} from '../app/shared/logic/url/steps';
+import routes from '../app/routes';
 
 /**
  * THE ROUTE TABLE AND THE STEP LIST ARE THE SAME FACT, WRITTEN TWICE.
@@ -135,5 +137,21 @@ describe('statusOf', () => {
     for (const step of STEPS) {
       expect(statusOf(step, 'nope')).toBe('upcoming');
     }
+  });
+});
+
+describe('the route table', () => {
+  it('names files that exist', () => {
+    // A string to the type checker and to every other test here: a step moved without
+    // this table being told builds nothing, and only the build said so.
+    const app = join(dirname(fileURLToPath(import.meta.url)), '../app');
+    const files = (entries: readonly RouteConfigEntry[]): string[] =>
+      entries.flatMap(({ file, children }) => [file, ...files(children ?? [])]);
+
+    expect(
+      files(routes as RouteConfigEntry[]).filter(
+        (file) => !existsSync(join(app, file)),
+      ),
+    ).toEqual([]);
   });
 });
