@@ -1,8 +1,8 @@
 import { completeTheme, toTheme, validateTheme } from '@fmmenchi/theme';
 import { describe, expect, it } from 'vitest';
 
-import { hydrateDeclarations } from '../app/state/declarations';
-import { readDeclarations } from '../app/state/declarations.server';
+import { hydrateDeclarations } from '../app/state/stores/declarations';
+import { readDeclarations } from '../app/state/theme/declarations.server';
 import { GRID } from './grid';
 
 /**

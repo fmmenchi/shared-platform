@@ -3,11 +3,11 @@ import { Alert } from '@fmmenchi/ui/alert';
 import { useMemo } from 'react';
 
 import { Stack } from '../layout/stack';
-import { ROLE_GROUPS } from '../../state/role-groups';
-import { useBases } from '../../state/bases-store';
-import { useEditingScheme } from '../../state/editing-scheme';
-import { useRamp } from '../../state/ramp-store';
-import { useThemedDeclarations } from '../../state/role-overrides';
+import { ROLE_GROUPS } from '../../state/theme/role-groups';
+import { useBases } from '../../state/stores/bases-store';
+import { useEditingScheme } from '../../state/url/editing-scheme';
+import { useRamp } from '../../state/stores/ramp-store';
+import { useThemedDeclarations } from '../../state/stores/role-overrides';
 import { Demo } from './demos/demos';
 import { Section } from './section';
 import { ThemeScope } from './theme-scope';

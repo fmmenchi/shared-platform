@@ -3,12 +3,12 @@ import { displayable } from 'culori';
 import { describe, expect, it } from 'vitest';
 
 import { REFERENCE_BASES } from './reference';
-import { probeShape } from '../app/routes/steps/palette/ramp-probe';
+import { probeShape } from '../app/routes/steps/palette/logic/ramp-probe';
 import {
   DARK_END_CHOICES,
   reshapeRamp,
   shapeOf,
-} from '../app/state/ramp-shape';
+} from '../app/state/theme/ramp-shape';
 import { DARK_REFERENCE_RAMP, REFERENCE_RAMP } from './reference';
 import { DECLARED, FAMILY_NAMES, GRID } from './grid';
 

@@ -1,5 +1,5 @@
-import type { SerializedDeclarations } from '../state/declarations';
-import type { ThemeFile } from '../state/theme-file';
+import type { SerializedDeclarations } from '../state/stores/declarations';
+import type { ThemeFile } from '../state/theme/theme-file';
 
 /** One brand, whole: a theme is two themes. */
 export interface ThemePair {

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { parseTheme, readRamp } from '@fmmenchi/theme';
 
-import { basesOf, darkBasesOf } from '../app/state/bases';
+import { basesOf, darkBasesOf } from '../app/state/theme/bases';
 
 /**
  * THE REFERENCE THEME AS THE WIZARD READS IT: from the shipped stylesheets, through the

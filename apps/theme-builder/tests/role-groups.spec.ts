@@ -17,7 +17,7 @@ import {
   ROLE_GROUPS,
   UNGROUPED_PAIRS,
   UNGROUPED_ROLES,
-} from '../app/state/role-groups';
+} from '../app/state/theme/role-groups';
 
 const require = createRequire(import.meta.url);
 const declared = parseTheme(

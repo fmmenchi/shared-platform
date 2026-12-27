@@ -30,15 +30,15 @@ pnpm nx build @fmmenchi/theme-builder      # static: build/client, no server
 
 ## Where things are
 
-`root.tsx` is the document, the tokens and the error page → `state/wizard-stores.tsx` is the state →
+`root.tsx` is the document, the tokens and the error page → `state/stores/wizard-stores.tsx` is the state →
 `components/shell/app-shell.tsx` is the frame → `routes/build.tsx` is the stepper → `routes/steps/<step>/` is one step.
 
-| folder                 | holds                                                                                  |
-| :--------------------- | :------------------------------------------------------------------------------------- |
-| `routes/steps/<step>/` | the page (`<step>.tsx`) and every part only it uses: components, hooks, its schema     |
-| `components/`          | what is drawn around or inside every step: `layout/`, `shell/` (the frame), `preview/` |
-| `state/`               | what several steps share: the stores, the list of steps, the theme file                |
-| `host/`                | `ThemeHost` and its two adapters                                                       |
+| folder                 | holds                                                                                                                               |
+| :--------------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| `routes/steps/<step>/` | `route.tsx` is the page; `components/` is what it draws; `logic/` is what it does not: schemas, hooks, form wiring                  |
+| `components/`          | what is drawn around or inside every step: `layout/`, `shell/` (the frame), `preview/`                                              |
+| `state/`               | what several steps share: `stores/` (React state), `url/` (the step, the scheme, the preview), `theme/` (plain functions, no React) |
+| `host/`                | `ThemeHost` and its two adapters                                                                                                    |
 
 - **A step's folder never imports another's.** What two of them need goes to `state/`, which imports
   from none of them.
@@ -218,7 +218,7 @@ reachable at any time).
   `tests/reference.ts` reads it too. `ramp.spec.ts` still asserts that every rung built from the
   reference bases is the rung that ships.
 - **What step 2 exposes is decided by which numbers carry the guarantee, not by taste.** The two
-  ends are offered; the chroma factors and the rung count are not — see the table in `state/ramp-shape.ts`.
+  ends are offered; the chroma factors and the rung count are not — see the table in `state/theme/ramp-shape.ts`.
   Every offered option is PROBED (`ramp-probe.ts`) by building the theme it would produce and
   running the real `validateTheme`, so the control cannot hand a person a theme that fails on step
   four. `probeShape` never throws: `generateTheme` throws on a hole, which is right for a build step
@@ -286,7 +286,7 @@ nothing to compute a brand's dark colours from.
 
 ## Step one is live, and the set check gates the advance
 
-The light seven reach the store AS THEY CHANGE (`live-bases.tsx`, a `watch` subscription on the
+The light seven reach the store AS THEY CHANGE (`sync-colours-to-store.tsx`, a `watch` subscription on the
 form), and "Check and continue" runs the SET validation and then only navigates. Step one used to be
 half committed and half live — light on submit, dark as you type — with two consequences both
 watched happening: the dark seven could not follow a light edit until you continued (so "Re-derive
@@ -299,7 +299,7 @@ about the set-level checks (a theme these seven cannot make readable), and those
 did, on submit, gating step two. They never gated the WRITE, and nothing a colour input produces is
 malformed; `parseBasesShape` checks the shape anyway before the store is touched. A theme that fails
 a contrast floor is still a theme, and showing it failing while it is fixed is what the rail is for.
-`tests/live-bases.spec.tsx` holds the boundary: the store moves on a valid edit, the dark seven move
+`tests/sync-colours-to-store.spec.tsx` holds the boundary: the store moves on a valid edit, the dark seven move
 with it, a malformed value is refused, and "Back to the reference colours" resets the FORM as well as
 the store (through the store's own `reset`, which keeps the follow — the two-write version it
 replaced stopped the dark seven from following, a hand edit as far as the store could tell).

@@ -2,12 +2,12 @@ import { completeTheme, type Bases } from '@fmmenchi/theme';
 import { act, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { useBuiltTheme } from '../app/routes/steps/review/use-built-theme';
-import { useBases } from '../app/state/bases-store';
-import { hydrateDeclarations } from '../app/state/declarations';
-import { readDeclarations } from '../app/state/declarations.server';
-import { useRoleOverrides } from '../app/state/role-overrides';
-import { WizardStores } from '../app/state/wizard-stores';
+import { useBuiltTheme } from '../app/routes/steps/review/logic/use-built-theme';
+import { useBases } from '../app/state/stores/bases-store';
+import { hydrateDeclarations } from '../app/state/stores/declarations';
+import { readDeclarations } from '../app/state/theme/declarations.server';
+import { useRoleOverrides } from '../app/state/stores/role-overrides';
+import { WizardStores } from '../app/state/stores/wizard-stores';
 import { REFERENCE_BASES } from './reference';
 
 /**
@@ -18,33 +18,46 @@ import { REFERENCE_BASES } from './reference';
 const serialized = readDeclarations();
 const reference = hydrateDeclarations(serialized);
 
-let wizard: {
+interface Wizard {
   bases: ReturnType<typeof useBases>;
   light: ReturnType<typeof useRoleOverrides>;
   built: ReturnType<typeof useBuiltTheme>;
-};
-
-function Probe() {
-  wizard = {
-    bases: useBases(),
-    light: useRoleOverrides('light'),
-    built: useBuiltTheme(),
-  };
-  return null;
 }
 
-const pick = (colours: Partial<Bases>) =>
-  act(() => wizard.bases.setBases({ ...REFERENCE_BASES, ...colours }));
-const role = (name: string) =>
-  wizard.built.themes?.light.declarations[`--fm-color-${name}`];
+/** The wizard's own stores, and what they hold after the last render. */
+function openWizard(): () => Wizard {
+  const seen: { current: Wizard | null } = { current: null };
 
-beforeEach(() => {
+  function Probe() {
+    seen.current = {
+      bases: useBases(),
+      light: useRoleOverrides('light'),
+      built: useBuiltTheme(),
+    };
+    return null;
+  }
+
   render(
     <WizardStores declarations={serialized}>
       <Probe />
     </WizardStores>,
   );
+
+  return () => {
+    if (!seen.current) throw new Error('The probe never rendered.');
+    return seen.current;
+  };
+}
+
+let wizard: () => Wizard;
+beforeEach(() => {
+  wizard = openWizard();
 });
+
+const pick = (colours: Partial<Bases>) =>
+  act(() => wizard().bases.setBases({ ...REFERENCE_BASES, ...colours }));
+const role = (name: string) =>
+  wizard().built.themes?.light.declarations[`--fm-color-${name}`];
 
 describe('the roles the wizard starts from', () => {
   it.each([
@@ -61,7 +74,7 @@ describe('the roles the wizard starts from', () => {
         Object.entries(declarations).filter(([name]) =>
           name.startsWith('--fm-color-'),
         );
-      const built = wizard.built.themes?.[scheme as 'light' | 'dark'];
+      const built = wizard().built.themes?.[scheme as 'light' | 'dark'];
       expect(roles(built?.declarations)).toEqual(roles(expected.declarations));
     }
   });
@@ -73,18 +86,18 @@ describe('the roles the wizard starts from', () => {
     pick({ primary: '#ff5a5f' });
     expect(role('primary')).not.toBe(shipped);
 
-    act(() => wizard.bases.reset());
+    act(() => wizard().bases.reset());
     expect(role('primary')).toBe(shipped);
   });
 
   it('give way to a rung chosen by hand, and keep it when the colour moves', () => {
     pick({ primary: '#ff5a5f' });
     act(() =>
-      wizard.light.setOverride('primary', 'var(--fm-palette-primary-800)'),
+      wizard().light.setOverride('primary', 'var(--fm-palette-primary-800)'),
     );
     pick({ primary: '#635bff' });
 
-    expect(wizard.light.overrides['--fm-color-primary']).toBe(
+    expect(wizard().light.overrides['--fm-color-primary']).toBe(
       'var(--fm-palette-primary-800)',
     );
   });

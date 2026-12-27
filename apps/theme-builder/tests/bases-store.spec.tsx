@@ -4,8 +4,8 @@ import { converter, formatHex, parse } from 'culori';
 import { describe, expect, it } from 'vitest';
 
 import { REFERENCE_BASES, REFERENCE_DARK_BASES } from './reference';
-import { DARK_BASE_LIGHTNESS } from '../app/state/bases';
-import { BasesProvider, useBases } from '../app/state/bases-store';
+import { DARK_BASE_LIGHTNESS } from '../app/state/theme/bases';
+import { BasesProvider, useBases } from '../app/state/stores/bases-store';
 
 /**
  * THE DARK SEVEN FOLLOW THE LIGHT SEVEN UNTIL SOMEBODY TYPES ONE, and both halves of

@@ -3,7 +3,7 @@ import { NavLink } from '@fmmenchi/ui/nav-link';
 import { Link, useLocation } from 'react-router';
 
 import { Cluster } from '../layout/cluster';
-import { isPreviewOpen, withPreview } from '../../state/preview-open';
+import { isPreviewOpen, withPreview } from '../../state/url/preview-open';
 import { ThemeSwitcher } from './theme-switcher';
 import { Wordmark } from './wordmark';
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   homeFamilyOf,
   orderRungOptions,
-} from '../app/routes/steps/roles/rung-options';
+} from '../app/routes/steps/roles/logic/rung-options';
 
 /**
  * A ROLE'S RUNG MENU OFFERS EVERY FAMILY, IN THE ORDER THAT ROLE READS THEM.

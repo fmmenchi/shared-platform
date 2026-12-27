@@ -1,0 +1,38 @@
+import { Button } from '@fmmenchi/ui/button';
+import { useFormContext } from 'react-hook-form';
+
+import { useBases } from '../../../../state/stores/bases-store';
+import type { BasesValues } from '../logic/colours-shape';
+
+/**
+ * BACK TO THE REFERENCE COLOURS, on the form and the store together.
+ *
+ * It was a button that wrote the reference seven into the store and left the form
+ * where it was — so the page showed the colours a person had typed while the store
+ * held the design system's, and nothing on screen said which was real. Now that the
+ * store follows the form, the two would have disagreed until the next edit, so the
+ * form is reset too, through the library's own `reset`.
+ *
+ * And it uses the STORE's reset rather than two writes. The two writes were
+ * `setBases(REFERENCE_BASES)` and `setDarkBases(REFERENCE_DARK_BASES)`, and the second
+ * is a hand edit as far as the store can tell: it stopped the dark seven from
+ * following, so "back to the reference" left the wizard in the one state the reference
+ * never has. `reset()` puts the follow back, which `bases-store.spec.tsx` asserts.
+ */
+export function ResetColoursButton() {
+  const form = useFormContext<BasesValues>();
+  const { reference, reset } = useBases();
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      onClick={() => {
+        form.reset(reference);
+        reset();
+      }}
+    >
+      Back to the reference colours
+    </Button>
+  );
+}

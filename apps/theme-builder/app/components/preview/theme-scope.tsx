@@ -1,7 +1,7 @@
 import { colorVar, type ColorRole, type Theme } from '@fmmenchi/theme';
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 
-import type { Scheme } from '../../state/declarations';
+import type { Scheme } from '../../state/stores/declarations';
 
 /**
  * RENDER A SUBTREE UNDER A THEME — the preview's whole mechanism.
@@ -16,7 +16,7 @@ import type { Scheme } from '../../state/declarations';
  *
  * `draft-theme.tsx` used to hold the draft as a CSS STRING, on the argument that "the
  * wizard's state is the generated stylesheet, so what a person sees is byte-for-byte
- * what the generator writes". `state/theme-file.ts` says the opposite, and says it as a
+ * what the generator writes". `state/theme/theme-file.ts` says the opposite, and says it as a
  * rule: there is NO CSS emitter in this app, because the handoff is a JSON file of
  * declarations and the generator is the one thing that renders CSS — "a second
  * renderer for the same bytes would be two renderings of one decision".
@@ -34,7 +34,7 @@ import type { Scheme } from '../../state/declarations';
  *   the roles are already RESOLVED literals, so there is nothing left to cascade:
  *   a descendant's `var(--fm-color-primary)` reads what is set here and stops;
  *
- *   it renders no CSS text anywhere, so the rule in `state/theme-file.ts` holds and
+ *   it renders no CSS text anywhere, so the rule in `state/theme/theme-file.ts` holds and
  *   there is still exactly one renderer of a stylesheet, in the generator;
  *
  *   and the trap `scoped-theme.test.tsx` documents does not apply. A block

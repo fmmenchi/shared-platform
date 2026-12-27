@@ -10,8 +10,8 @@ import {
   editingScheme,
   useEditingScheme,
   withScheme,
-} from '../app/state/editing-scheme';
-import { useStepLink } from '../app/state/use-step-link';
+} from '../app/state/url/editing-scheme';
+import { useStepLink } from '../app/state/url/use-step-link';
 
 /**
  * ONE QUESTION, ASKED ONCE. Step one, step two, step three and the preview rail each

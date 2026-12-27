@@ -5,8 +5,8 @@ import { Link, useLocation } from 'react-router';
 
 import { Cluster } from '../layout/cluster';
 import { ThemePreview } from '../preview/theme-preview';
-import { EditingSchemeSwitch } from '../../state/editing-scheme';
-import { withPreview } from '../../state/preview-open';
+import { EditingSchemeSwitch } from '../../state/url/editing-scheme';
+import { withPreview } from '../../state/url/preview-open';
 
 /**
  * THE PREVIEW, DOCKED — a region of the shell rather than a box inside the content,

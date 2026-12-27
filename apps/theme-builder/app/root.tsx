@@ -18,8 +18,8 @@ import { AppShell } from './components/shell/app-shell';
 import { RouteError } from './components/shell/route-error';
 import { BOOT_SCRIPT } from './components/shell/scheme-choice';
 import { UiAdapters } from './components/shell/ui-adapters';
-import { readDeclarations } from './state/declarations.server';
-import { WizardStores } from './state/wizard-stores';
+import { readDeclarations } from './state/theme/declarations.server';
+import { WizardStores } from './state/stores/wizard-stores';
 
 export const meta: MetaFunction = () => [
   { title: 'Theme builder — @fmmenchi/ui' },

@@ -1,4 +1,4 @@
-import type { SerializedDeclarations } from '../state/declarations';
+import type { SerializedDeclarations } from '../state/stores/declarations';
 import type { Delivery, ThemeHost } from './theme-host';
 
 /** Sent with every call: the server refuses a request without it (ADR-0033 §4). */

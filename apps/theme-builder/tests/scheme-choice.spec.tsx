@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Scheme } from '../app/state/declarations';
+import type { Scheme } from '../app/state/stores/declarations';
 import {
   BOOT_SCRIPT,
   SCHEMES,

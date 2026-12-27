@@ -5,9 +5,9 @@ import { NavLink, Outlet, useLocation } from 'react-router';
 
 import { Cluster } from '../components/layout/cluster';
 import { Stack } from '../components/layout/stack';
-import { EditingSchemeSwitch } from '../state/editing-scheme';
-import { STEPS, slugOf, statusOf } from '../state/steps';
-import { useStepLink } from '../state/use-step-link';
+import { EditingSchemeSwitch } from '../state/url/editing-scheme';
+import { STEPS, slugOf, statusOf } from '../state/url/steps';
+import { useStepLink } from '../state/url/use-step-link';
 
 /**
  * THE WIZARD — the chrome every step shares, on the reference theme.

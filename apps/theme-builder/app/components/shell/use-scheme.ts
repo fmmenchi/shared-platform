@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
-import type { Scheme } from '../../state/declarations';
+import type { Scheme } from '../../state/stores/declarations';
 import {
   DARK_QUERY,
   STORAGE_KEY,

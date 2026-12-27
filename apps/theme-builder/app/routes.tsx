@@ -36,12 +36,9 @@ import {
 export default [
   index('./routes/index.tsx'),
   layout('./routes/build.tsx', [
-    route(
-      'steps/brand-colours',
-      './routes/steps/brand-colours/brand-colours.tsx',
-    ),
-    route('steps/palette', './routes/steps/palette/palette.tsx'),
-    route('steps/roles', './routes/steps/roles/roles.tsx'),
-    route('steps/review', './routes/steps/review/review.tsx'),
+    route('steps/brand-colours', './routes/steps/brand-colours/route.tsx'),
+    route('steps/palette', './routes/steps/palette/route.tsx'),
+    route('steps/roles', './routes/steps/roles/route.tsx'),
+    route('steps/review', './routes/steps/review/route.tsx'),
   ]),
 ] satisfies RouteConfig;
