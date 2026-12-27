@@ -10,8 +10,8 @@ import {
 import { converter, formatHex, parse } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import { REFERENCE_BASES, REFERENCE_DARK_BASES } from '../app/bases';
-import { DARK_REFERENCE_RAMP } from '../app/ramp';
+import { REFERENCE_BASES, REFERENCE_DARK_BASES } from './reference';
+import { DARK_REFERENCE_RAMP } from './reference';
 
 /**
  * THE DARK THEME THE WIZARD BUILDS IS THE ONE THE DESIGN SYSTEM SHIPS.

@@ -2,14 +2,14 @@ import { generatePalette } from '@fmmenchi/theme';
 import { displayable } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import { REFERENCE_BASES } from '../app/bases';
-import { probeShape } from '../app/ramp-probe';
+import { REFERENCE_BASES } from './reference';
+import { probeShape } from '../app/palette/ramp-probe';
 import {
   DARK_END_CHOICES,
-  REFERENCE_RAMP,
-  REFERENCE_SHAPE,
-  buildRamp,
-} from '../app/ramp';
+  reshapeRamp,
+  shapeOf,
+} from '../app/wizard/ramp-shape';
+import { DARK_REFERENCE_RAMP, REFERENCE_RAMP } from './reference';
 import { DECLARED, FAMILY_NAMES, GRID } from './grid';
 
 /**
@@ -31,19 +31,35 @@ import { DECLARED, FAMILY_NAMES, GRID } from './grid';
  * knows the seven actual bases, so it can ask the real validator what THOSE allow —
  * usually more. That only works if "ask" means asking rather than guessing.
  */
+const REFERENCE_SHAPE = shapeOf(REFERENCE_RAMP);
+
 describe('the ramp shape', () => {
   it('reproduces REFERENCE_RAMP when nothing has been moved', () => {
     // The one that makes `ramp.spec.ts` still mean something. Every property there is
     // asserted on `REFERENCE_RAMP`, and it carries over to what the app renders only
     // if the default shape rebuilds it EXACTLY — a gap computed as (0.90 - 0.26) / 8
-    // has to come out 0.08 and not 0.07999999999999999, which is why `buildRamp`
+    // has to come out 0.08 and not 0.07999999999999999, which is why `reshapeRamp`
     // rounds.
-    expect(buildRamp(REFERENCE_SHAPE)).toEqual(REFERENCE_RAMP);
+    expect(reshapeRamp(REFERENCE_RAMP, REFERENCE_SHAPE)).toEqual(
+      REFERENCE_RAMP,
+    );
+    expect(
+      reshapeRamp(DARK_REFERENCE_RAMP, shapeOf(DARK_REFERENCE_RAMP)),
+    ).toEqual(DARK_REFERENCE_RAMP);
+  });
+
+  it('offers the shipped end in both schemes, so the control opens on a choice', () => {
+    expect(DARK_END_CHOICES.light).toContain(shapeOf(REFERENCE_RAMP).darkEnd);
+    expect(DARK_END_CHOICES.dark).toContain(
+      shapeOf(DARK_REFERENCE_RAMP).darkEnd,
+    );
   });
 
   it('keeps the rung COUNT below the 100, re-spacing to reach the new end', () => {
-    for (const darkEnd of DARK_END_CHOICES) {
-      const main = buildRamp({ darkEnd }).filter((rung) => rung.step >= 100);
+    for (const darkEnd of DARK_END_CHOICES.light) {
+      const main = reshapeRamp(REFERENCE_RAMP, { darkEnd }).filter(
+        (rung) => rung.step >= 100,
+      );
 
       // THE COUNT IS NOT A CHOICE. The alias map in `vars.css` names steps by number,
       // so dropping the 300 would not restyle the scale — it would leave
@@ -83,9 +99,9 @@ describe('the ramp shape', () => {
     //
     // What is left to hold is the ORDER: the ramp reads lightest first, so the 25
     // comes before the 50 even though the 50 is the one that was added first.
-    for (const darkEnd of DARK_END_CHOICES) {
+    for (const darkEnd of DARK_END_CHOICES.light) {
       expect(
-        buildRamp({ darkEnd })
+        reshapeRamp(REFERENCE_RAMP, { darkEnd })
           .map((rung) => rung.step)
           .slice(0, 3),
         `dark end ${darkEnd}`,
@@ -94,7 +110,7 @@ describe('the ramp shape', () => {
   });
 
   it('keeps every offered shape inside sRGB, for every brand on the grid', () => {
-    // THE ONE THAT DEFENDS THE BOUND ON `DARK_END_CHOICES`. `buildRamp` carries the
+    // THE ONE THAT DEFENDS THE BOUND ON `DARK_END_CHOICES`. `reshapeRamp` carries the
     // chroma factors over by STEP rather than recomputing them at the new lightness,
     // and each factor is the gamut ceiling at the REFERENCE lightness. That is safe
     // only because the choices go one way: moving the dark end UP raises the ceiling
@@ -103,8 +119,8 @@ describe('the ramp shape', () => {
     // ships a rung less saturated than its own number claims.
     const outside: string[] = [];
 
-    for (const darkEnd of DARK_END_CHOICES) {
-      const ramp = buildRamp({ darkEnd });
+    for (const darkEnd of DARK_END_CHOICES.light) {
+      const ramp = reshapeRamp(REFERENCE_RAMP, { darkEnd });
 
       for (const [label, bases] of GRID) {
         const palette = generatePalette(bases, ramp) as Record<
@@ -132,7 +148,7 @@ describe('probing a shape against real bases', () => {
     const verdict = probeShape(
       DECLARED,
       REFERENCE_BASES,
-      buildRamp(REFERENCE_SHAPE),
+      reshapeRamp(REFERENCE_RAMP, REFERENCE_SHAPE),
     );
 
     // The reason is read first: a bare `allowed` failure says nothing, and the
@@ -149,7 +165,11 @@ describe('probing a shape against real bases', () => {
       ([label, bases]) =>
         [
           label,
-          probeShape(DECLARED, bases, buildRamp({ darkEnd: 0.34 })),
+          probeShape(
+            DECLARED,
+            bases,
+            reshapeRamp(REFERENCE_RAMP, { darkEnd: 0.34 }),
+          ),
         ] as const,
     ).filter(([, verdict]) => !verdict.allowed);
 
@@ -171,7 +191,7 @@ describe('probing a shape against real bases', () => {
     const lighter = probeShape(
       DECLARED,
       REFERENCE_BASES,
-      buildRamp({ darkEnd: 0.3 }),
+      reshapeRamp(REFERENCE_RAMP, { darkEnd: 0.3 }),
     );
 
     expect(typeof lighter.allowed).toBe('boolean');
@@ -196,7 +216,7 @@ describe('probing a shape against real bases', () => {
     const verdict = probeShape(
       repointed,
       REFERENCE_BASES,
-      buildRamp({ darkEnd: 0.26 }),
+      reshapeRamp(REFERENCE_RAMP, { darkEnd: 0.26 }),
     );
 
     expect(verdict.allowed).toBe(false);

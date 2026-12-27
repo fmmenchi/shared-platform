@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { homeFamilyOf, orderRungOptions } from '../app/role-overrides';
+import { homeFamilyOf, orderRungOptions } from '../app/roles/rung-options';
 
 /**
  * A ROLE'S RUNG MENU OFFERS EVERY FAMILY, IN THE ORDER THAT ROLE READS THEM.

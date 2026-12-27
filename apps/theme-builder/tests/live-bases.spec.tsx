@@ -2,9 +2,11 @@ import { act, render } from '@testing-library/react';
 import { FormProvider, useForm, type UseFormReturn } from 'react-hook-form';
 import { describe, expect, it } from 'vitest';
 
-import { BasesProvider, REFERENCE_BASES, useBases } from '../app/bases';
-import type { BasesValues } from '../app/bases.schema';
-import { BackToReference, LiveBases } from '../app/live-bases';
+import { REFERENCE_BASES } from './reference';
+import { BasesProvider, useBases } from '../app/wizard/bases-store';
+import type { BasesValues } from '../app/brand-colours/bases-shape';
+import { BackToReference } from '../app/brand-colours/back-to-reference';
+import { LiveBases } from '../app/brand-colours/live-bases';
 
 /**
  * THE LIGHT SEVEN REACH THE STORE AS THEY CHANGE, and only as a well-formed set.
@@ -50,7 +52,7 @@ function harness() {
   }
 
   const view = render(
-    <BasesProvider>
+    <BasesProvider reference={REFERENCE_BASES}>
       <Probe />
       <Form />
     </BasesProvider>,

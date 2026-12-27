@@ -1,6 +1,6 @@
 import { redirect } from 'react-router';
 
-import { FIRST_STEP, pathOf } from '../steps';
+import { FIRST_STEP, pathOf } from '../wizard/steps';
 
 /**
  * `/` SENDS YOU INTO THE SEQUENCE, and holds nothing of its own.
@@ -29,7 +29,7 @@ import { FIRST_STEP, pathOf } from '../steps';
  * entry point with it, which is the whole point of that array being the one place the
  * sequence is declared.
  */
-export function loader() {
+export function clientLoader() {
   return redirect(pathOf(FIRST_STEP));
 }
 

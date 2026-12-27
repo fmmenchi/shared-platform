@@ -11,7 +11,7 @@ import {
   slugOf,
   statusOf,
   stepPath,
-} from '../app/steps';
+} from '../app/wizard/steps';
 
 /**
  * THE ROUTE TABLE AND THE STEP LIST ARE THE SAME FACT, WRITTEN TWICE.

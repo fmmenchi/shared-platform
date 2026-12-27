@@ -1,11 +1,13 @@
 import { Heading } from '@fmmenchi/ui/heading';
-
-import { EditingSchemeSwitch } from '../editing-scheme';
 import { Stepper } from '@fmmenchi/ui/stepper';
 import { StepperItem } from '@fmmenchi/ui/stepper-item';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
-import { STEPS, slugOf, statusOf, useStepLink } from '../steps';
+import { Cluster } from '../components/cluster';
+import { Stack } from '../components/stack';
+import { EditingSchemeSwitch } from '../wizard/editing-scheme';
+import { STEPS, slugOf, statusOf } from '../wizard/steps';
+import { useStepLink } from '../wizard/use-step-link';
 
 /**
  * THE WIZARD — the chrome every step shares, on the reference theme.
@@ -23,7 +25,7 @@ import { STEPS, slugOf, statusOf, useStepLink } from '../steps';
  *
  * IT NO LONGER LOADS THE DECLARATIONS, and it no longer holds the preview.
  *
- * Both moved to `root.tsx` and for one reason: the preview is a DOCKED RAIL now, and
+ * Both live above the routes, in `root.tsx` and `shell/`, and for one reason: the preview is a DOCKED RAIL now, and
  * a region of `AppLayout` has to be a direct child of it — `.layout > aside` is how
  * the shell places one. A rail rendered in here would be a box inside `main`, which
  * is what it was, and it read as a card floating in the page rather than as a side of
@@ -41,13 +43,7 @@ export default function Build() {
   const stepLink = useStepLink();
 
   return (
-    <div
-      style={{
-        display: 'grid',
-        gap: 'var(--fm-space-stack-l)',
-        padding: 'var(--fm-space-inset-l)',
-      }}
-    >
+    <Stack gap="l" style={{ padding: 'var(--fm-space-inset-l)' }}>
       {/* THE SWITCH SITS WITH THE TITLE, one for the whole wizard rather than one
           per step. It governs steps one to three alike, so repeating it three times
           was three drawings of one control — the same mistake, one level up, that
@@ -57,18 +53,10 @@ export default function Build() {
           violation came from, so "the theme you are editing" has no answer there and a
           two-state control would be a false statement. The rail keeps its own, so the
           preview is still steerable from that step. */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 'var(--fm-space-inline-m)',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
+      <Cluster gap="m" justify="space-between">
         <Heading level={1}>Build a theme</Heading>
         {current !== 'review' && <EditingSchemeSwitch />}
-      </div>
+      </Cluster>
 
       {/* `aria-label` rather than a `label` prop: the design system's stepper
         names itself from its own localized copy ("Progress") and takes an
@@ -90,6 +78,6 @@ export default function Build() {
       </Stepper>
 
       <Outlet />
-    </div>
+    </Stack>
   );
 }

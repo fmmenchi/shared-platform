@@ -1,10 +1,10 @@
 import { PALETTE_FAMILIES } from '@fmmenchi/theme';
 import { describe, expect, it } from 'vitest';
 
-import { REFERENCE_BASES, REFERENCE_DARK_BASES } from '../app/bases';
-import { makeBasesSchema } from '../app/bases.schema';
-import { hydrateDeclarations } from '../app/declarations';
-import { readDeclarations } from '../app/declarations.server';
+import { REFERENCE_BASES, REFERENCE_DARK_BASES } from './reference';
+import { makeBasesSchema } from '../app/brand-colours/bases.schema';
+import { hydrateDeclarations } from '../app/wizard/declarations';
+import { readDeclarations } from '../app/wizard/declarations.server';
 
 /**
  * WHAT THIS SUITE IS FOR.

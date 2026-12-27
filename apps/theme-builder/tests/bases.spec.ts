@@ -5,19 +5,14 @@ import { PALETTE_FAMILIES, parseCssVars, resolveCssVar } from '@fmmenchi/theme';
 import { differenceEuclidean, converter, formatHex, parse } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import { REFERENCE_BASES } from '../app/bases';
+import { REFERENCE_BASES } from './reference';
 
 /**
- * THE FORM'S DEFAULTS ARE THE SHIPPED BRAND, AND THIS IS WHAT KEEPS THEM SO.
+ * THE FORM OPENS ON THE BRAND THE STYLESHEET SHIPS.
  *
- * `vars.css` states the bases in oklch; the form needs hex, because that is what
- * `<input type="color">` gives and takes. Converting at run time would mean the app
- * carrying a colour library to render its own initial state, so the values are
- * converted once and written down — which is exactly the kind of copy that goes
- * stale in silence.
- *
- * It has already earned its place: the first version of that list was seven colours
- * guessed by eye, and every one of them was wrong.
+ * `vars.css` states the bases in oklch; `<input type="color">` gives and takes hex, so
+ * `basesOf` converts. These hold the conversion: the right families, the colour a person
+ * would see, and the exact spelling the control returns.
  */
 const varsPath = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -27,7 +22,7 @@ const varsPath = join(
 const toOklch = converter('oklch');
 const deltaE = differenceEuclidean('oklch');
 
-describe('REFERENCE_BASES', () => {
+describe('the bases the form opens on', () => {
   const declared = parseCssVars(readFileSync(varsPath, 'utf8'));
 
   it('names every palette family, and nothing else', () => {

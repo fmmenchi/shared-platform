@@ -15,7 +15,7 @@
 @import '@fmmenchi/tokens/styles/baseline.css';
 /*
  * THE DARK PRESET, so the shell can follow the system. It selects on
- * `[data-theme='dark']`, which `theme-choice.ts` puts on `<html>` — before the first
+ * `[data-theme='dark']`, which `scheme-choice.ts` puts on `<html>` — before the first
  * paint from an inline script, and afterwards from the header's switcher. It was not
  * imported at all before this, which is why the shell was light whatever the OS said.
  * The preview rail is untouched by it: `ThemeScope` sets the roles inline, and inline
