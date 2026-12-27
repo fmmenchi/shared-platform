@@ -40,6 +40,7 @@ Read these. Nineteen decisions, grouped as they are actually made.
 | [0030](./0030-an-announcement-is-an-event.md)         | An announcement is an event, and announcing is not releasing             |
 | [0031](./0031-being-describable-is-a-fact.md)         | Being describable is a fact; the release record decides who gets an SBOM |
 | [0032](./0032-tokens-gain-a-primitive-layer.md)       | Tokens gain a primitive layer, derived with relative colour              |
+| [0033](./0033-theme-builder-gui.md)                   | The theme generator: one way into a workspace, an app with two hosts     |
 | [0034](./0034-a-side-panel-is-not-a-drawer.md)        | A non-modal side panel is not a drawer (proposed)                        |
 | [0035](./0035-a-tag-is-a-value-you-can-take-back.md)  | A tag is a value you can take back (proposed)                            |
 
@@ -51,7 +52,6 @@ Decided on paper, awaiting review — not yet in force.
 | ------------------------------------------------------ | ------------------------------------------------------------------------ |
 | [0027](./0027-dates-and-calendar.md)                   | Dates: a native field, and a Calendar for what it cannot do              |
 | [0028](./0028-combobox.md)                             | Combobox: the first control we draw ourselves, and its cost              |
-| [0033](./0033-theme-builder-gui.md)                    | The theme generator: one way into a workspace, an app with two hosts     |
 | [0036](./0036-transactional-email-is-its-own-layer.md) | Transactional email is its own layer, not a notify transport             |
 | [0037](./0037-shared-lint-and-format-configs.md)       | Lint and format policy is shared; project architecture is not (proposed) |
 

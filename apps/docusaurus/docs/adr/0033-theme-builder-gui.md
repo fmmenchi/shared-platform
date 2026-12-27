@@ -1,11 +1,11 @@
 # ADR 0033 — The theme generator: one way into a workspace, and an app with two hosts
 
-- **Status:** proposed (2026-08-30) — **rewritten in place 2026-12-27**
-- **Date:** 2026-08-30, rewritten 2026-12-27
+- **Status:** accepted (2026-12-27)
+- **Date:** 2026-08-30, rewritten and accepted 2026-12-27
 - **Deciders:** Fabio Menchicchi
 
-> **Why rewritten rather than superseded.** This ADR was never accepted, and the
-> [index](./README.md) lets a proposed ADR be updated. Its first version (1090 lines, in the git
+> **Why rewritten rather than superseded.** This ADR was still proposed when it was rewritten, and
+> the [index](./README.md) lets a proposed ADR be updated. Its first version (1090 lines, in the git
 > history of this file) described a system that was not built; superseding it would have added a
 > number whose only content was "the previous one was wrong". The points the code cites from it
 > still hold and are restated below, so every `ADR-0033` reference still lands on what it meant.
@@ -82,8 +82,13 @@ nx g @fmmenchi/nx-theme-generator:theme acme --project=web --gui                
 nx g @fmmenchi/nx-theme-generator:theme acme --project=web --from=acme.theme.json  # expert
 ```
 
-An `x-prompt` on `--primary` makes the simple mode interactive when no flag is given, and Nx
-Console renders the generator as a form — both for free.
+With no flag at all the generator asks for the one colour it needs. It asks by itself and not with
+an `x-prompt`: Nx prompts for every option left out, so that would ask for a colour under `--from`
+and `--gui` too. Without a terminal it fails, naming the three ways in. Nx Console renders the
+generator as a form for free.
+
+The simple mode writes **light and dark together**, as `acme` and `acme-dark`: somebody who picks
+one colour expects a whole theme. `--scheme` narrows it to one.
 
 ### 2 · Simple is expert with the defaults filled in
 
@@ -113,7 +118,8 @@ with the engine, changing only `primary`:
 
 So the simple mode **points the fill, its hover and its active at the legal rungs closest to the
 picked colour**, instead of keeping the reference's 700/800/900. That is a search over a handful of
-rungs with `validateTheme` as the judge, not the constraint solver withdrawn below. And it **shows
+rungs with `validateTheme` as the judge, not the constraint solver withdrawn below. It applies to
+light; a dark theme derives a base for its own lightness, so the reference's rung already is it. And it **shows
 the colour it arrived at** next to the one it was given: a light yellow cannot be a fill here,
 because the contract asks 3:1 between `primary` and the page, and a person should learn that from
 the generator rather than from their own app.
@@ -198,11 +204,12 @@ the app never touches the workspace.
 
 ### 5 · Compatible means: with what is installed, and it is declared
 
-- The plugin declares `@fmmenchi/tokens` as a **`peerDependency`**, with a range tied to the
-  contract it bundles.
+- The plugin declares `@fmmenchi/tokens` as a **`peerDependency`**, from the version whose
+  roles it bundles. A lower bound and not an exact version, because tokens releases far more often
+  than its roles change.
 - Every theme file states the **contract version** it was made against. `--from` compares it with
-  the installed one before validating, so a file from the standalone app built on another version
-  says so instead of failing on a role it never heard of.
+  the installed one and says when they differ. It does not refuse for that: whether the theme still
+  fits is what validation answers, and the message then carries both.
 
 ### 6 · The ramp is computed, and stated once
 
@@ -232,9 +239,8 @@ The code cites these, and they stand:
   boundary) and which rung a role points at (contrast) are two decisions that fail differently.
 - **A rung states its lightness absolutely**, not as an offset from its base. That is what makes a
   pair that clears its floor for one brand clear it for every brand.
-  `apps/theme-builder/tests/ramp.spec.ts` asserts it for light over the 144-brand grid; the dark
-  theme with derived bases was measured on the same grid for this rewrite, 0 failures, and has **no
-  test yet**. It guarantees that a picked colour gives a legal theme. It does not guarantee that the
+  `apps/theme-builder/tests/simple-mode.spec.ts` asserts it in both schemes over the 144-brand
+  grid. It guarantees that a picked colour gives a legal theme. It does not guarantee that the
   theme shows that colour (§2).
 
 ## Withdrawn from the first version
@@ -249,15 +255,13 @@ The code cites these, and they stand:
 
 ## Not decided here
 
-1. Whether the simple mode writes **light and dark** in one command, or one `--scheme` per command
-   as today.
-2. Whether the preview's `@fmmenchi/ui` — the one bundled into the plugin, not the person's — is
+1. Whether the preview's `@fmmenchi/ui` — the one bundled into the plugin, not the person's — is
    tied to theirs by a peer range, or the skew is accepted (validation is on their tokens either way).
-3. **Where the standalone app lives:** a public static page, a page of the docs site, or nowhere
+2. **Where the standalone app lives:** a public static page, a page of the docs site, or nowhere
    yet. Publishing it is a deploy, and the owner's call.
-4. Whether the standalone app also offers the **CSS** for direct download. It is convenient, and
+3. Whether the standalone app also offers the **CSS** for direct download. It is convenient, and
    it is the one path that skips the generator, so its compatibility would only be stated.
-5. The app's name: `theme-builder` is a third word for one subsystem. The rename to
+4. The app's name: `theme-builder` is a third word for one subsystem. The rename to
    `apps/theme-generator` was prepared on `refactor/theme-generator-subsystem` and can be taken
    from there.
 
