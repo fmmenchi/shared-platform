@@ -23,11 +23,11 @@ is not a function`), along with every other tool that reads the API.
 [Nx's TypeScript 7 guide](https://nx.dev/docs/kb/typescript-7):
 
 ```json
-"@typescript/native": "npm:typescript@~7.0.2",
+"@typescript/native": "npm:typescript@~7.1.2",
 "typescript": "npm:@typescript/typescript6@~6.0.2"
 ```
 
-| Runs on 7.0 (`tsc`)                        | Still runs on 6.0 (the API, or `tsc6`)                  |
+| Runs on 7.1 (`tsc`)                        | Still runs on 6.0 (the API, or `tsc6`)                  |
 | ------------------------------------------ | ------------------------------------------------------- |
 | the inferred `typecheck` and `build` tasks | Nx graph inference, typescript-eslint, Vite and its dts |
 |                                            | the `@nx/js:tsc` builds of the plugins                  |
@@ -40,11 +40,25 @@ is not a function`), along with every other tool that reads the API.
   packages while upgrading Nx to 24.1. A clean install has none, so CI is unaffected. Check with
   `pnpm --dir packages/plugins/trivy exec tsc --version`; if it says 6, delete the `node_modules`
   folders and reinstall.
-- typescript-eslint 8.74 declares an optional peer on a 7.1 build of `@typescript/native`, so
-  `pnpm peers check` reports it as unmet against 7.0.
+- typescript-eslint 8.74 declares an optional peer on a 7.1 build of `@typescript/native`, written
+  as an `npm:` alias. `pnpm peers check` (11.7) reports it as unmet on 7.1.2 as it did on 7.0.
 
 **What retires it.** TypeScript 7.1 (a new, different API) **and** Nx, typescript-eslint and Vite
 adopting it. Then `typescript` goes back to a single dependency, via `nx migrate`.
+
+## `@hookform/resolvers` is held at 7.0.26 — later versions reorder the errors
+
+**Status:** held back · **Since:** 2026-12 · **Applies to:** the two apps that use a resolver
+
+From 7.0.27 `toNestErrors` sorts the errors by the LENGTH of the field name before nesting them, so
+that a parent never overwrites its children. `FormErrorSummary` lists errors in the order the
+adapter hands them over, so a form with `email`, `password` and `tos` announces `tos` first.
+`zod.test.tsx` in `apps/ui-ports-validation` fails on it.
+
+The pin protects only this repository: an app that installs a newer resolver gets the new order.
+
+**What retires it.** `FormErrorSummary` ordering its entries by where the fields sit in the form,
+instead of trusting the order of an object's keys.
 
 ## Babel 8 presets are not adoptable yet (Nx pins `@babel/core@7`)
 
