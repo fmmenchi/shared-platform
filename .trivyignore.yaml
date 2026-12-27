@@ -20,20 +20,20 @@ vulnerabilities:
   # still `latest`), declares `^1.0.2`. An override would force a major on Docusaurus — the
   # "outside the range" case of AGENTS.md — and it cannot be PROVEN here, because nothing in
   # this workspace runs that code: Docusaurus constructs its Tinypool only when
-  # `future.faster.ssgWorkerThreads` is on, and docusaurus.config.ts sets no `future` flags,
-  # so the docs build renders on the current thread and never imports tinypool.
+  # `future.faster.ssgWorkerThreads` is on (off by default), and docusaurus.config.ts turns on only
+  # `lightningCssMinimizer`, so the docs build never imports tinypool (re-checked 2026-12-27).
   #
   # WHAT RETIRES THIS: a Docusaurus release on tinypool >=2.1.2 (or a 1.x patch). Pinned by
-  # purl so a new version is scanned on its own. Turning on `future.faster` / `future.v4`
+  # purl so a new version is scanned on its own. Turning on `ssgWorkerThreads`, or all of `future.faster` / `future.v4`,
   # makes the pool reachable — re-read these two entries before doing it.
   - id: CVE-2026-104848
     purls: ['pkg:npm/tinypool@1.1.1']
-    statement: 'Fix only in tinypool 2.x, outside Docusaurus’ ^1.0.2. Unreached: the SSG thread pool is off (no future.faster flag), the docs build never imports tinypool.'
-    expired_at: 2026-12-31
+    statement: 'Fix only in tinypool 2.x, outside Docusaurus’ ^1.0.2. Unreached: the SSG thread pool is off (future.faster.ssgWorkerThreads), the docs build never imports tinypool.'
+    expired_at: 2027-03-31
   - id: CVE-2026-104849
     purls: ['pkg:npm/tinypool@1.1.1']
-    statement: 'Fix only in tinypool 2.x, outside Docusaurus’ ^1.0.2. Unreached: the SSG thread pool is off (no future.faster flag), the docs build never imports tinypool.'
-    expired_at: 2026-12-31
+    statement: 'Fix only in tinypool 2.x, outside Docusaurus’ ^1.0.2. Unreached: the SSG thread pool is off (future.faster.ssgWorkerThreads), the docs build never imports tinypool.'
+    expired_at: 2027-03-31
 
   # websocket-driver 0.7.5 — eight CVEs in the frame parser and the draft-75/76 handshake, fixed
   # across 0.8.0–0.8.3. Its dependents are sockjs (0.3.24, unreleased since 2020, `^0.7.4`) and
@@ -78,4 +78,26 @@ vulnerabilities:
   - id: CVE-2026-144303
     purls: ['pkg:npm/websocket-driver@0.7.5']
     statement: 'Fix only in 0.8, outside sockjs’ ^0.7.4. Unreached: webpack-dev-server builds a sockjs server only for webSocketServer: sockjs; the default is ws and nothing sets it.'
+    expired_at: 2027-03-31
+
+  # domutils 2.8.0 and 3.2.2 — memory exhaustion in getFeed(), quadratic removeSubsets(). Fixed
+  # only in 4.1.0; every dependent (css-select, cheerio, cheerio-select, htmlparser2) declares
+  # `^2` or `^3`. An override was TRIED and breaks them: css-select hands the whole module over as
+  # its adapter, and 4.x no longer exports `isTag`, so cheerio, pretty-error and an MJML email
+  # with inlined CSS all throw `adapter.isTag is not a function`. The email suite stays green
+  # through it, so do not take a green gate as proof when retrying.
+  #   getFeed: called only by htmlparser2's parseFeed, which nothing in the tree calls.
+  #   removeSubsets: runs in css-select, on markup we write — the docs build and the email
+  #     package's own tests. `mjml` is a PEER of @fmmenchi/email, so an app resolves its own copy
+  #     and neither this entry nor an override here reaches it.
+  #
+  # WHAT RETIRES THIS: cheerio and css-select on domutils >=4.1 (css-select 7 already is; cheerio
+  # 1.2.0, still `latest`, is not), or a 2.x/3.x patch.
+  - id: CVE-2026-145164
+    purls: ['pkg:npm/domutils@2.8.0', 'pkg:npm/domutils@3.2.2']
+    statement: 'Fix only in 4.1, which breaks css-select (no isTag export). Unreached: getFeed runs only through htmlparser2 parseFeed, which nothing calls.'
+    expired_at: 2027-03-31
+  - id: CVE-2026-145165
+    purls: ['pkg:npm/domutils@2.8.0', 'pkg:npm/domutils@3.2.2']
+    statement: 'Fix only in 4.1, which breaks css-select (no isTag export). Selectors run only on markup written in this repo: the docs build and the email tests.'
     expired_at: 2027-03-31
