@@ -1,15 +1,12 @@
 import { generateTheme, validateTheme } from '@fmmenchi/theme';
 import { useMemo } from 'react';
 
-import type { ThemePair } from '../../../../host/theme-host';
-import { useBases } from '../../../../shared/state/bases-store';
-import {
-  useTokensVersion,
-  type Scheme,
-} from '../../../../shared/state/declarations';
-import { useRamp } from '../../../../shared/state/ramp-store';
-import { useThemedDeclarations } from '../../../../shared/state/role-overrides';
-import { buildThemeFile } from '../../../../shared/logic/theme/theme-file';
+import type { ThemePair } from '../../host/theme-host';
+import { useBases } from './bases-store';
+import { useTokensVersion, type Scheme } from './declarations';
+import { useRamp } from './ramp-store';
+import { useThemedDeclarations } from './role-overrides';
+import { buildThemeFile } from '../logic/theme/theme-file';
 
 export interface Problem {
   readonly scheme: Scheme;

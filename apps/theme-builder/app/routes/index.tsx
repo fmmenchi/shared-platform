@@ -1,9 +1,10 @@
 import { redirect } from 'react-router';
 
-import { FIRST_STEP, pathOf } from '../shared/logic/url/steps';
+import { SIMPLE_PATH } from '../shared/logic/url/mode';
+import { withPreview } from '../shared/logic/url/preview-open';
 
 /**
- * `/` SENDS YOU INTO THE SEQUENCE, and holds nothing of its own.
+ * `/` SENDS YOU TO THE START, and holds nothing of its own.
  *
  * Step one used to live here, as the wizard's index route, on the argument that a
  * person landing on the app is already on step one so a redirect would put a second
@@ -25,12 +26,11 @@ import { FIRST_STEP, pathOf } from '../shared/logic/url/steps';
  * bouncing through `/`. That was the one real objection to a redirect and it does not
  * apply to this kind.
  *
- * IT REDIRECTS TO `FIRST_STEP` RATHER THAN TO A LITERAL. Reordering `STEPS` moves the
- * entry point with it, which is the whole point of that array being the one place the
- * sequence is declared.
+ * IT GOES TO THE SIMPLE MODE, with the preview open: most people come with one colour
+ * and want to see it, and the expert steps are one click away over the same choices.
  */
 export function clientLoader() {
-  return redirect(pathOf(FIRST_STEP));
+  return redirect(withPreview(SIMPLE_PATH, '', true));
 }
 
 /**

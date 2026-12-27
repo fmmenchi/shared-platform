@@ -6,7 +6,7 @@ import {
 } from '@react-router/dev/routes';
 
 /**
- * ONE PAGE PER STEP (ADR-0033), AND NOTHING ELSE.
+ * ONE PAGE FOR THE SIMPLE MODE, AND ONE PER STEP FOR THE EXPERT ONE (ADR-0033).
  *
  * The wizard is a LAYOUT route: it draws the stepper and the chrome once, under the
  * reference theme, and each step is a child. The preview is not a route: it is a rail
@@ -35,6 +35,7 @@ import {
  */
 export default [
   index('./routes/index.tsx'),
+  route('simple', './routes/simple/route.tsx'),
   layout('./routes/build.tsx', [
     route('steps/brand-colours', './routes/steps/brand-colours/route.tsx'),
     route('steps/palette', './routes/steps/palette/route.tsx'),

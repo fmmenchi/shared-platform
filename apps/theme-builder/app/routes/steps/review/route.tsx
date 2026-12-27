@@ -1,11 +1,11 @@
 import { Heading } from '@fmmenchi/ui/heading';
 
 import { Stack } from '../../../shared/components/layout/stack';
-import { currentHost } from '../../../host/current-host';
-import { DownloadTheme } from './components/download-theme';
-import { InstallTheme } from './components/install-theme';
-import { useBuiltTheme } from './logic/use-built-theme';
-import { VerdictAlert } from './components/verdict-alert';
+import { HandOver } from '../../../shared/components/hand-over/hand-over';
+import { AboutTheFiles } from './components/about-the-files';
+import { BackToRoles } from './components/back-to-roles';
+import { useBuiltTheme } from '../../../shared/state/use-built-theme';
+import { VerdictAlert } from '../../../shared/components/hand-over/verdict-alert';
 
 /**
  * STEP FOUR — read what the theme measures, then hand it over.
@@ -21,14 +21,15 @@ import { VerdictAlert } from './components/verdict-alert';
  */
 export default function Review() {
   const built = useBuiltTheme();
-  const host = currentHost();
-  const HandOver = host.kind === 'generator' ? InstallTheme : DownloadTheme;
 
   return (
     <Stack as="section">
       <Heading level={2}>Review and export</Heading>
       <VerdictAlert {...built} />
-      <HandOver host={host} themes={built.themes} />
+      <AboutTheFiles />
+      <HandOver themes={built.themes}>
+        <BackToRoles />
+      </HandOver>
     </Stack>
   );
 }

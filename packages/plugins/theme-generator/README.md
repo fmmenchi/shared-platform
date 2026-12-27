@@ -23,7 +23,7 @@ pnpm add -D @fmmenchi/nx-theme-generator
 # A few colours: writes acme and acme-dark, and wires their validation
 pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --primary="#635bff"
 
-# Or choose everything in the wizard, in your browser
+# Or choose in the wizard, in your browser: one colour, or everything
 pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --gui
 
 # Validate (this is what CI runs)
@@ -42,7 +42,7 @@ Writes `<projectRoot>/<directory>/<name>.css` and `<name>-dark.css`, then regist
 project's `validate-themes` target. Say what you want in **one of three ways**:
 
 - **a few colours** — `--primary`, and any of the other six. With none, it asks for one;
-- **`--gui`** — the wizard: every base, the ramp's ends, and where each role points;
+- **`--gui`** — the wizard: one colour on one page, or in its expert mode every base, the ramp's ends, and where each role points;
 - **`--from=<file>`** — a theme the wizard exported when run on its own. One file, one theme.
 
 **You may not get exactly the colour you gave.** The contrast contract refuses some — a light yellow

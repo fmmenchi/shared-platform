@@ -1,15 +1,10 @@
 import { Alert } from '@fmmenchi/ui/alert';
 import { Button } from '@fmmenchi/ui/button';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
-import { Cluster } from '../../../../shared/components/layout/cluster';
-import { Prose } from '../../../../shared/components/layout/prose';
-import type {
-  Delivery,
-  ThemeHost,
-  ThemePair,
-} from '../../../../host/theme-host';
-import { BackToRoles } from './back-to-roles';
+import { Cluster } from '../layout/cluster';
+import { Prose } from '../layout/prose';
+import type { Delivery, ThemeHost, ThemePair } from '../../../host/theme-host';
 
 type Progress = Delivery | { readonly status: 'idle' | 'sending' };
 
@@ -22,9 +17,11 @@ type Progress = Delivery | { readonly status: 'idle' | 'sending' };
 export function InstallTheme({
   host,
   themes,
+  children,
 }: {
   readonly host: ThemeHost;
   readonly themes: ThemePair | null;
+  readonly children?: ReactNode;
 }) {
   const [progress, setProgress] = useState<Progress>({ status: 'idle' });
 
@@ -71,7 +68,7 @@ export function InstallTheme({
         >
           Install the theme
         </Button>
-        <BackToRoles />
+        {children}
       </Cluster>
     </>
   );

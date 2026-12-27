@@ -1,6 +1,6 @@
 import { Alert } from '@fmmenchi/ui/alert';
 
-import type { BuiltTheme } from '../logic/use-built-theme';
+import type { BuiltTheme } from '../../state/use-built-theme';
 
 /** What the validator says about the real theme, before anybody is asked to take it. */
 export function VerdictAlert({ error, problems }: BuiltTheme) {
@@ -16,7 +16,7 @@ export function VerdictAlert({ error, problems }: BuiltTheme) {
         <p>
           {problems.length} problem{problems.length === 1 ? '' : 's'} in the
           generated theme. The generator refuses to write a theme that does not
-          pass, so these have to be fixed on the earlier steps first.
+          pass, so these have to be fixed first.
         </p>
         {/* THE SCHEME IS SHOWN, and it has to be: the two themes are validated
             together, and `-subtle` failing in dark means a different rung from

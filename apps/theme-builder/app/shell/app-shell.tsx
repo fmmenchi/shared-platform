@@ -3,6 +3,7 @@ import { AppLayoutMain } from '@fmmenchi/ui/app-layout-main';
 import type { CSSProperties, ReactNode } from 'react';
 import { useLocation } from 'react-router';
 
+import { modeOf } from '../shared/logic/url/mode';
 import { isPreviewOpen } from '../shared/logic/url/preview-open';
 import { AppFooter } from './app-footer';
 import { AppHeader } from './app-header';
@@ -59,14 +60,15 @@ const RAIL_WIDTH = {
  * hand-rolling a layout beside them.
  */
 export function AppShell({ children }: { readonly children: ReactNode }) {
-  const { search } = useLocation();
+  const { pathname, search } = useLocation();
 
   return (
     // The classes are how `styles.css` pins the shell to the window, and makes `main`
     // the scroll container, while the rail is docked — see there.
     <AppLayout className="theme-builder-shell" style={RAIL_WIDTH}>
       <AppHeader />
-      <StepNav />
+      {/* Simple is one page: a list of steps beside it would be a list of elsewhere. */}
+      {modeOf(pathname) === 'expert' && <StepNav />}
       <AppLayoutMain className="theme-builder-main">{children}</AppLayoutMain>
       {isPreviewOpen(search) && <PreviewRail />}
       <AppFooter />

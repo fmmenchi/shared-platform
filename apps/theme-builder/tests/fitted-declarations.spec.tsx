@@ -2,7 +2,7 @@ import { completeTheme, type Bases } from '@fmmenchi/theme';
 import { act, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { useBuiltTheme } from '../app/routes/steps/review/logic/use-built-theme';
+import { useBuiltTheme } from '../app/shared/state/use-built-theme';
 import { useBases } from '../app/shared/state/bases-store';
 import { hydrateDeclarations } from '../app/shared/state/declarations';
 import { readDeclarations } from '../app/shared/logic/theme/declarations.server';

@@ -19,6 +19,14 @@ pnpm nx test @fmmenchi/theme-builder       # node vitest — no browser mode her
 pnpm nx build @fmmenchi/theme-builder      # static: build/client, no server
 ```
 
+## Two modes, one theme
+
+**Simple** (`/simple`, where `/` goes) asks for one to three colours on one page. **Expert** is the
+four steps below. Both read the same stores and end in the same `shared/components/hand-over/`, so
+changing mode loses nothing and simple gives what the generator's `--primary` gives
+(`tests/fitted-declarations.spec.tsx`). What expert changed and simple does not show is named there,
+with a button that discards it: a theme never holds something its page kept quiet about.
+
 ## The four steps, and what each owns
 
 | step                            | owns                                                                          |
@@ -35,9 +43,10 @@ pnpm nx build @fmmenchi/theme-builder      # static: build/client, no server
 
 | folder                 | holds                                                                                                                                                                 |
 | :--------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `routes/simple/`       | the simple mode, laid out like a step                                                                                                                                 |
 | `routes/steps/<step>/` | `route.tsx` is the page; `components/` is what it draws; `logic/` is what it does not: schemas, hooks, form wiring                                                    |
-| `shared/`              | the same two, for what MORE THAN ONE step uses, plus `state/`, the React stores. `logic/theme/` is plain functions, `logic/url/` the step, the scheme and the preview |
-| `shell/`               | the frame around the steps: header, step nav, preview rail, footer, error page                                                                                        |
+| `shared/`              | the same two, for what MORE THAN ONE page uses, plus `state/`, the React stores. `logic/theme/` is plain functions, `logic/url/` the step, the scheme and the preview |
+| `shell/`               | the frame around the pages: header, mode links, step nav, preview rail, footer, error page                                                                            |
 | `host/`                | `ThemeHost` and its two adapters                                                                                                                                      |
 
 - **A step's folder never imports another's.** A file starts in its step and
@@ -172,9 +181,9 @@ reads it there — steps one, two and three, and the preview rail.
 - **The rail no longer previews a theme you are not editing.** It could, and nobody used it; a
   comparison is a feature (two themes side by side), not a fourth answer to one question.
 
-**THE CHROME SAYS WHAT IT DOES.** The sidebar holds the four STEPS and nothing else; the header
-holds the two things that are not steps: the theme switcher (`theme-switcher.tsx`, an icon `Button`)
-and the preview toggle.
+**THE CHROME SAYS WHAT IT DOES.** The sidebar holds the four STEPS and nothing else, and is not
+there in the simple mode; the header holds what is not a step: the mode (`mode-nav.tsx`, links),
+the theme switcher (`theme-switcher.tsx`, an icon `Button`) and the preview toggle.
 
 - **TWO STATES, NOT THREE.** It was a `SegmentedControl` over `system` / `light` / `dark`, argued as
   "`system` is a real state a person must be able to return to". It is a real state — it is just not

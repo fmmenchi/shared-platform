@@ -31,7 +31,7 @@ export function RouteError({ error }: { readonly error: unknown }) {
         <p>
           {/* `reloadDocument`, because whatever threw is still in memory. */}
           <Link reloadDocument to="/">
-            Start from the first step
+            Start again
           </Link>
         </p>
       </Stack>

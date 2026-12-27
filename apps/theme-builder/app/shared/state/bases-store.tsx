@@ -63,6 +63,9 @@ interface BasesStore {
    * them — false once anybody has typed one.
    */
   readonly darkFollowsLight: boolean;
+  /** Take these light seven and derive the dark ones: no hand edit survives. */
+  readonly startFrom: (light: Bases) => void;
+  /** `startFrom` the reference. */
   readonly reset: () => void;
 }
 
@@ -106,11 +109,13 @@ export function BasesProvider({
     setDarkFollowsLight(true);
   }, [bases]);
 
-  const reset = useCallback(() => {
-    setBases(reference);
-    setDarkBases(darkBasesOf(reference));
+  const startFrom = useCallback((light: Bases) => {
+    setBases(light);
+    setDarkBases(darkBasesOf(light));
     setDarkFollowsLight(true);
-  }, [reference]);
+  }, []);
+
+  const reset = useCallback(() => startFrom(reference), [startFrom, reference]);
 
   const value = useMemo(
     () => ({
@@ -121,6 +126,7 @@ export function BasesProvider({
       setDarkBases: replaceDark,
       deriveFromLight,
       darkFollowsLight,
+      startFrom,
       reset,
     }),
     [
@@ -131,6 +137,7 @@ export function BasesProvider({
       replaceDark,
       deriveFromLight,
       darkFollowsLight,
+      startFrom,
       reset,
     ],
   );

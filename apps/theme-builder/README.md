@@ -24,6 +24,11 @@ the reference bases is the palette
 
 A theme built here is therefore the same KIND of object as the reference one, not a lookalike.
 
+## Simple or expert
+
+It opens on **Simple**: pick your brand colour, see what it becomes in light and dark, take the
+theme. **Expert**, in the header, is the four steps below. Your choices carry over both ways.
+
 ## The four steps
 
 1. **Brand colours** — the seven a brand hands over, as one form, with the dark seven in a tab

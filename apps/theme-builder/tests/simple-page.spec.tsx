@@ -1,0 +1,149 @@
+import { completeTheme } from '@fmmenchi/theme';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { formatHex } from 'culori';
+import { MemoryRouter } from 'react-router';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import Simple from '../app/routes/simple/route';
+import { modeOf, useModeLink } from '../app/shared/logic/url/mode';
+import { readDeclarations } from '../app/shared/logic/theme/declarations.server';
+import { useBases } from '../app/shared/state/bases-store';
+import { hydrateDeclarations } from '../app/shared/state/declarations';
+import { useRamp } from '../app/shared/state/ramp-store';
+import { useRoleOverrides } from '../app/shared/state/role-overrides';
+import { WizardStores } from '../app/shared/state/wizard-stores';
+import { UiAdapters } from '../app/shell/ui-adapters';
+import { REFERENCE_BASES } from './reference';
+
+/**
+ * THE SIMPLE MODE IS THE EXPERT ONE WITH THE DEFAULTS FILLED IN (ADR-0033 §2): the same
+ * stores, so nothing is lost by changing mode and nothing in the theme goes unmentioned.
+ */
+const serialized = readDeclarations();
+
+interface Stores {
+  bases: ReturnType<typeof useBases>;
+  ramp: ReturnType<typeof useRamp>;
+  dark: ReturnType<typeof useRoleOverrides>;
+}
+
+/** The page over the wizard's own stores, which a test may change as the steps do. */
+function openPage(): () => Stores {
+  const seen: { current: Stores | null } = { current: null };
+
+  function Probe() {
+    seen.current = {
+      bases: useBases(),
+      ramp: useRamp(),
+      dark: useRoleOverrides('dark'),
+    };
+    return null;
+  }
+
+  render(
+    <MemoryRouter initialEntries={['/simple']}>
+      <UiAdapters>
+        <WizardStores declarations={serialized}>
+          <Simple />
+          <Probe />
+        </WizardStores>
+      </UiAdapters>
+    </MemoryRouter>,
+  );
+
+  return () => {
+    if (!seen.current) throw new Error('The probe never rendered.');
+    return seen.current;
+  };
+}
+
+const pick = (family: string, colour: string) =>
+  fireEvent.change(screen.getByLabelText(family), {
+    target: { value: colour },
+  });
+const discardButton = () =>
+  screen.queryByRole('button', { name: 'Discard the expert changes' });
+
+describe('the simple page', () => {
+  let stores: () => Stores;
+  beforeEach(() => {
+    stores = openPage();
+  });
+
+  it('opens on a theme that passes, with nothing to explain yet', () => {
+    expect(screen.getByText('Both themes pass.')).toBeTruthy();
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(discardButton()).toBeNull();
+  });
+
+  it('shows the fills `--primary` reports, in both themes', () => {
+    pick('primary', '#ff5a5f');
+
+    const completed = completeTheme(hydrateDeclarations(serialized), {
+      primary: '#ff5a5f',
+    });
+    const rendered = (scheme: 'light' | 'dark') => {
+      const fill = completed[scheme].fills.find((f) => f.role === 'primary');
+      return formatHex(fill?.rendered);
+    };
+
+    const cells = screen.getAllByRole('cell').map((cell) => cell.textContent);
+    expect(cells).toEqual(['#ff5a5f', rendered('light'), rendered('dark')]);
+  });
+
+  it('names what the expert mode changed, and discards only that', () => {
+    pick('primary', '#ff5a5f');
+    act(() => {
+      const { bases, ramp, dark } = stores();
+      bases.setBases({ ...bases.bases, info: '#112233' });
+      bases.setDarkBases({ ...bases.darkBases, primary: '#aabbcc' });
+      ramp.setShape('light', { darkEnd: 0.3 });
+      dark.setOverride('primary', 'var(--fm-palette-primary-800)');
+    });
+
+    const note = discardButton()?.parentElement?.textContent;
+    for (const change of [
+      'other brand colours',
+      'the dark colours',
+      'the darkest rung',
+      'where some roles point',
+    ]) {
+      expect(note).toContain(change);
+    }
+
+    fireEvent.click(discardButton() as HTMLElement);
+
+    expect(discardButton()).toBeNull();
+    expect(stores().bases.bases).toEqual({
+      ...REFERENCE_BASES,
+      primary: '#ff5a5f',
+    });
+    expect(stores().bases.darkFollowsLight).toBe(true);
+  });
+});
+
+describe('the mode', () => {
+  it('is a fact about the path', () => {
+    expect(modeOf('/simple')).toBe('simple');
+    expect(modeOf('/simple/')).toBe('simple');
+    expect(modeOf('/steps/palette')).toBe('expert');
+  });
+
+  it('changes without closing the preview', () => {
+    let seen: string[] = [];
+    function Probe() {
+      const link = useModeLink();
+      seen = [link('simple'), link('expert')];
+      return null;
+    }
+    render(
+      <MemoryRouter initialEntries={['/simple?preview=1&scheme=dark']}>
+        <Probe />
+      </MemoryRouter>,
+    );
+    expect(seen).toEqual([
+      '/simple?preview=1&scheme=dark',
+      '/steps/brand-colours?preview=1&scheme=dark',
+    ]);
+  });
+});

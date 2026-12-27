@@ -4,11 +4,13 @@ import { Link, useLocation } from 'react-router';
 
 import { Cluster } from '../shared/components/layout/cluster';
 import { isPreviewOpen, withPreview } from '../shared/logic/url/preview-open';
+import { ModeNav } from './mode-nav';
 import { ThemeSwitcher } from './theme-switcher';
 import { Wordmark } from './wordmark';
 
 /**
- * What this is, and the two controls that are not steps.
+ * What this is, how much of the theme you want to choose, and the two controls that are
+ * not steps.
  *
  * THE MODE, AND THE CONTROL FOR IT, IN ONE PLACE. This was a `Badge` saying "Building"
  * or "Preview" while the thing that changed it was a fifth item in the sidebar, under a
@@ -67,6 +69,7 @@ export function AppHeader() {
       </Cluster>
 
       <Cluster gap="m">
+        <ModeNav />
         <ThemeSwitcher />
         <Nav label="View">
           <NavLink asChild current={railOpen}>
