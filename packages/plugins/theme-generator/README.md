@@ -1,14 +1,13 @@
 # @fmmenchi/nx-theme-generator
 
-Nx plugin for `@fmmenchi/ui` brand themes: **scaffold a complete theme from the tokens contract
-you have installed, and gate it in CI** — one command wires both.
+Nx plugin for `@fmmenchi/ui` brand themes: **make a complete theme from one colour, or in a wizard,
+and gate it in CI**.
 
 A theme is a complete assignment of every color role of `@fmmenchi/tokens` under a
 `[data-theme='<name>']` selector. Writing one by hand invites two failure modes: missing roles
-(silently unstyled components) and values that break accessibility. This plugin removes both: the
-scaffold is **instantiated at generation time from the `@fmmenchi/tokens` version installed in
-your workspace** (it cannot drift from your contract), and the generated `validate-themes` target
-re-validates every theme on each CI run.
+(silently unstyled components) and values that break accessibility. This plugin removes both. Every
+default comes from **the `@fmmenchi/tokens` installed in your workspace**, nothing is written before
+it passes validation, and the `validate-themes` target checks it again on each CI run.
 
 ## Install
 
@@ -16,19 +15,22 @@ re-validates every theme on each CI run.
 pnpm add -D @fmmenchi/nx-theme-generator
 ```
 
-Requires `@fmmenchi/tokens` in the workspace (resolved at run time — the plugin bundles nothing).
+`@fmmenchi/tokens` is a peer dependency: its stylesheets are what your theme starts from.
 
 ## Quick start
 
 ```bash
-# Scaffold a theme into an existing project and wire its validation
-pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web
+# A few colours: writes acme and acme-dark, and wires their validation
+pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --primary="#635bff"
+
+# Or choose everything in the wizard, in your browser
+pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --gui
 
 # Validate (this is what CI runs)
 pnpm nx run web:validate-themes
 ```
 
-Then import the file with your styles and apply it:
+Then import the files with your styles and apply it:
 
 ```html
 <html data-theme="acme"></html>
@@ -36,21 +38,32 @@ Then import the file with your styles and apply it:
 
 ## Generator: `theme`
 
-Scaffolds `<projectRoot>/<directory>/<name>.css` — every color role, starting from the light
-reference values — then calls the `validation` generator to register it in the project's
-`validate-themes` target.
+Writes `<projectRoot>/<directory>/<name>.css` and `<name>-dark.css`, then registers them in the
+project's `validate-themes` target. Say what you want in **one of three ways**:
+
+- **a few colours** — `--primary`, and any of the other six. With none, it asks for one;
+- **`--gui`** — the wizard: every base, the ramp's ends, and where each role points;
+- **`--from=<file>`** — a theme the wizard exported when run on its own. One file, one theme.
+
+**You may not get exactly the colour you gave.** The contrast contract refuses some — a light yellow
+cannot be a button on a white page — so the generator uses the closest one allowed and prints both.
 
 ```bash
 pnpm nx g @fmmenchi/nx-theme-generator:theme <name> --project=<project> [options]
 ```
 
-| Option             | Type      | Default      | Description                                                               |
-| ------------------ | --------- | ------------ | ------------------------------------------------------------------------- |
-| `name`             | `string`  | _(required)_ | Theme name — becomes the `data-theme` value (`^[a-z][a-z0-9-]*$`).        |
-| `--project`        | `string`  | _(required)_ | Existing project that owns the theme (gets the `validate-themes` target). |
-| `--directory`      | `string`  | `src/themes` | Directory for the file, relative to the project root.                     |
-| `--skipValidation` | `boolean` | `false`      | Don't wire the `validate-themes` target.                                  |
-| `--tokensPath`     | `string`  | _(auto)_     | Advanced: explicit path to the tokens' `vars.css` (see Troubleshooting).  |
+| Option                                                                      | Type      | Default       | Description                                                                                                        |
+| --------------------------------------------------------------------------- | --------- | ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `name`                                                                      | `string`  | _(required)_  | Theme name — becomes the `data-theme` value (`^[a-z][a-z0-9-]*$`).                                                 |
+| `--project`                                                                 | `string`  | _(required)_  | Existing project that owns the theme (gets the `validate-themes` target).                                          |
+| `--primary`                                                                 | `string`  | _(asked)_     | Your brand colour, any CSS colour. Enough for a whole theme.                                                       |
+| `--secondary`, `--accent`, `--negative`, `--success`, `--warning`, `--info` | `string`  | _(installed)_ | The other colours, each optional.                                                                                  |
+| `--gui`                                                                     | `boolean` | `false`       | Open the wizard and write the theme it hands back. Needs a terminal.                                               |
+| `--from`                                                                    | `string`  | _(none)_      | Install a theme file the wizard exported.                                                                          |
+| `--scheme`                                                                  | `string`  | _(both)_      | `light` or `dark`: write only that one, as `<name>`. With `--from`, which scheme the file is (`light` by default). |
+| `--directory`                                                               | `string`  | `src/themes`  | Directory for the files, relative to the project root.                                                             |
+| `--skipValidation`                                                          | `boolean` | `false`       | Do not gate this theme: skips the check before writing and the `validate-themes` target.                           |
+| `--tokensPath`                                                              | `string`  | _(auto)_      | Advanced: explicit path to the tokens' `vars.css` (see Troubleshooting).                                           |
 
 **Editing workflow:** change the values, never remove a role, re-run `validate-themes`. The
 generator never creates a project — a theme is a file plus a gate; it belongs to an existing app
@@ -104,12 +117,12 @@ Failure output reports the exact numbers — fix the value, don't lower the bar:
   missing color role "ring"
 ```
 
-## Why it can't drift
+## What it follows when you upgrade
 
-Nothing is bundled: both the scaffold source (`vars.css`) and the validator (`validateTheme`) are
-resolved **at run time from your workspace's installed `@fmmenchi/tokens`**. Upgrade tokens and
-the next generation/validation follows the new contract automatically — if the upgrade added a
-role, `validate-themes` fails until your themes assign it.
+- **The values are yours.** Bases, ramp and roles are read from the installed `@fmmenchi/tokens` each
+  time, and the file header records which version.
+- **The rules are the plugin's.** The list of roles and the contrast pairs are bundled. If a tokens
+  upgrade adds a role, upgrade the plugin too.
 
 ## Troubleshooting
 

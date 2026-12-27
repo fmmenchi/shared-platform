@@ -15,24 +15,25 @@ defaults.
 
 ### `theme`
 
-Writes a complete `[data-theme='<name>']` preset — every color role — to
-`<projectRoot>/<directory>/<name>.css`, then (unless `--skipValidation`) calls the `validation`
-generator to wire the `validate-themes` target.
+Writes complete `[data-theme]` presets — every color role — to
+`<projectRoot>/<directory>/<name>.css` and `<name>-dark.css`, then (unless `--skipValidation`) calls
+the `validation` generator to wire the `validate-themes` target.
 
-**Two ways to get the values, one way to write them.**
+**Three ways to say what you want, one way to write it.** Use one of them:
 
-- **Without `--from`** it scaffolds from the installed `@fmmenchi/tokens` contract, so the starting
-  point is always in step with the tokens version the app uses. That scaffold is a **starting
-  point**: its values are `var(--fm-palette-…)` references, which resolve against `:root`, so
-  applying the theme changes nothing until you edit them.
-- **With `--from=<file.json>`** it installs a theme a builder exported, and validates it before
-  writing anything.
+- **colours** — `--primary` and any of the other six; the rest comes from the installed tokens. The
+  fill uses the closest colour the contrast contract allows, and the command prints it.
+- **`--gui`** — opens the wizard and writes the theme it hands back.
+- **`--from=<file.json>`** — installs one theme the wizard exported.
 
-`--from` reads **only** the file's `declarations` object — a flat map of `--fm-*` custom property to
+With none of them it asks for the primary colour. All are validated before anything is written.
+
+`--from` reads the file's `tokensVersion`, to say when yours differs, and its `declarations` object — a flat map of `--fm-*` custom property to
 value, at **whatever layer**:
 
 ```json
 {
+  "tokensVersion": "0.0.44",
   "declarations": {
     "--fm-palette-primary-base": "#635BFF",
     "--fm-palette-primary-700": "oklch(from var(--fm-palette-primary-base) calc(l - 0.14) calc(c * 0.96) h)",
@@ -67,19 +68,25 @@ pnpm nx g @fmmenchi/nx-theme-generator:theme <name> --project=<project> [options
 
 #### Options
 
-| Option             | Type      | Default      | Description                                                                                                                                                                                        |
-| :----------------- | :-------- | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--project`        | `string`  | **Required** | The project the theme belongs to (gets the `validate-themes` target).                                                                                                                              |
-| `--directory`      | `string`  | `src/themes` | Directory for the theme file, relative to the project root.                                                                                                                                        |
-| `--from`           | `string`  | _(none)_     | Install a theme exported by a builder instead of scaffolding. Only its `declarations` object is read (`--fm-*` property → value, at any layer); the theme is validated before anything is written. |
-| `--skipValidation` | `boolean` | `false`      | Do not gate this theme: skips BOTH the `validate-themes` wiring and the pre-write check on a `--from` file.                                                                                        |
-| `--scheme`         | `string`  | `light`      | `light` or `dark` — emitted as `color-scheme`, so the parts the browser paints follow the theme.                                                                                                   |
-| `--tokensPath`     | `string`  | _(auto)_     | Advanced: explicit path to `@fmmenchi/tokens`' `vars.css`, when it cannot be resolved from the workspace root.                                                                                     |
+| Option                                                                      | Type      | Default       | Description                                                                                                        |
+| --------------------------------------------------------------------------- | --------- | ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `name`                                                                      | `string`  | _(required)_  | Theme name — becomes the `data-theme` value (`^[a-z][a-z0-9-]*$`).                                                 |
+| `--project`                                                                 | `string`  | _(required)_  | Existing project that owns the theme (gets the `validate-themes` target).                                          |
+| `--primary`                                                                 | `string`  | _(asked)_     | Your brand colour, any CSS colour. Enough for a whole theme.                                                       |
+| `--secondary`, `--accent`, `--negative`, `--success`, `--warning`, `--info` | `string`  | _(installed)_ | The other colours, each optional.                                                                                  |
+| `--gui`                                                                     | `boolean` | `false`       | Open the wizard and write the theme it hands back. Needs a terminal.                                               |
+| `--from`                                                                    | `string`  | _(none)_      | Install a theme file the wizard exported.                                                                          |
+| `--scheme`                                                                  | `string`  | _(both)_      | `light` or `dark`: write only that one, as `<name>`. With `--from`, which scheme the file is (`light` by default). |
+| `--directory`                                                               | `string`  | `src/themes`  | Directory for the files, relative to the project root.                                                             |
+| `--skipValidation`                                                          | `boolean` | `false`       | Do not gate this theme: skips the check before writing and the `validate-themes` target.                           |
+| `--tokensPath`                                                              | `string`  | _(auto)_      | Advanced: explicit path to the tokens' `vars.css` (see Troubleshooting).                                           |
 
 :::tip[Interactive prompts]
 
 `name` and `project` are prompted for when omitted (`What is the theme name (data-theme value)?` / `Which project owns
-the theme?`), so `nx g @fmmenchi/nx-theme-generator:theme` with no arguments still works.
+the theme?`), and
+`primary` is asked for when you gave no colours, `--gui` or `--from`. Without a terminal the command fails instead
+and says what to pass.
 
 :::
 
@@ -116,9 +123,9 @@ pnpm nx g @fmmenchi/nx-theme-generator:validation <project> [options]
 
 ### `validate`
 
-Validates one or more `[data-theme]` CSS files against the **installed** `@fmmenchi/tokens`
-contract. For each file it parses the `--fm-color-*` declarations and runs the contract's
-`validateTheme()` (a dynamic import of the `@fmmenchi/theme`, bundled into this plugin). The target fails if
+Validates one or more `[data-theme]` CSS files. For each it parses the declarations, resolves what
+they point at — the file first, the installed `@fmmenchi/tokens` underneath — and runs
+`validateTheme()`, bundled into this plugin. The target fails if
 any file has a violation; it prints `✓ <path> — allowed theme` per passing file and
 `✗ <path> is NOT an allowed theme:` with one line per violation otherwise.
 
@@ -151,7 +158,7 @@ Each file must be:
 
 - **complete** — every color role assigned, no unknown roles (`missing color role` /
   `unknown color role`);
-- **parsable** — every value is a real color, not a `var()` reference (`is not a parsable color`);
+- **parsable** — every value is a real color once its `var()` references are resolved (`is not a parsable color`);
 - **inside the sRGB gamut** — no out-of-gamut values (`is outside the sRGB gamut`);
 - **accessible** — WCAG contrast on every declared pair: `4.5:1` for text pairings, `3:1` for
   non-text pairings (focus ring, invalid signal, tinted alert borders). `-disabled` pairings are
@@ -161,5 +168,5 @@ Each file must be:
 
 ## Build target
 
-The plugin's own `build` target compiles it with `@nx/js:tsc`; it is workspace tooling, not part of
+The plugin's own `build` target bundles it with Vite and copies the wizard into `dist/app`; it is workspace tooling, not part of
 the plugin's public generator/executor surface.

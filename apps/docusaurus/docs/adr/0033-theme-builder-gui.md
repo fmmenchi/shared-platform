@@ -272,8 +272,8 @@ The code cites these, and they stand:
 - **Some brands will not get their exact colour**, and the generator says which (§2). Allowing a
   light fill with dark ink would mean changing `CONTRAST_PAIRS` and the hover direction the validator
   enforces, which is a change to the contract and not to this tool.
-- **The plugin grows**: React, `@fmmenchi/ui` and the app in its tarball. Not measured yet; it is a
-  static bundle and adds no runtime dependency.
+- **The plugin grows**: React, `@fmmenchi/ui` and the app in its tarball. Measured: 303 kB packed, 1.0 MB unpacked,
+  no runtime dependency added.
 - **A generator that waits for a browser** is unusual for Nx. The rules in §4 keep it honest in
   `--dry-run`, in CI and under Ctrl+C; from Nx Console it works but blocks until the tab answers.
 - **The copies of the ramp disappear**, and with them the tests whose job was to keep them
@@ -288,3 +288,7 @@ The code cites these, and they stand:
 3. **`ThemeHost`** in the app, with the standalone adapter first (closest to what the app does
    now), the contract version in the exported file, and the check in `--from`.
 4. **`--gui`** — the static build inside the plugin, the local server, `POST /install`.
+
+All four were built on 2026-12-27. The tables under "Context" and the present tense of §4 and §6
+describe what there was before. One difference is left between the modes: the wizard keeps `primary`
+on the reference's rung until step 3 moves it, while `--primary` fits it to the picked colour (§2).

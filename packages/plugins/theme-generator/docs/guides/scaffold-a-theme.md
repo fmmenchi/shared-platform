@@ -1,98 +1,91 @@
 ---
-title: Scaffold a theme
-sidebar_label: Scaffold a theme
+title: Make a theme
+sidebar_label: Make a theme
 sidebar_position: 1
 ---
 
-# Scaffold a theme
+# Make a theme
 
 ## Intent
 
-Generate a complete brand theme — every color role assigned — into an existing project, and wire
-its CI gate in the same step. Starting from the scaffold guarantees the theme is complete and
-in sync with your installed `@fmmenchi/tokens` contract; you only edit values from there.
+Get a complete theme, light and dark, that fits the `@fmmenchi/tokens` you have installed. Choose a
+few colours, or choose everything.
 
-## Step 1: Run the `theme` generator
+## Step 1: Run the generator
 
-Point it at the project that should own the theme.
+### From a few colours
 
 ```bash
-pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web
+pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --primary="#ff5a5f"
 ```
 
-This writes `apps/web/src/themes/acme.css` — a complete `[data-theme='acme']` block whose starting
-values are the light reference preset, with a header recording the exact tokens version it was
-instantiated from. It then calls the `validation` generator, adding (or updating) the
-`validate-themes` target on the `web` project and registering the new file.
+One colour is enough. The others (`--secondary`, `--accent`, `--negative`, `--success`, `--warning`,
+`--info`) keep the installed ones unless you give them. The command prints what it arrived at:
 
-:::tip[Complete by construction]
+```
+Your colours, and the closest the contract allows:
+  light primary: #ff5a5f → #d7323f
+  dark  primary: #ff5a5f → #ff8481
+```
 
-The scaffold is built from the `--fm-color-*` roles found in your installed
-`@fmmenchi/tokens/styles/vars.css`, so it always contains every role the contract defines. The one
-editing rule: change the values, never remove a role.
+:::info[Why the colour can change]
+
+A button has to be readable, and visible on the page. Some colours cannot be both, so the generator
+uses the closest one that can.
 
 :::
 
-## Step 2: Edit the values
-
-Open the generated file and set your brand's colors. Keep every value a resolved sRGB literal — a
-`var()` reference or an out-of-gamut color will fail validation.
-
-```css
-[data-theme='acme'] {
-  --fm-color-primary: oklch(0.55 0.2 265);
-  --fm-color-primary-foreground: oklch(0.99 0 0);
-  /* …every other role… */
-}
-```
-
-## Step 3: Validate
-
-Run the target the generator wired for you.
+### In the wizard
 
 ```bash
-pnpm nx run web:validate-themes
+pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --gui
 ```
 
-A passing file prints `✓ apps/web/src/themes/acme.css — allowed theme`. A failing one reports the
-exact problem — fix the value, don't lower the bar:
+It opens in your browser on your installed tokens, with a live preview: the bases, the ends of the
+ramp, and where each role points. **Install the theme** on the last step hands it back, and the
+command writes it. Ctrl+C stops without writing.
 
+If no browser opens, use the address the command prints. It works once, on this machine only.
+
+### From a file
+
+The wizard can also run on its own and export a file per scheme:
+
+```bash
+pnpm nx g @fmmenchi/nx-theme-generator:theme acme      --project=web --from=acme.theme.json
+pnpm nx g @fmmenchi/nx-theme-generator:theme acme-dark --project=web --from=acme-dark.theme.json --scheme=dark
 ```
-✗ apps/web/src/themes/acme.css is NOT an allowed theme:
-  primary × primary-foreground: 3.91 < 4.5
-  missing color role "ring"
-```
 
-:::tip[Fixing a failed contrast pair]
+This is the way to use in a pipeline, where `--gui` has nobody to wait for. If the file was made
+against another version of the tokens, the command says so.
 
-Move the value's _lightness_ (keep the hue, scale the chroma) until the reported ratio passes — that
-restores contrast while preserving the color's identity.
+## Step 2: Apply it
 
-:::
-
-## Step 4: Apply the theme
-
-Import the CSS file with your styles and set the attribute on the document root.
+The first two ways write `apps/web/src/themes/acme.css` and `acme-dark.css`. Import them with your
+styles and set the attribute on the document root:
 
 ```html
 <html data-theme="acme"></html>
 ```
 
-## Options
+## Step 3: Keep it valid
 
-Scaffold into a different directory, or skip the wiring:
+The theme passed validation before it was written, and the generator added a `validate-themes` target
+to the project, so CI checks it again:
 
 ```bash
-# Custom directory (relative to the project root; default is src/themes)
-pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --directory=styles/themes
-
-# Scaffold only, don't wire the validate-themes target
-pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --skipValidation
+pnpm nx run web:validate-themes
 ```
 
-If `@fmmenchi/tokens` is installed in a sub-package rather than hoisted to the workspace root and
-cannot be resolved, point the generator at its `vars.css` explicitly with
-`--tokensPath=<path>/vars.css`.
+If you edit the file by hand, change the values and never remove a role. A failure reports the exact
+problem:
+
+```
+✗ apps/web/src/themes/acme.css is NOT an allowed theme:
+  primary × primary-foreground: 3.91 < 4.5
+```
+
+Move the value's _lightness_ (keep the hue, scale the chroma) until the ratio passes.
 
 ## Related
 

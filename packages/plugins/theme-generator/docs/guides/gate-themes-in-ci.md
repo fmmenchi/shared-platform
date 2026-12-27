@@ -55,11 +55,11 @@ picks it up when a theme file (or the tokens dependency) changes:
 pnpm nx affected -t validate-themes
 ```
 
-:::tip[Why it catches tokens upgrades]
+:::tip[After a tokens upgrade]
 
-The executor resolves `@fmmenchi/tokens` at run time, so `validate-themes` always checks against the
-version currently installed. If a tokens upgrade adds a color role, the gate fails on the next run
-until every theme assigns it — turning a silent contract change into an actionable build failure.
+The values come from the installed `@fmmenchi/tokens`; the list of roles and pairs comes from this
+plugin. Upgrade the two together: if a role was added, the gate then fails until every theme assigns
+it.
 
 :::
 
@@ -75,5 +75,5 @@ The executor exits non-zero if any file has a violation. Per-file output:
 
 ## Related
 
-- [Scaffold a theme](./scaffold-a-theme) — generate a complete theme and its gate in one command.
+- [Make a theme](./scaffold-a-theme) — a complete theme and its gate in one command.
 - [`validate` executor reference](../reference/cli#validate) — options and behavior.
