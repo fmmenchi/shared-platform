@@ -180,3 +180,12 @@ in-code by a justified `use-baseline` disable comment; when a feature goes Widel
 | `content` alternative text (`content: '/' / ''`)                                              | Breadcrumb — the CSS-drawn separator (`breadcrumb-link.module.css`, marked in place)                                                                                                                                                | the plain `content: '/'` declaration before it: every engine draws the slash, older ones may also announce it — the trade every aria-hidden-separator library makes                                                                      | ~2027-01 (Firefox 128, 2024-07)                                             |
 
 **Watchlist (degradable, no design need yet):** View Transitions.
+
+## Dependabot may fail on the pinned pnpm 12
+
+Dependabot's updater ships one pnpm 12 version. When `packageManager` pins another, it tries to download
+it past its own proxy and every npm job fails
+([dependabot-core#17187](https://github.com/dependabot/dependabot-core/issues/17187), open on
+2026-12-27). Not seen here yet: we moved to 12.31.0 the same day. If the npm updates stop with
+`Could not download the pnpm … binary`, this is why; the weekly audit does not depend on it. Retire this
+note when the issue closes.
