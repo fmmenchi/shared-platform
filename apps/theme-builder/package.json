@@ -17,7 +17,6 @@
     "@fmmenchi/ui-form-ports": "workspace:*",
     "@hookform/resolvers": "^7.0.12",
     "@react-router/node": "^8.5.3",
-    "@react-router/serve": "^8.5.3",
     "isbot": "^5.2.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

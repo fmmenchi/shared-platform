@@ -8,9 +8,9 @@ import {
 import { describe, expect, it } from 'vitest';
 
 import { REFERENCE_BASES } from './reference';
-import { readDeclarations } from '../app/wizard/declarations.server';
-import { hydrateDeclarations } from '../app/wizard/declarations';
-import { buildThemeFile } from '../app/review/theme-file';
+import { readDeclarations } from '../app/state/declarations.server';
+import { hydrateDeclarations } from '../app/state/declarations';
+import { buildThemeFile } from '../app/state/theme-file';
 import { REFERENCE_RAMP } from './reference';
 
 /**

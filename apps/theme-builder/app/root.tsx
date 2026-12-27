@@ -14,12 +14,12 @@ import {
 
 import stylesheet from '../styles.css?url';
 import { currentHost } from './host/current-host';
-import { AppShell } from './shell/app-shell';
-import { RouteError } from './shell/route-error';
-import { BOOT_SCRIPT } from './shell/scheme-choice';
-import { UiAdapters } from './shell/ui-adapters';
-import { readDeclarations } from './wizard/declarations.server';
-import { WizardStores } from './wizard/wizard-stores';
+import { AppShell } from './components/shell/app-shell';
+import { RouteError } from './components/shell/route-error';
+import { BOOT_SCRIPT } from './components/shell/scheme-choice';
+import { UiAdapters } from './components/shell/ui-adapters';
+import { readDeclarations } from './state/declarations.server';
+import { WizardStores } from './state/wizard-stores';
 
 export const meta: MetaFunction = () => [
   { title: 'Theme builder — @fmmenchi/ui' },

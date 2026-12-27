@@ -1,6 +1,6 @@
 import { redirect } from 'react-router';
 
-import { FIRST_STEP, pathOf } from '../wizard/steps';
+import { FIRST_STEP, pathOf } from '../state/steps';
 
 /**
  * `/` SENDS YOU INTO THE SEQUENCE, and holds nothing of its own.

@@ -3,41 +3,76 @@
 The wizard that turns seven brand colours into a theme file the Nx generator installs. Part of
 `shared-platform`; workspace contract in [../../AGENTS.md](../../AGENTS.md). Scope `app`, type `app`.
 
-**It is not published and it is not a product.** `apps/` is excluded from `nx release`, and nothing
-depends on it — the module-boundary rule is one-directional on purpose. It exists so that "our theme"
-and "a consumer's theme" cannot differ in kind: both come out of `generatePalette` + `generateTheme`,
-with different bases.
+**It has two hosts** (ADR-0033 §3): the generator serves its static build with `--gui`, on the tokens
+the person has installed, and on its own it is a static page that downloads files for `--from`. It is
+not published as a package — `apps/` is excluded from `nx release`, and nothing depends on it in the
+project graph; `@fmmenchi/nx-theme-generator` copies `build/client` through a task dependency. So a
+change here reaches consumers only with the plugin's next release, and does not cause one.
 
 ## Commands
 
 ```bash
-pnpm nx dev @fmmenchi/theme-builder        # React Router dev server (port 4201)
+pnpm nx dev @fmmenchi/theme-builder        # React Router dev server (port 4200)
 pnpm nx typecheck @fmmenchi/theme-builder
 pnpm nx lint @fmmenchi/theme-builder
 pnpm nx test @fmmenchi/theme-builder       # node vitest — no browser mode here
-pnpm nx build @fmmenchi/theme-builder
+pnpm nx build @fmmenchi/theme-builder      # static: build/client, no server
 ```
 
 ## The four steps, and what each owns
 
-| step                               | owns                                                                          |
-| :--------------------------------- | :---------------------------------------------------------------------------- |
-| 1 `routes/steps/brand-colours.tsx` | the fourteen bases — light and dark, one at a time — light validated as a SET |
-| 2 `routes/steps/palette.tsx`       | the ramp's ends and the palette they produce, per theme                       |
-| 3 `routes/steps/roles.tsx`         | every role re-pointable, per theme, with each declared pair measured          |
-| 4 `routes/steps/review.tsx`        | the validator's verdict, and the download                                     |
+| step                            | owns                                                                          |
+| :------------------------------ | :---------------------------------------------------------------------------- |
+| 1 `routes/steps/brand-colours/` | the fourteen bases — light and dark, one at a time — light validated as a SET |
+| 2 `routes/steps/palette/`       | the ramp's ends and the palette they produce, per theme                       |
+| 3 `routes/steps/roles/`         | every role re-pointable, per theme, with each declared pair measured          |
+| 4 `routes/steps/review/`        | the validator's verdict, and the download                                     |
 
-State lives in providers wired in `root.tsx`: `bases.tsx`, `ramp.tsx`, `role-overrides.tsx`. Each
-throws outside its provider — "no value" and "not wired" must not look alike. `theme-scope.tsx`
-applies a resolved theme to a subtree and holds no state (it replaced `draft-theme.tsx`, which held
-the draft as a CSS string nothing ever wrote).
+## Where things are
+
+`root.tsx` is the document, the tokens and the error page → `state/wizard-stores.tsx` is the state →
+`components/shell/app-shell.tsx` is the frame → `routes/build.tsx` is the stepper → `routes/steps/<step>/` is one step.
+
+| folder                 | holds                                                                                  |
+| :--------------------- | :------------------------------------------------------------------------------------- |
+| `routes/steps/<step>/` | the page (`<step>.tsx`) and every part only it uses: components, hooks, its schema     |
+| `components/`          | what is drawn around or inside every step: `layout/`, `shell/` (the frame), `preview/` |
+| `state/`               | what several steps share: the stores, the list of steps, the theme file                |
+| `host/`                | `ThemeHost` and its two adapters                                                       |
+
+- **A step's folder never imports another's.** What two of them need goes to `state/`, which imports
+  from none of them.
+- **Small files.** One component or one hook each; the reasoning stays beside the code it explains.
+- **`Layout` reads no data and no address.** It is rendered once at build time and wraps the error
+  page too; anything that needs either belongs in `App`.
+- **The root loader runs once** (`shouldRevalidate`): a query change re-runs every loader, and
+  `?preview` or `?scheme` would then hand the stores a new object and rebuild every palette.
+- **Every default is read from the declarations**, never stated here: the bases (`basesOf`), the ramp
+  (`readRamp`). Hosted, those are somebody else's tokens.
+
+Every store throws outside its provider — "no value" and "not wired" must not look alike.
+`theme-scope.tsx` applies a resolved theme to a subtree and holds no state.
+
+## The two hosts
+
+`host/current-host.ts` decides once per page: a `?t=` token in the address means the generator is
+waiting. `entry.client.tsx` moves it to `sessionStorage` BEFORE the router reads the address, so it
+survives a reload and is not in a link somebody copies.
+
+|             | `standalone-host.ts`             | `generator-host.ts`                             |
+| :---------- | :------------------------------- | :---------------------------------------------- |
+| `reference` | the loader's, read at build time | `GET /declarations`, the installed tokens       |
+| `deliver`   | downloads a file per scheme      | `POST /install`; a refusal comes back as a list |
+
+The other end is `packages/plugins/theme-generator/src/lib/gui/`. The header name and the shapes are
+stated on both sides, because a plugin may not depend on an app: change them together.
 
 **EVERY LINK IN THIS APP MUST BE THE ROUTER'S.** The state above is in memory, so one full document
-load is the whole wizard gone. The sidebar in `root.tsx` was `<NavLink href>` on the design system's
+load is the whole wizard gone. The sidebar was `<NavLink href>` on the design system's
 component and therefore plain anchors: measured, every click reloaded, a brand colour set to
 `#aa3311` came back `#3072c1`, and the theme exported afterwards was the design system's own. The
 design system was not wrong to render an anchor — it reads the router off `UiProvider`, and that
-sidebar renders in `Layout`, ABOVE the route tree, so the port can never be in scope there. Hence
+sidebar renders ABOVE the step routes, so the port can never be in scope there. Hence
 `asChild` with React Router's own `Link` per call, and `current` stays the app's.
 
 **THE PREVIEW IS A DOCKED RAIL, AND ONLY THAT.** `theme-preview.tsx` is the design system under the
@@ -65,11 +100,8 @@ existed only for that second host and went with it.
   query. None of that is this app's to write and none of it is a media query here. Measured across
   widths: 1500px → rail 288px / main 956px; 900px → main 356px; 700px → rail full width, stacked.
   Never a sideways scroll.
-- **Which is why the loader and the stores are in `root.tsx`.** A region has to be a direct child of
-  the shell, so it cannot read a route's loader — and that collapsed the duplicate loader
-  `routes/preview.tsx` was carrying. `Stores` wraps the declarations conditionally because `Layout`
-  renders the error shell too, where there is no data. `UiProvider` came up with them, which also
-  fixed a pre-existing oddity: the sidebar and footer were outside it.
+- **Which is why the loader is in `root.tsx` and the stores are above the shell.** A region has to be
+  a direct child of the shell, so it cannot read a route's loader.
 - **`SidePanel` IS the region, not something in it** — it renders an `<aside>` — and it brings the
   four things the region has no opinion about: the surface, its own scroll, the required name, the
   tab stop a scroll container needs ([ADR-0034](../../doc/adr/0034-a-side-panel-is-not-a-drawer.md)).
@@ -92,12 +124,12 @@ existed only for that second host and went with it.
   can do it — middle-click, no JavaScript. `preview-open.ts` owns the param's spelling, because it is
   a fact about the URL rather than about the shell.
 
-**THE SHELL FOLLOWS THE SYSTEM'S THEME, UNLESS PINNED.** `theme-choice.ts` holds `Scheme | null` in
+**THE SHELL FOLLOWS THE SYSTEM'S THEME, UNLESS PINNED.** `components/shell/scheme-choice.ts` holds `Scheme | null` in
 `localStorage` — `null`, nothing stored, meaning follow the OS — and applies the resolution as
 `[data-theme='dark']` on `<html>` (light is the attribute's ABSENCE: `:root` is the light theme). The shell was the reference
 theme, light, always, argued from "a draft whose contrast fails must not take down the controls" —
 right about the DRAFT, silent about dark mode, and the dark preset was not even imported
-(`styles.css` does now). Two readers of the choice, kept in step by `tests/theme-choice.spec.tsx`:
+(`styles.css` does now). Two readers of the choice, kept in step by `tests/scheme-choice.spec.tsx`:
 
 - **`BOOT_SCRIPT`**, inline in `<head>`, runs before the first paint so a stored `dark` never flashes
   light. It is built from the same constants (key, values, query) as the TypeScript, and the spec
@@ -181,14 +213,12 @@ reachable at any time).
     this app and removed the same day. They were a round trip: contract in TypeScript, transcribed
     to CSS, parsed back out, serialised to JSON, loaded back into TypeScript. **A file that exists
     so something can read back what was known one step earlier is not an artefact.**
-- **`REFERENCE_RAMP` (in `ramp.tsx`) IS THE RAMP `vars.css` USES**, and `ramp.spec.ts` asserts it:
-  every rung it produces from the reference bases equals the rung the shipped stylesheet resolves
-  to. Break that and the claim "ours is an invocation of the same code path as a consumer's" goes
-  back to being a direction rather than a fact.
-  - It stays here rather than moving to `@fmmenchi/theme`, which was tried and reverted: these are
-    numbers a designer chose, and that package holds no values of any kind.
+- **THE RAMP IS STATED ONCE, IN THE STYLESHEET.** `readRamp` in `@fmmenchi/theme` reads it back;
+  `REFERENCE_RAMP` and `DARK_REFERENCE_RAMP` were hand copies here and are gone. The tests' own
+  `tests/reference.ts` reads it too. `ramp.spec.ts` still asserts that every rung built from the
+  reference bases is the rung that ships.
 - **What step 2 exposes is decided by which numbers carry the guarantee, not by taste.** The two
-  ends are offered; the chroma factors and the rung count are not — see the table in `ramp.tsx`.
+  ends are offered; the chroma factors and the rung count are not — see the table in `state/ramp-shape.ts`.
   Every offered option is PROBED (`ramp-probe.ts`) by building the theme it would produce and
   running the real `validateTheme`, so the control cannot hand a person a theme that fails on step
   four. `probeShape` never throws: `generateTheme` throws on a hole, which is right for a build step
@@ -238,8 +268,8 @@ nothing to compute a brand's dark colours from.
   goes back to following, and it is disabled while they already do. `tests/bases-store.spec.tsx`
   holds both halves — verified by mutation: dropping the follow fails three of its tests, dropping
   the stop fails two.
-- **`DARK_REFERENCE_RAMP` is stated whole**, not offered as a `RampShape`. Its two ends have no role
-  pointing at them, so a control over them would probe two matrices to move nothing.
+- **Dark's pale end is not offered.** No role points at it, so a control would probe a matrix to move
+  nothing.
 - **Step three's overrides are PER SCHEME**, one map each, and a light one is never carried into
   dark: the two themes point their roles at different rungs — `-subtle` at the 1400 in dark where
   light's is at the 50 — so the same choice would mean a different colour. Step 4 validates BOTH and
@@ -271,6 +301,10 @@ the store (through the store's own `reset`, which keeps the follow — the two-w
 replaced stopped the dark seven from following, a hand edit as far as the store could tell).
 
 ## Known gaps
+
+- **The wizard does not fit the fill, and `--primary` does.** Here `primary` stays on the rung the
+  reference gives it, so a coral comes out burgundy until step 3 re-points it; the generator's simple
+  mode moves it to the closest legal rung (`fitFills`).
 
 - **A role's rung menu offers EVERY family, ordered by the role.** Every family, deliberately: a
   role legitimately points outside its own — every `-foreground` is `neutral-0`, and `background`,

@@ -6,7 +6,7 @@ import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { useStepLink } from '../app/wizard/use-step-link';
+import { useStepLink } from '../app/state/use-step-link';
 
 /**
  * CHANGING STEP MUST NOT CLOSE THE PREVIEW, which it did for every button in the

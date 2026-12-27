@@ -5,7 +5,7 @@ import {
   readPointer,
   writePointer,
   type RungPointer,
-} from '../app/roles/rung-pointer';
+} from '../app/routes/steps/roles/rung-pointer';
 import { DARK_DECLARED, DECLARED } from './reference';
 
 describe('a role’s pointer', () => {
