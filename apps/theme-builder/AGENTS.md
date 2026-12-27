@@ -223,6 +223,10 @@ reachable at any time).
   running the real `validateTheme`, so the control cannot hand a person a theme that fails on step
   four. `probeShape` never throws: `generateTheme` throws on a hole, which is right for a build step
   and wrong for a probe.
+- **The fills start where `--primary` puts them.** `fitted-declarations.tsx` calls the engine's
+  `fitFills` for the colours that CHANGED, under the overrides, so one colour gives one theme
+  whichever way it is given; `tests/fitted-declarations.spec.tsx` compares the two. Untouched, the
+  wizard still builds the reference exactly. Read `useThemedDeclarations`, not `useDeclarations`.
 - **Step 3's overrides ARE declarations.** `useThemedDeclarations()` merges them into the map, so
   every later step sees what the person actually has. Anything downstream that reads
   `useDeclarations()` instead is quietly ignoring step three.
@@ -301,10 +305,6 @@ the store (through the store's own `reset`, which keeps the follow — the two-w
 replaced stopped the dark seven from following, a hand edit as far as the store could tell).
 
 ## Known gaps
-
-- **The wizard does not fit the fill, and `--primary` does.** Here `primary` stays on the rung the
-  reference gives it, so a coral comes out burgundy until step 3 re-points it; the generator's simple
-  mode moves it to the closest legal rung (`fitFills`).
 
 - **A role's rung menu offers EVERY family, ordered by the role.** Every family, deliberately: a
   role legitimately points outside its own — every `-foreground` is `neutral-0`, and `background`,

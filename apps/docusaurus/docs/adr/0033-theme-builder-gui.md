@@ -290,5 +290,5 @@ The code cites these, and they stand:
 4. **`--gui`** — the static build inside the plugin, the local server, `POST /install`.
 
 All four were built on 2026-12-27. The tables under "Context" and the present tense of §4 and §6
-describe what there was before. One difference is left between the modes: the wizard keeps `primary`
-on the reference's rung until step 3 moves it, while `--primary` fits it to the picked colour (§2).
+describe what there was before. The closest-fill
+rule of §2 runs in the wizard too, live, for the colours a person changed.

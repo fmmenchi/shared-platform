@@ -11,7 +11,6 @@ import { useBases } from '../../../state/bases-store';
 import { useEditingScheme } from '../../../state/editing-scheme';
 import { shapeOf } from '../../../state/ramp-shape';
 import { useRamp } from '../../../state/ramp-store';
-import { useThemedDeclarations } from '../../../state/role-overrides';
 import { useStepLink } from '../../../state/use-step-link';
 
 /**
@@ -32,9 +31,6 @@ export default function Palette() {
   const stepLink = useStepLink();
   const stores = useBases();
   const { reference, ramps } = useRamp();
-  // THE RE-POINTED ones: an override is a changed declaration, so a person who walked
-  // back from step three must be probed against what they actually have.
-  const declared = useThemedDeclarations(scheme);
 
   const bases = scheme === 'dark' ? stores.darkBases : stores.bases;
   const shipped = shapeOf(reference[scheme]).darkEnd;
@@ -51,7 +47,7 @@ export default function Palette() {
         behind them are on step one.
       </Prose>
 
-      <DarkEndControl scheme={scheme} bases={bases} declared={declared}>
+      <DarkEndControl scheme={scheme} bases={bases}>
         {scheme === 'light' ? (
           <>
             Eleven rungs, evenly 0.08 apart below the 100 and compressing above

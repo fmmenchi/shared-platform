@@ -8,6 +8,7 @@ import {
   hydrateDeclarations,
   type SerializedDeclarations,
 } from './declarations';
+import { FittedDeclarationsProvider } from './fitted-declarations';
 import { RampProvider } from './ramp-store';
 import { RoleOverridesProvider } from './role-overrides';
 
@@ -44,7 +45,9 @@ export function WizardStores({
     <DeclarationsProvider declarations={declarations}>
       <BasesProvider reference={bases}>
         <RampProvider reference={ramps}>
-          <RoleOverridesProvider>{children}</RoleOverridesProvider>
+          <FittedDeclarationsProvider>
+            <RoleOverridesProvider>{children}</RoleOverridesProvider>
+          </FittedDeclarationsProvider>
         </RampProvider>
       </BasesProvider>
     </DeclarationsProvider>

@@ -1,4 +1,4 @@
-import type { Bases, Declarations } from '@fmmenchi/theme';
+import type { Bases } from '@fmmenchi/theme';
 import { Fieldset } from '@fmmenchi/ui/fieldset';
 import { FieldsetContent } from '@fmmenchi/ui/fieldset-content';
 import { FieldsetLegend } from '@fmmenchi/ui/fieldset-legend';
@@ -12,22 +12,22 @@ import type { Scheme } from '../../../state/declarations';
 import { DARK_END_CHOICES, reshapeRamp } from '../../../state/ramp-shape';
 import { useRamp } from '../../../state/ramp-store';
 import { probeShape } from './ramp-probe';
+import { useDeclarationsUnder } from './use-declarations-under';
 
 /** Where one theme's ramp ends, offering only what the contract allows these bases. */
 export function DarkEndControl({
   scheme,
   bases,
-  declared,
   children,
 }: {
   readonly scheme: Scheme;
   readonly bases: Bases;
-  readonly declared: Declarations;
   /** What this scale is, in prose. */
   readonly children: ReactNode;
 }) {
   const { reference, shapes, setShape } = useRamp();
   const ramp = reference[scheme];
+  const declarationsUnder = useDeclarationsUnder(scheme);
 
   // ONE PROBE PER OPTION, memoised on the bases. Each option is built and then put
   // through the real validator for THIS theme's alias map, so an option that would
@@ -38,12 +38,15 @@ export function DarkEndControl({
   // bisected into sRGB. Paid once per change of bases rather than once per click.
   const options = useMemo(
     () =>
-      DARK_END_CHOICES[scheme].map((darkEnd) => ({
-        darkEnd,
-        id: `${scheme}-end-${darkEnd}`,
-        ...probeShape(declared, bases, reshapeRamp(ramp, { darkEnd })),
-      })),
-    [scheme, declared, bases, ramp],
+      DARK_END_CHOICES[scheme].map((darkEnd) => {
+        const shaped = reshapeRamp(ramp, { darkEnd });
+        return {
+          darkEnd,
+          id: `${scheme}-end-${darkEnd}`,
+          ...probeShape(declarationsUnder(shaped), bases, shaped),
+        };
+      }),
+    [scheme, declarationsUnder, bases, ramp],
   );
 
   return (

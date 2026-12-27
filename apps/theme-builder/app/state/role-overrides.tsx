@@ -8,7 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 
-import { useDeclarations, type Scheme } from './declarations';
+import type { Scheme } from './declarations';
+import { useStartingDeclarations } from './fitted-declarations';
 
 /**
  * RE-POINTING A ROLE — and the whole trick is that an override is not a new concept.
@@ -140,6 +141,15 @@ export function useRoleOverrides(scheme: Scheme = 'light'): RoleOverrides {
   );
 }
 
+/** Declarations with some roles pointed elsewhere: a person's choice goes over any fit. */
+export function repoint(
+  declared: Declarations,
+  overrides: Overrides,
+): Declarations {
+  if (Object.keys(overrides).length === 0) return declared;
+  return new Map([...declared, ...Object.entries(overrides)]);
+}
+
 /**
  * One scheme's declarations with this brand's re-pointings applied — which is what
  * every step downstream should read instead of the raw ones.
@@ -148,11 +158,8 @@ export function useRoleOverrides(scheme: Scheme = 'light'): RoleOverrides {
  * every step and a step that quietly rewrote them would change what the others see.
  */
 export function useThemedDeclarations(scheme: Scheme = 'light'): Declarations {
-  const declared = useDeclarations(scheme);
+  const starting = useStartingDeclarations(scheme);
   const { overrides } = useRoleOverrides(scheme);
 
-  return useMemo(() => {
-    if (Object.keys(overrides).length === 0) return declared;
-    return new Map([...declared, ...Object.entries(overrides)]);
-  }, [declared, overrides]);
+  return useMemo(() => repoint(starting, overrides), [starting, overrides]);
 }
