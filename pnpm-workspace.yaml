@@ -100,6 +100,10 @@ allowBuilds:
   # `npm_config_build_from_source=true`; otherwise the prebuilt @parcel/watcher-<platform> binary
   # is used, so there is nothing for it to do.
   '@parcel/watcher': false
+# pnpm 12 links the agent skills that dependencies ship, once approved. Off: a dependency does not get
+# to instruct the agents working here, and every install would keep listing them as pending.
+skills:
+  dirs: []
 # Refuse the install, rather than warn, on a Node outside the root `engines` range (.nvmrc).
 engineStrict: true
 # eslint-plugin-react and -jsx-a11y have no release declaring eslint 10. They run on it through

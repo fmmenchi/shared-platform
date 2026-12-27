@@ -40,8 +40,6 @@ is not a function`), along with every other tool that reads the API.
   packages while upgrading Nx to 24.1. A clean install has none, so CI is unaffected. Check with
   `pnpm --dir packages/plugins/trivy exec tsc --version`; if it says 6, delete the `node_modules`
   folders and reinstall.
-- typescript-eslint 8.74 declares an optional peer on a 7.1 build of `@typescript/native`, written
-  as an `npm:` alias. `pnpm peers check` (11.7) reports it as unmet on 7.1.2 as it did on 7.0.
 
 **What retires it.** TypeScript 7.1 (a new, different API) **and** Nx, typescript-eslint and Vite
 adopting it. Then `typescript` goes back to a single dependency, via `nx migrate`.
