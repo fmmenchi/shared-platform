@@ -3,10 +3,10 @@ import { Heading } from '@fmmenchi/ui/heading';
 import { SidePanel } from '@fmmenchi/ui/side-panel';
 import { Link, useLocation } from 'react-router';
 
-import { Cluster } from '../layout/cluster';
-import { ThemePreview } from '../preview/theme-preview';
-import { EditingSchemeSwitch } from '../../state/url/editing-scheme';
-import { withPreview } from '../../state/url/preview-open';
+import { Cluster } from '../shared/components/layout/cluster';
+import { ThemePreview } from '../shared/components/preview/theme-preview';
+import { EditingSchemeSwitch } from '../shared/logic/url/editing-scheme';
+import { withPreview } from '../shared/logic/url/preview-open';
 
 /**
  * THE PREVIEW, DOCKED — a region of the shell rather than a box inside the content,

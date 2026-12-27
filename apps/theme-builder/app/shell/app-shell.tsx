@@ -3,7 +3,7 @@ import { AppLayoutMain } from '@fmmenchi/ui/app-layout-main';
 import type { CSSProperties, ReactNode } from 'react';
 import { useLocation } from 'react-router';
 
-import { isPreviewOpen } from '../../state/url/preview-open';
+import { isPreviewOpen } from '../shared/logic/url/preview-open';
 import { AppFooter } from './app-footer';
 import { AppHeader } from './app-header';
 import { PreviewRail } from './preview-rail';

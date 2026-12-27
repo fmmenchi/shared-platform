@@ -14,13 +14,13 @@ import { DarkColourFields } from './components/dark-colour-fields';
 import { LightColourFields } from './components/light-colour-fields';
 import { SyncColoursToStore } from './logic/sync-colours-to-store';
 import { ShowLightOnError } from './logic/show-light-on-error';
-import { Cluster } from '../../../components/layout/cluster';
-import { Prose } from '../../../components/layout/prose';
-import { Stack } from '../../../components/layout/stack';
-import { useBases } from '../../../state/stores/bases-store';
-import { useDeclarations } from '../../../state/stores/declarations';
-import { useEditingScheme } from '../../../state/url/editing-scheme';
-import { useStepLink } from '../../../state/url/use-step-link';
+import { Cluster } from '../../../shared/components/layout/cluster';
+import { Prose } from '../../../shared/components/layout/prose';
+import { Stack } from '../../../shared/components/layout/stack';
+import { useBases } from '../../../shared/state/bases-store';
+import { useDeclarations } from '../../../shared/state/declarations';
+import { useEditingScheme } from '../../../shared/logic/url/editing-scheme';
+import { useStepLink } from '../../../shared/logic/url/use-step-link';
 
 /**
  * STEP ONE — the fourteen colours a brand hands over, one theme at a time.

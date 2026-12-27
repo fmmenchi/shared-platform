@@ -2,8 +2,8 @@ import { Nav } from '@fmmenchi/ui/nav';
 import { NavLink } from '@fmmenchi/ui/nav-link';
 import { Link, useLocation } from 'react-router';
 
-import { Cluster } from '../layout/cluster';
-import { isPreviewOpen, withPreview } from '../../state/url/preview-open';
+import { Cluster } from '../shared/components/layout/cluster';
+import { isPreviewOpen, withPreview } from '../shared/logic/url/preview-open';
 import { ThemeSwitcher } from './theme-switcher';
 import { Wordmark } from './wordmark';
 

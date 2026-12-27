@@ -1,7 +1,7 @@
 import { Heading } from '@fmmenchi/ui/heading';
 
-import { Prose } from '../../../../components/layout/prose';
-import { Stack } from '../../../../components/layout/stack';
+import { Prose } from '../../../../shared/components/layout/prose';
+import { Stack } from '../../../../shared/components/layout/stack';
 
 const commandFor = (name: string, scheme: 'light' | 'dark') =>
   `npx nx g @fmmenchi/nx-theme-generator:theme ${name} \\

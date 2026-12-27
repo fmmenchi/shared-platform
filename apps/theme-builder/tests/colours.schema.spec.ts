@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import { REFERENCE_BASES, REFERENCE_DARK_BASES } from './reference';
 import { makeBasesSchema } from '../app/routes/steps/brand-colours/logic/colours.schema';
-import { hydrateDeclarations } from '../app/state/stores/declarations';
-import { readDeclarations } from '../app/state/theme/declarations.server';
+import { hydrateDeclarations } from '../app/shared/state/declarations';
+import { readDeclarations } from '../app/shared/logic/theme/declarations.server';
 
 /**
  * WHAT THIS SUITE IS FOR.

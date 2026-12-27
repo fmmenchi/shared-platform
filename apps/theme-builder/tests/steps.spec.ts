@@ -12,7 +12,7 @@ import {
   slugOf,
   statusOf,
   stepPath,
-} from '../app/state/url/steps';
+} from '../app/shared/logic/url/steps';
 import routes from '../app/routes';
 
 /**

@@ -6,14 +6,14 @@ import { SegmentedControl } from '@fmmenchi/ui/segmented-control';
 import { SegmentedControlItem } from '@fmmenchi/ui/segmented-control-item';
 import { useMemo, type ReactNode } from 'react';
 
-import { Note } from '../../../../components/layout/prose';
-import { Stack } from '../../../../components/layout/stack';
-import type { Scheme } from '../../../../state/stores/declarations';
+import { Note } from '../../../../shared/components/layout/prose';
+import { Stack } from '../../../../shared/components/layout/stack';
+import type { Scheme } from '../../../../shared/state/declarations';
 import {
   DARK_END_CHOICES,
   reshapeRamp,
-} from '../../../../state/theme/ramp-shape';
-import { useRamp } from '../../../../state/stores/ramp-store';
+} from '../../../../shared/logic/theme/ramp-shape';
+import { useRamp } from '../../../../shared/state/ramp-store';
 import { probeShape } from '../logic/ramp-probe';
 import { useDeclarationsUnder } from '../logic/use-declarations-under';
 

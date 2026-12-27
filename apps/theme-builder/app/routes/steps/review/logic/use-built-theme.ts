@@ -2,14 +2,14 @@ import { generateTheme, validateTheme } from '@fmmenchi/theme';
 import { useMemo } from 'react';
 
 import type { ThemePair } from '../../../../host/theme-host';
-import { useBases } from '../../../../state/stores/bases-store';
+import { useBases } from '../../../../shared/state/bases-store';
 import {
   useTokensVersion,
   type Scheme,
-} from '../../../../state/stores/declarations';
-import { useRamp } from '../../../../state/stores/ramp-store';
-import { useThemedDeclarations } from '../../../../state/stores/role-overrides';
-import { buildThemeFile } from '../../../../state/theme/theme-file';
+} from '../../../../shared/state/declarations';
+import { useRamp } from '../../../../shared/state/ramp-store';
+import { useThemedDeclarations } from '../../../../shared/state/role-overrides';
+import { buildThemeFile } from '../../../../shared/logic/theme/theme-file';
 
 export interface Problem {
   readonly scheme: Scheme;

@@ -1,16 +1,16 @@
 import type { Declarations, Ramp } from '@fmmenchi/theme';
 import { useCallback } from 'react';
 
-import { useBases } from '../../../../state/stores/bases-store';
+import { useBases } from '../../../../shared/state/bases-store';
 import {
   useDeclarations,
   type Scheme,
-} from '../../../../state/stores/declarations';
-import { fitToBrand } from '../../../../state/stores/fitted-declarations';
+} from '../../../../shared/state/declarations';
+import { fitToBrand } from '../../../../shared/state/fitted-declarations';
 import {
   repoint,
   useRoleOverrides,
-} from '../../../../state/stores/role-overrides';
+} from '../../../../shared/state/role-overrides';
 
 /**
  * What the roles would point at under a ramp NOT CHOSEN YET.

@@ -1,6 +1,6 @@
 import type { Ramp } from '@fmmenchi/theme';
 
-import type { Scheme } from '../stores/declarations';
+import type { Scheme } from '../../state/declarations';
 
 /**
  * The two ends a person may move, and deliberately not the eleven rungs.

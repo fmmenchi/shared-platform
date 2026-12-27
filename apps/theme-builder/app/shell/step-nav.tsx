@@ -3,8 +3,8 @@ import { Nav } from '@fmmenchi/ui/nav';
 import { NavLink } from '@fmmenchi/ui/nav-link';
 import { Link, useLocation } from 'react-router';
 
-import { STEPS, slugOf } from '../../state/url/steps';
-import { useStepLink } from '../../state/url/use-step-link';
+import { STEPS, slugOf } from '../shared/logic/url/steps';
+import { useStepLink } from '../shared/logic/url/use-step-link';
 
 /**
  * THE STEPS ARE FLAT, and they were inside a `NavGroup` until it was looked at in a

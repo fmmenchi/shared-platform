@@ -1,7 +1,7 @@
 import { readRamp } from '@fmmenchi/theme';
 import { useMemo, type ReactNode } from 'react';
 
-import { basesOf } from '../theme/bases';
+import { basesOf } from '../logic/theme/bases';
 import { BasesProvider } from './bases-store';
 import {
   DeclarationsProvider,

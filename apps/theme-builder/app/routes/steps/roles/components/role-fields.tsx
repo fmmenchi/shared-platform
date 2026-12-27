@@ -3,11 +3,11 @@ import { colorVar, type ColorRole } from '@fmmenchi/theme';
 import {
   useDeclarations,
   type Scheme,
-} from '../../../../state/stores/declarations';
+} from '../../../../shared/state/declarations';
 import {
   useRoleOverrides,
   useThemedDeclarations,
-} from '../../../../state/stores/role-overrides';
+} from '../../../../shared/state/role-overrides';
 import { RoleField } from './role-field';
 import type { RungOption } from './rung-menu';
 import {

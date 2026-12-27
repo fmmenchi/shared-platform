@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Scheme } from '../app/state/stores/declarations';
+import type { Scheme } from '../app/shared/state/declarations';
 import {
   BOOT_SCRIPT,
   SCHEMES,
@@ -9,8 +9,8 @@ import {
   applyScheme,
   isScheme,
   resolveScheme,
-} from '../app/components/shell/scheme-choice';
-import { useScheme } from '../app/components/shell/use-scheme';
+} from '../app/shell/scheme-choice';
+import { useScheme } from '../app/shell/use-scheme';
 
 /**
  * THE SHELL FOLLOWS THE SYSTEM UNLESS PINNED, and the two readers of that choice —

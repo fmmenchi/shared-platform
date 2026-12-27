@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { parseTheme } from '@fmmenchi/theme';
 
-import type { SerializedDeclarations } from '../stores/declarations';
+import type { SerializedDeclarations } from '../../state/declarations';
 
 /**
  * THE DESIGN SYSTEM'S OWN DECLARATIONS, READ FROM THE STYLESHEET.

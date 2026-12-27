@@ -1,7 +1,7 @@
 import { Button } from '@fmmenchi/ui/button';
 import { useFormContext } from 'react-hook-form';
 
-import { useBases } from '../../../../state/stores/bases-store';
+import { useBases } from '../../../../shared/state/bases-store';
 import type { BasesValues } from '../logic/colours-shape';
 
 /**

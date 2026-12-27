@@ -30,18 +30,18 @@ pnpm nx build @fmmenchi/theme-builder      # static: build/client, no server
 
 ## Where things are
 
-`root.tsx` is the document, the tokens and the error page → `state/stores/wizard-stores.tsx` is the state →
-`components/shell/app-shell.tsx` is the frame → `routes/build.tsx` is the stepper → `routes/steps/<step>/` is one step.
+`root.tsx` is the document, the tokens and the error page → `shared/state/wizard-stores.tsx` is the state →
+`shell/app-shell.tsx` is the frame → `routes/build.tsx` is the stepper → `routes/steps/<step>/` is one step.
 
-| folder                 | holds                                                                                                                               |
-| :--------------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
-| `routes/steps/<step>/` | `route.tsx` is the page; `components/` is what it draws; `logic/` is what it does not: schemas, hooks, form wiring                  |
-| `components/`          | what is drawn around or inside every step: `layout/`, `shell/` (the frame), `preview/`                                              |
-| `state/`               | what several steps share: `stores/` (React state), `url/` (the step, the scheme, the preview), `theme/` (plain functions, no React) |
-| `host/`                | `ThemeHost` and its two adapters                                                                                                    |
+| folder                 | holds                                                                                                                                                                 |
+| :--------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `routes/steps/<step>/` | `route.tsx` is the page; `components/` is what it draws; `logic/` is what it does not: schemas, hooks, form wiring                                                    |
+| `shared/`              | the same two, for what MORE THAN ONE step uses, plus `state/`, the React stores. `logic/theme/` is plain functions, `logic/url/` the step, the scheme and the preview |
+| `shell/`               | the frame around the steps: header, step nav, preview rail, footer, error page                                                                                        |
+| `host/`                | `ThemeHost` and its two adapters                                                                                                                                      |
 
-- **A step's folder never imports another's.** What two of them need goes to `state/`, which imports
-  from none of them.
+- **A step's folder never imports another's.** A file starts in its step and
+  moves to `shared/` when a second one needs it; `shared/` imports from no step.
 - **Small files.** One component or one hook each; the reasoning stays beside the code it explains.
 - **`Layout` reads no data and no address.** It is rendered once at build time and wraps the error
   page too; anything that needs either belongs in `App`.
@@ -124,7 +124,7 @@ existed only for that second host and went with it.
   can do it — middle-click, no JavaScript. `preview-open.ts` owns the param's spelling, because it is
   a fact about the URL rather than about the shell.
 
-**THE SHELL FOLLOWS THE SYSTEM'S THEME, UNLESS PINNED.** `components/shell/scheme-choice.ts` holds `Scheme | null` in
+**THE SHELL FOLLOWS THE SYSTEM'S THEME, UNLESS PINNED.** `shell/scheme-choice.ts` holds `Scheme | null` in
 `localStorage` — `null`, nothing stored, meaning follow the OS — and applies the resolution as
 `[data-theme='dark']` on `<html>` (light is the attribute's ABSENCE: `:root` is the light theme). The shell was the reference
 theme, light, always, argued from "a draft whose contrast fails must not take down the controls" —
@@ -218,7 +218,7 @@ reachable at any time).
   `tests/reference.ts` reads it too. `ramp.spec.ts` still asserts that every rung built from the
   reference bases is the rung that ships.
 - **What step 2 exposes is decided by which numbers carry the guarantee, not by taste.** The two
-  ends are offered; the chroma factors and the rung count are not — see the table in `state/theme/ramp-shape.ts`.
+  ends are offered; the chroma factors and the rung count are not — see the table in `shared/logic/theme/ramp-shape.ts`.
   Every offered option is PROBED (`ramp-probe.ts`) by building the theme it would produce and
   running the real `validateTheme`, so the control cannot hand a person a theme that fails on step
   four. `probeShape` never throws: `generateTheme` throws on a hole, which is right for a build step

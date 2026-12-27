@@ -8,8 +8,8 @@ import { FormInput } from '@fmmenchi/ui/form-input';
 import { RhfForm } from '@fmmenchi/ui-form-ports/react-hook-form';
 import { useState } from 'react';
 
-import { Cluster } from '../../../../components/layout/cluster';
-import { Prose } from '../../../../components/layout/prose';
+import { Cluster } from '../../../../shared/components/layout/cluster';
+import { Prose } from '../../../../shared/components/layout/prose';
 import type { ThemeHost, ThemePair } from '../../../../host/theme-host';
 import { BackToRoles } from './back-to-roles';
 import { exportSchema, type ExportValues } from '../logic/export.schema';

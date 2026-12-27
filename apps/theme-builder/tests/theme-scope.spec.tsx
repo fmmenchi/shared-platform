@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { ThemeScope } from '../app/components/preview/theme-scope';
+import { ThemeScope } from '../app/shared/components/preview/theme-scope';
 
 /**
  * THE PREVIEW'S WHOLE MECHANISM — a theme applied to a subtree and nowhere else.

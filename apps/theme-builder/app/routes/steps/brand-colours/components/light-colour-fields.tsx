@@ -1,7 +1,7 @@
 import { FieldsetContent } from '@fmmenchi/ui/fieldset-content';
 import { FormColorPicker } from '@fmmenchi/ui/form-color-picker';
 
-import { FAMILIES } from '../../../../state/theme/bases';
+import { FAMILIES } from '../../../../shared/logic/theme/bases';
 
 /** The light seven: form fields, so they can fail on submit and be linked to. */
 export function LightColourFields() {

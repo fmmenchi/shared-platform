@@ -8,7 +8,7 @@ import {
   DARK_END_CHOICES,
   reshapeRamp,
   shapeOf,
-} from '../app/state/theme/ramp-shape';
+} from '../app/shared/logic/theme/ramp-shape';
 import { DARK_REFERENCE_RAMP, REFERENCE_RAMP } from './reference';
 import { DECLARED, FAMILY_NAMES, GRID } from './grid';
 

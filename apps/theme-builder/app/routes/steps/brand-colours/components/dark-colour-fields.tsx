@@ -3,10 +3,10 @@ import { ColorPicker } from '@fmmenchi/ui/color-picker';
 import { Field } from '@fmmenchi/ui/field';
 import { FieldsetContent } from '@fmmenchi/ui/fieldset-content';
 
-import { Note } from '../../../../components/layout/prose';
-import { Stack } from '../../../../components/layout/stack';
-import { FAMILIES } from '../../../../state/theme/bases';
-import { useBases } from '../../../../state/stores/bases-store';
+import { Note } from '../../../../shared/components/layout/prose';
+import { Stack } from '../../../../shared/components/layout/stack';
+import { FAMILIES } from '../../../../shared/logic/theme/bases';
+import { useBases } from '../../../../shared/state/bases-store';
 
 /**
  * THE DARK SEVEN ARE NOT FORM FIELDS. `FormColorPicker` omits `onChange` and `value`

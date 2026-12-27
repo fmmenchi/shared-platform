@@ -9,7 +9,7 @@ import {
 } from '@fmmenchi/theme';
 import type { z } from 'zod';
 
-import type { Scheme } from '../../../../state/stores/declarations';
+import type { Scheme } from '../../../../shared/state/declarations';
 import { basesObject } from './colours-shape';
 import { familyOfRole } from './family-of-role';
 

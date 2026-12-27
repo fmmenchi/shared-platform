@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import {
   useDeclarations,
   type Scheme,
-} from '../../../../state/stores/declarations';
+} from '../../../../shared/state/declarations';
 
 /**
  * THE FAMILY A DECLARATION POINTS INTO — `primary` for `var(--fm-palette-primary-700)`

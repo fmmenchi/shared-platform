@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-import { useBases } from '../../../../state/stores/bases-store';
+import { useBases } from '../../../../shared/state/bases-store';
 import { parseBasesShape, type BasesValues } from './colours-shape';
 
 /**

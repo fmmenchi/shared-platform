@@ -1,6 +1,6 @@
 import { Heading } from '@fmmenchi/ui/heading';
 
-import { Stack } from '../../../components/layout/stack';
+import { Stack } from '../../../shared/components/layout/stack';
 import { currentHost } from '../../../host/current-host';
 import { DownloadTheme } from './components/download-theme';
 import { InstallTheme } from './components/install-theme';

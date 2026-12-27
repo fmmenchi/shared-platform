@@ -1,8 +1,8 @@
 import { generatePalette, type Bases, type Ramp } from '@fmmenchi/theme';
 import { useMemo } from 'react';
 
-import { FAMILIES } from '../../../../state/theme/bases';
-import { shapeOf } from '../../../../state/theme/ramp-shape';
+import { FAMILIES } from '../../../../shared/logic/theme/bases';
+import { shapeOf } from '../../../../shared/logic/theme/ramp-shape';
 import { PaletteSwatch } from './palette-swatch';
 
 /** Seven families across, every rung of one theme's ramp down to its darkest. */

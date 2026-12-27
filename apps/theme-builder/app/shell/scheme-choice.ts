@@ -1,4 +1,4 @@
-import type { Scheme } from '../../state/stores/declarations';
+import type { Scheme } from '../shared/state/declarations';
 
 /**
  * WHICH THEME THE SHELL WEARS — the person's choice, or the system's.

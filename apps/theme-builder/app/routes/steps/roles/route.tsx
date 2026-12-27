@@ -3,18 +3,21 @@ import { Button } from '@fmmenchi/ui/button';
 import { Heading } from '@fmmenchi/ui/heading';
 import { Link } from 'react-router';
 
-import { Cluster } from '../../../components/layout/cluster';
-import { Prose } from '../../../components/layout/prose';
-import { Stack } from '../../../components/layout/stack';
+import { Cluster } from '../../../shared/components/layout/cluster';
+import { Prose } from '../../../shared/components/layout/prose';
+import { Stack } from '../../../shared/components/layout/stack';
 import { RoleGroupSection } from './components/role-group-section';
-import { ROLE_GROUPS, UNGROUPED_PAIRS } from '../../../state/theme/role-groups';
+import {
+  ROLE_GROUPS,
+  UNGROUPED_PAIRS,
+} from '../../../shared/logic/theme/role-groups';
 import { RolesStatus } from './components/roles-status';
 import { useRoleVerdict } from './logic/use-role-verdict';
-import { useBases } from '../../../state/stores/bases-store';
-import { useEditingScheme } from '../../../state/url/editing-scheme';
-import { useRamp } from '../../../state/stores/ramp-store';
-import { useThemedDeclarations } from '../../../state/stores/role-overrides';
-import { useStepLink } from '../../../state/url/use-step-link';
+import { useBases } from '../../../shared/state/bases-store';
+import { useEditingScheme } from '../../../shared/logic/url/editing-scheme';
+import { useRamp } from '../../../shared/state/ramp-store';
+import { useThemedDeclarations } from '../../../shared/state/role-overrides';
+import { useStepLink } from '../../../shared/logic/url/use-step-link';
 
 /**
  * STEP THREE — what each pairing guarantees, and the knob under it.

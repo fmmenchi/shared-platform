@@ -1,6 +1,6 @@
 import { redirect } from 'react-router';
 
-import { FIRST_STEP, pathOf } from '../state/url/steps';
+import { FIRST_STEP, pathOf } from '../shared/logic/url/steps';
 
 /**
  * `/` SENDS YOU INTO THE SEQUENCE, and holds nothing of its own.

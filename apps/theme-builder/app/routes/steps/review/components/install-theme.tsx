@@ -2,8 +2,8 @@ import { Alert } from '@fmmenchi/ui/alert';
 import { Button } from '@fmmenchi/ui/button';
 import { useState } from 'react';
 
-import { Cluster } from '../../../../components/layout/cluster';
-import { Prose } from '../../../../components/layout/prose';
+import { Cluster } from '../../../../shared/components/layout/cluster';
+import { Prose } from '../../../../shared/components/layout/prose';
 import type {
   Delivery,
   ThemeHost,

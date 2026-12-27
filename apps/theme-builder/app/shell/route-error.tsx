@@ -2,7 +2,7 @@ import { Alert } from '@fmmenchi/ui/alert';
 import { Heading } from '@fmmenchi/ui/heading';
 import { isRouteErrorResponse, Link } from 'react-router';
 
-import { Stack } from '../layout/stack';
+import { Stack } from '../shared/components/layout/stack';
 
 function describe(error: unknown): { title: string; detail: string } {
   if (isRouteErrorResponse(error) && error.status === 404) {

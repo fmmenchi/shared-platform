@@ -3,7 +3,7 @@ import { SegmentedControlItem } from '@fmmenchi/ui/segmented-control-item';
 import { useCallback, useId } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import type { Scheme } from '../stores/declarations';
+import type { Scheme } from '../../state/declarations';
 
 /**
  * WHICH OF THE TWO THEMES YOU ARE WORKING ON — one question, asked once.

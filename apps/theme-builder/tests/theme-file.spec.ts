@@ -8,9 +8,9 @@ import {
 import { describe, expect, it } from 'vitest';
 
 import { REFERENCE_BASES } from './reference';
-import { readDeclarations } from '../app/state/theme/declarations.server';
-import { hydrateDeclarations } from '../app/state/stores/declarations';
-import { buildThemeFile } from '../app/state/theme/theme-file';
+import { readDeclarations } from '../app/shared/logic/theme/declarations.server';
+import { hydrateDeclarations } from '../app/shared/state/declarations';
+import { buildThemeFile } from '../app/shared/logic/theme/theme-file';
 import { REFERENCE_RAMP } from './reference';
 
 /**

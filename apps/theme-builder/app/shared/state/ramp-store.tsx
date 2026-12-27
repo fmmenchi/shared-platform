@@ -9,7 +9,11 @@ import {
 } from 'react';
 
 import type { Scheme } from './declarations';
-import { reshapeRamp, shapeOf, type RampShape } from '../theme/ramp-shape';
+import {
+  reshapeRamp,
+  shapeOf,
+  type RampShape,
+} from '../logic/theme/ramp-shape';
 
 type PerScheme<T> = Readonly<Record<Scheme, T>>;
 

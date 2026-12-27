@@ -3,7 +3,7 @@ import { FormProvider, useForm, type UseFormReturn } from 'react-hook-form';
 import { describe, expect, it } from 'vitest';
 
 import { REFERENCE_BASES } from './reference';
-import { BasesProvider, useBases } from '../app/state/stores/bases-store';
+import { BasesProvider, useBases } from '../app/shared/state/bases-store';
 import type { BasesValues } from '../app/routes/steps/brand-colours/logic/colours-shape';
 import { ResetColoursButton } from '../app/routes/steps/brand-colours/components/reset-colours-button';
 import { SyncColoursToStore } from '../app/routes/steps/brand-colours/logic/sync-colours-to-store';

@@ -1,9 +1,9 @@
 import { Heading } from '@fmmenchi/ui/heading';
 
-import { Stack } from '../../../../components/layout/stack';
-import type { Scheme } from '../../../../state/stores/declarations';
+import { Stack } from '../../../../shared/components/layout/stack';
+import type { Scheme } from '../../../../shared/state/declarations';
 import { PairsTable } from './pairs-table';
-import type { ROLE_GROUPS } from '../../../../state/theme/role-groups';
+import type { ROLE_GROUPS } from '../../../../shared/logic/theme/role-groups';
 import { RoleFields } from './role-fields';
 import type { RoleVerdict } from '../logic/use-role-verdict';
 

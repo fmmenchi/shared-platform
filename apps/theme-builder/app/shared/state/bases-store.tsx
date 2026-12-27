@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 
-import { darkBasesOf, type Bases } from '../theme/bases';
+import { darkBasesOf, type Bases } from '../logic/theme/bases';
 
 interface BasesStore {
   /** What the design system ships, and what `reset` goes back to. */

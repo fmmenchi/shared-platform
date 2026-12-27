@@ -1,14 +1,14 @@
 import { Alert } from '@fmmenchi/ui/alert';
 import { Button } from '@fmmenchi/ui/button';
 
-import { Cluster } from '../../../../components/layout/cluster';
-import { Stack } from '../../../../components/layout/stack';
+import { Cluster } from '../../../../shared/components/layout/cluster';
+import { Stack } from '../../../../shared/components/layout/stack';
 import {
   useDeclarations,
   type Scheme,
-} from '../../../../state/stores/declarations';
-import { useStartingDeclarations } from '../../../../state/stores/fitted-declarations';
-import { useRoleOverrides } from '../../../../state/stores/role-overrides';
+} from '../../../../shared/state/declarations';
+import { useStartingDeclarations } from '../../../../shared/state/fitted-declarations';
+import { useRoleOverrides } from '../../../../shared/state/role-overrides';
 
 /** How far this theme is from the default map, and whether it still passes. */
 export function RolesStatus({

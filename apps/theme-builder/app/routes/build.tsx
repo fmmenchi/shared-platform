@@ -3,11 +3,11 @@ import { Stepper } from '@fmmenchi/ui/stepper';
 import { StepperItem } from '@fmmenchi/ui/stepper-item';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
-import { Cluster } from '../components/layout/cluster';
-import { Stack } from '../components/layout/stack';
-import { EditingSchemeSwitch } from '../state/url/editing-scheme';
-import { STEPS, slugOf, statusOf } from '../state/url/steps';
-import { useStepLink } from '../state/url/use-step-link';
+import { Cluster } from '../shared/components/layout/cluster';
+import { Stack } from '../shared/components/layout/stack';
+import { EditingSchemeSwitch } from '../shared/logic/url/editing-scheme';
+import { STEPS, slugOf, statusOf } from '../shared/logic/url/steps';
+import { useStepLink } from '../shared/logic/url/use-step-link';
 
 /**
  * THE WIZARD — the chrome every step shares, on the reference theme.

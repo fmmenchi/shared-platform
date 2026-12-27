@@ -2,16 +2,16 @@ import { Button } from '@fmmenchi/ui/button';
 import { Heading } from '@fmmenchi/ui/heading';
 import { Link } from 'react-router';
 
-import { Cluster } from '../../../components/layout/cluster';
-import { Prose } from '../../../components/layout/prose';
-import { Stack } from '../../../components/layout/stack';
+import { Cluster } from '../../../shared/components/layout/cluster';
+import { Prose } from '../../../shared/components/layout/prose';
+import { Stack } from '../../../shared/components/layout/stack';
 import { DarkEndControl } from './components/dark-end-control';
 import { PaletteTable } from './components/palette-table';
-import { useBases } from '../../../state/stores/bases-store';
-import { useEditingScheme } from '../../../state/url/editing-scheme';
-import { shapeOf } from '../../../state/theme/ramp-shape';
-import { useRamp } from '../../../state/stores/ramp-store';
-import { useStepLink } from '../../../state/url/use-step-link';
+import { useBases } from '../../../shared/state/bases-store';
+import { useEditingScheme } from '../../../shared/logic/url/editing-scheme';
+import { shapeOf } from '../../../shared/logic/theme/ramp-shape';
+import { useRamp } from '../../../shared/state/ramp-store';
+import { useStepLink } from '../../../shared/logic/url/use-step-link';
 
 /**
  * STEP TWO — the ramps those colours produce, for the theme being edited.
