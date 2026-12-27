@@ -1,3 +1,13 @@
+## 0.0.9 (2026-12-27)
+
+### 🚀 Features
+
+- **nx-theme-generator:** make a whole theme from one colour ([90766984](https://github.com/fmmenchi/shared-platform/commit/90766984))
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.8 (2026-11-29)
 
 This was a version bump only for @fmmenchi/theme to align it with other projects, there were no code changes.

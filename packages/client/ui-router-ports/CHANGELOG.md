@@ -1,3 +1,9 @@
+## 0.1.20 (2026-12-27)
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/ui to 0.7.25
+
 ## 0.1.19 (2026-11-29)
 
 ### 🧱 Updated Dependencies

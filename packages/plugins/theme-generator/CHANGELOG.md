@@ -1,3 +1,20 @@
+## 0.0.27 (2026-12-27)
+
+### 🚀 Features
+
+- **nx-theme-generator:** open the wizard on a simple mode ([ce468c57](https://github.com/fmmenchi/shared-platform/commit/ce468c57))
+- **nx-theme-generator:** open the wizard with --gui and write the theme it hands back ([4cfb46c7](https://github.com/fmmenchi/shared-platform/commit/4cfb46c7))
+- **nx-theme-generator:** make a whole theme from one colour ([90766984](https://github.com/fmmenchi/shared-platform/commit/90766984))
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/tokens to 0.0.45
+- Updated @fmmenchi/theme to 0.0.9
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.26 (2026-11-29)
 
 ### 🧱 Updated Dependencies
