@@ -90,6 +90,11 @@ overrides:
   # CommonJS dependents rely on Node's require(esm).
   # domutils, from the same audit, is NOT here: 4.x breaks css-select — see .trivyignore.yaml.
   'parse5@7': '>=8.1.1 <9'
+  # eslint-plugin-react and -jsx-a11y have no release declaring eslint 10. They run on it through
+  # `@eslint/compat` (packages/tools/eslint-config), so the unmet peer is expected. Scoped to these two, and
+  # retired with that adapter — see docs/known-issues.
+  'eslint-plugin-react>eslint:peer': '10'
+  'eslint-plugin-jsx-a11y>eslint:peer': '10'
 allowBuilds:
   nx: true
   '@swc/core': true
@@ -100,12 +105,22 @@ allowBuilds:
   # `npm_config_build_from_source=true`; otherwise the prebuilt @parcel/watcher-<platform> binary
   # is used, so there is nothing for it to do.
   '@parcel/watcher': false
+# pnpm writes a package's resolved peers into its lockfile key and hashes them past 1000 characters. YAML
+# caps a key at 1024, name included, so one Docusaurus key went over and Prettier could not parse the
+# file. The lower limit leaves room for the name.
+peersSuffixMaxLength: 800
+# Refuse a version published with weaker proof of origin than the ones before it (no provenance after
+# a release that had it): what a stolen npm account looks like. An exclusion names ONE version, after
+# checking that its publisher is the usual one and its commit is the one the GitHub tag points to.
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Published by hand by its author after two releases from CI.
+  - chokidar@4.0.3
+  # A security backport to 7.x (CVE-2026-76844, overridden above), after 8.x moved to CI publishing.
+  - webpack-dev-middleware@7.4.6
+# pnpm 12 links the agent skills that dependencies ship, once approved. Off: a dependency does not get
+# to instruct the agents working here, and every install would keep listing them as pending.
+skills:
+  dirs: []
 # Refuse the install, rather than warn, on a Node outside the root `engines` range (.nvmrc).
 engineStrict: true
-# eslint-plugin-react and -jsx-a11y have no release declaring eslint 10. They run on it through
-# `@eslint/compat` (packages/tools/eslint-config), so the unmet peer is expected. Scoped to these two, and
-# retired with that adapter — see docs/known-issues.
-peerDependencyRules:
-  allowedVersions:
-    'eslint-plugin-react>eslint': '10'
-    'eslint-plugin-jsx-a11y>eslint': '10'

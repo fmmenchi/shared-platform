@@ -40,8 +40,6 @@ is not a function`), along with every other tool that reads the API.
   packages while upgrading Nx to 24.1. A clean install has none, so CI is unaffected. Check with
   `pnpm --dir packages/plugins/trivy exec tsc --version`; if it says 6, delete the `node_modules`
   folders and reinstall.
-- typescript-eslint 8.74 declares an optional peer on a 7.1 build of `@typescript/native`, written
-  as an `npm:` alias. `pnpm peers check` (11.7) reports it as unmet on 7.1.2 as it did on 7.0.
 
 **What retires it.** TypeScript 7.1 (a new, different API) **and** Nx, typescript-eslint and Vite
 adopting it. Then `typescript` goes back to a single dependency, via `nx migrate`.
@@ -182,3 +180,12 @@ in-code by a justified `use-baseline` disable comment; when a feature goes Widel
 | `content` alternative text (`content: '/' / ''`)                                              | Breadcrumb — the CSS-drawn separator (`breadcrumb-link.module.css`, marked in place)                                                                                                                                                | the plain `content: '/'` declaration before it: every engine draws the slash, older ones may also announce it — the trade every aria-hidden-separator library makes                                                                      | ~2027-01 (Firefox 128, 2024-07)                                             |
 
 **Watchlist (degradable, no design need yet):** View Transitions.
+
+## Dependabot may fail on the pinned pnpm 12
+
+Dependabot's updater ships one pnpm 12 version. When `packageManager` pins another, it tries to download
+it past its own proxy and every npm job fails
+([dependabot-core#17187](https://github.com/dependabot/dependabot-core/issues/17187), open on
+2026-12-27). Not seen here yet: we moved to 12.31.0 the same day. If the npm updates stop with
+`Could not download the pnpm … binary`, this is why; the weekly audit does not depend on it. Retire this
+note when the issue closes.
