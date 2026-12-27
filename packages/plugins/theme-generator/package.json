@@ -27,6 +27,22 @@
     "targets": {
       "build": {
         "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build",
+          {
+            "projects": [
+              "@fmmenchi/theme-builder"
+            ],
+            "target": "build"
+          }
+        ],
+        "inputs": [
+          "production",
+          "^production",
+          {
+            "dependentTasksOutputFiles": "**/*"
+          }
+        ],
         "outputs": [
           "{projectRoot}/dist"
         ],

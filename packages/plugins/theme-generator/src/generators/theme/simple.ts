@@ -2,6 +2,7 @@ import { completeTheme, type Bases, type RenderedFill } from '@fmmenchi/theme';
 import { logger } from '@nx/devkit';
 import type { InstalledReference } from '../../lib/reference';
 import type { ThemeGeneratorSchema } from './schema';
+import { schemesOf } from './schemes';
 import type { ThemeToWrite } from './write-theme';
 
 /**
@@ -14,27 +15,17 @@ function report(scheme: string, fills: readonly RenderedFill[]): void {
   }
 }
 
-/**
- * A few colours → complete themes. Light and dark together, because somebody who picks
- * one colour expects a whole theme; `--scheme` narrows it to one, under the plain name.
- */
+/** A few colours → complete themes. */
 export function simpleThemes(
   options: ThemeGeneratorSchema,
   picked: Partial<Bases>,
   { reference }: InstalledReference,
 ): ThemeToWrite[] {
   const completed = completeTheme(reference, picked);
-  const schemes = options.scheme
-    ? [options.scheme]
-    : (['light', 'dark'] as const);
 
   logger.info('Your colours, and the closest the contract allows:');
-  return schemes.map((scheme) => {
+  return schemesOf(options).map(({ scheme, name }) => {
     report(scheme, completed[scheme].fills);
-    const name =
-      scheme === 'dark' && !options.scheme
-        ? `${options.name}-dark`
-        : options.name;
     return {
       name,
       scheme,

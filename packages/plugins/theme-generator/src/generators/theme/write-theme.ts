@@ -7,11 +7,12 @@ import { emitTheme } from '@fmmenchi/theme';
 import { judgeTheme } from '../../lib/judge';
 import { validationGenerator } from '../validation/validation';
 import type { ThemeGeneratorSchema } from './schema';
+import type { Scheme } from './schemes';
 import type { Declarations } from './theme-file';
 
 export interface ThemeToWrite {
   readonly name: string;
-  readonly scheme: 'light' | 'dark';
+  readonly scheme: Scheme;
   readonly declarations: Declarations;
   /** Where it came from, for the message when it is refused. */
   readonly source: string;

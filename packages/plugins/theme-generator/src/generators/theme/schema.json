@@ -48,6 +48,11 @@
       "type": "string",
       "description": "Optional: the colour for informational messages."
     },
+    "gui": {
+      "type": "boolean",
+      "description": "Open the wizard in a browser, on the tokens installed here, and write the theme it hands back. Needs a terminal; the command waits until you install or press Ctrl+C.",
+      "default": false
+    },
     "from": {
       "type": "string",
       "description": "Path to a theme file exported by the wizard, instead of colours. Its `declarations` object is written as it is and its `tokensVersion` is compared with the installed one; every other key is ignored. Validated before anything is written."
@@ -65,7 +70,7 @@
     "scheme": {
       "type": "string",
       "enum": ["light", "dark"],
-      "description": "With colours: write only this scheme, instead of `<name>` and `<name>-dark`. With --from: which scheme the file is (light by default). Emitted as `color-scheme`, so the parts the browser paints follow the theme."
+      "description": "With colours or --gui: write only this scheme, instead of `<name>` and `<name>-dark`. With --from: which scheme the file is (light by default). Emitted as `color-scheme`, so the parts the browser paints follow the theme."
     },
     "tokensPath": {
       "type": "string",

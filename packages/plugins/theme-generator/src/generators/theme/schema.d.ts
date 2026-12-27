@@ -11,10 +11,12 @@ export interface ThemeGeneratorSchema {
   success?: string;
   warning?: string;
   info?: string;
+  /** Open the wizard on the installed tokens, and wait for its theme. */
+  gui?: boolean;
   /** A theme file to install. Its `declarations` are written as they are. */
   from?: string;
   /**
-   * With colours: write only this scheme (both by default). With `from`: which scheme
+   * With colours or `gui`: write only this scheme (both by default). With `from`: which scheme
    * the file is, `light` by default.
    */
   scheme?: 'light' | 'dark';

@@ -1,11 +1,12 @@
 import { formatFiles, type Tree } from '@nx/devkit';
 import { readInstalledTokens } from '../../lib/judge';
-import { readReference } from '../../lib/reference';
+import { readReference, type InstalledReference } from '../../lib/reference';
 import { themeFromFile } from './from-file';
+import { askTheWizard } from './from-wizard';
 import { askForPrimary, pickedFrom } from './pick-colours';
 import type { ThemeGeneratorSchema } from './schema';
 import { simpleThemes } from './simple';
-import { writeThemes } from './write-theme';
+import { writeThemes, type ThemeToWrite } from './write-theme';
 
 function assertOptions(options: ThemeGeneratorSchema): void {
   if (!/^[a-z][a-z0-9-]*$/.test(options.name)) {
@@ -19,13 +20,27 @@ function assertOptions(options: ThemeGeneratorSchema): void {
       `--from already states every colour, so it cannot be combined with --${colours.join(', --')}.`,
     );
   }
+  if (options.gui && (options.from || colours.length > 0)) {
+    throw new Error(
+      `--gui asks for everything itself, so it cannot be combined with --${options.from ? 'from' : colours.join(', --')}.`,
+    );
+  }
+}
+
+async function themesFromColours(
+  options: ThemeGeneratorSchema,
+  installed: InstalledReference,
+): Promise<ThemeToWrite[]> {
+  const flags = pickedFrom(options);
+  const picked = Object.keys(flags).length > 0 ? flags : await askForPrimary();
+  return simpleThemes(options, picked, installed);
 }
 
 /**
  * Write a brand theme into a project, and the `validate-themes` target that gates it.
  *
- * SEVERAL WAYS TO SAY WHAT YOU WANT, ONE WAY TO WRITE IT (ADR-0033): a few colours
- * completed from the installed reference, or a file the wizard exported. Both end as
+ * THREE WAYS TO SAY WHAT YOU WANT, ONE WAY TO WRITE IT (ADR-0033): a few colours
+ * completed from the installed reference, the wizard, or a file it exported. All end as
  * complete declarations in `writeThemes`.
  */
 export async function themeGenerator(
@@ -40,15 +55,10 @@ export async function themeGenerator(
     await writeThemes(tree, options, [theme], version);
   } else {
     const installed = readReference(tree.root, options.tokensPath);
-    const flags = pickedFrom(options);
-    const picked =
-      Object.keys(flags).length > 0 ? flags : await askForPrimary();
-    await writeThemes(
-      tree,
-      options,
-      simpleThemes(options, picked, installed),
-      installed.tokensVersion,
-    );
+    const themes = options.gui
+      ? await askTheWizard(options, installed)
+      : await themesFromColours(options, installed);
+    await writeThemes(tree, options, themes, installed.tokensVersion);
   }
 
   await formatFiles(tree);

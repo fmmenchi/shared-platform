@@ -41,9 +41,36 @@ function copyPluginAssets() {
   };
 }
 
+/**
+ * THE WIZARD TRAVELS WITH THE PLUGIN: `--gui` serves these files (ADR-0033 §4).
+ *
+ * A copy of the app's static build, made by a task dependency and not by an import, so
+ * nothing in the project graph depends on an app. MISSING IS AN ERROR: a plugin
+ * published without it would fail on a consumer's machine instead of here.
+ */
+function copyWizard() {
+  const from = path.join(
+    import.meta.dirname,
+    '../../../apps/theme-builder/build/client',
+  );
+  return {
+    name: 'fm-copy-wizard',
+    closeBundle() {
+      if (!existsSync(path.join(from, 'index.html'))) {
+        throw new Error(
+          `No wizard to ship in ${from}: run this build through nx.`,
+        );
+      }
+      cpSync(from, path.join(import.meta.dirname, 'dist/app'), {
+        recursive: true,
+      });
+    },
+  };
+}
+
 export default defineConfig({
   root: import.meta.dirname,
-  plugins: [copyPluginAssets()],
+  plugins: [copyPluginAssets(), copyWizard()],
   build: {
     outDir: './dist',
     emptyOutDir: true,
