@@ -12,6 +12,9 @@
   "references": [
     {
       "path": "../../shared/theme/tsconfig.lib.json"
+    },
+    {
+      "path": "../../client/tokens/tsconfig.lib.json"
     }
   ]
 }

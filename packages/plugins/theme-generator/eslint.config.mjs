@@ -27,11 +27,15 @@ export default [
            * wants it in `dependencies`, and it must NOT be there — a consumer
            * cannot resolve a package that is never published, and the bundle has
            * already inlined it. It stays a devDependency.
+           *
+           * `@fmmenchi/tokens` is a peer no file imports: its stylesheet is read from
+           * the consumer's install at run time (ADR-0033 §5).
            */
           ignoredDependencies: [
             'vitest',
             'vite',
             '@fmmenchi/theme',
+            '@fmmenchi/tokens',
             'culori',
             'apca-w3',
             'tslib',

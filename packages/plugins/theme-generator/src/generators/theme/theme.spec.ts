@@ -1,7 +1,8 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 import {
   addProjectConfiguration,
+  logger,
   readProjectConfiguration,
   type Tree,
 } from '@nx/devkit';
@@ -9,66 +10,114 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCssVars, resolveCssVar } from '@fmmenchi/theme';
+import { formatHex } from 'culori';
+import { judgeTheme } from '../../lib/judge';
 import { themeGenerator } from './theme';
 
-// The REAL contract of this workspace — the spec proves the scaffold stays in
-// sync with vars.css by construction (role sets must be identical).
+// The REAL contract of this workspace: a theme is judged against what ships.
 const here = fileURLToPath(new URL('.', import.meta.url));
 const varsPath = join(here, '../../../../../client/tokens/src/styles/vars.css');
 const contractRoles = [
   ...readFileSync(varsPath, 'utf8').matchAll(/--fm-color-[a-z0-9-]+/g),
 ].map((m) => m[0]);
 
-describe('theme generator', () => {
+/** The 84 roles a written stylesheet declares. */
+const rolesIn = (css: string) =>
+  [...css.matchAll(/--fm-color-[a-z0-9-]+(?=:)/g)].map((m) => m[0]);
+
+/** What CI would say about a written file: the same function, on the file alone. */
+const judged = (css: string) => judgeTheme(parseCssVars(css)).problems;
+
+describe('theme generator — a few colours', () => {
   let tree: Tree;
+  const simple = { name: 'acme', project: 'web', tokensPath: varsPath };
+  const read = (name: string) =>
+    tree.read(`apps/web/src/themes/${name}.css`, 'utf-8') as string;
 
   beforeEach(() => {
     tree = createTreeWithEmptyWorkspace();
     addProjectConfiguration(tree, 'web', { root: 'apps/web' });
   });
 
-  it('scaffolds a COMPLETE theme from the installed contract', async () => {
-    await themeGenerator(tree, {
-      name: 'acme',
-      project: 'web',
-      tokensPath: varsPath,
-    });
-    const css = tree.read('apps/web/src/themes/acme.css', 'utf-8') as string;
-    expect(css).toContain("[data-theme='acme']");
-    const generated = [...css.matchAll(/--fm-color-[a-z0-9-]+(?=:)/g)].map(
-      (m) => m[0],
-    );
-    expect(generated.sort()).toEqual([...new Set(contractRoles)].sort());
+  it('makes a complete, allowed theme in both schemes from ONE colour', async () => {
+    await themeGenerator(tree, { ...simple, primary: '#635bff' });
+
+    for (const [name, scheme] of [
+      ['acme', 'light'],
+      ['acme-dark', 'dark'],
+    ] as const) {
+      const css = read(name);
+      expect(css).toContain(`[data-theme='${name}']`);
+      expect(css).toContain(`color-scheme: ${scheme};`);
+      expect(rolesIn(css).sort()).toEqual([...new Set(contractRoles)].sort());
+      expect(judged(css)).toEqual([]);
+    }
   });
 
-  it('wires the validate-themes target via the validation generator', async () => {
+  it('paints the closest colour the contract allows, not a fixed rung', async () => {
+    // At the reference's 700 this violet came out #3e2db8. The 500 is legal and is,
+    // to the eye, the colour that was asked for.
+    await themeGenerator(tree, { ...simple, primary: '#635bff' });
+
+    const declared = parseCssVars(read('acme'));
+    const fill = resolveCssVar(
+      declared.get('--fm-color-primary') as string,
+      declared,
+    );
+    expect(formatHex(fill)).toBe('#635cff');
+  });
+
+  it('SAYS what each colour became', async () => {
+    const info = vi.spyOn(logger, 'info').mockImplementation(() => undefined);
+    await themeGenerator(tree, { ...simple, primary: '#ffd400' });
+
+    const said = info.mock.calls.flat().join('\n');
+    info.mockRestore();
+    expect(said).toContain('light primary: #ffd400 → #776100');
+    expect(said).toContain('dark  primary: #ffd400 →');
+  });
+
+  it('takes the colours nobody picked from the installed reference', async () => {
+    await themeGenerator(tree, { ...simple, primary: '#635bff' });
+
+    const ours = parseCssVars(readFileSync(varsPath, 'utf8'));
+    const theirs = parseCssVars(read('acme'));
+    expect(theirs.get('--fm-color-destructive')).toBe(
+      ours.get('--fm-color-destructive'),
+    );
+    expect(theirs.get('--fm-palette-primary-base')).not.toBe(
+      ours.get('--fm-palette-primary-base'),
+    );
+  });
+
+  it('writes ONE scheme, under the plain name, when asked for one', async () => {
     await themeGenerator(tree, {
-      name: 'acme',
-      project: 'web',
-      tokensPath: varsPath,
+      ...simple,
+      name: 'noir',
+      primary: '#635bff',
+      scheme: 'dark',
     });
+
+    expect(read('noir')).toContain('color-scheme: dark;');
+    expect(tree.exists('apps/web/src/themes/noir-dark.css')).toBe(false);
+  });
+
+  it('gates both themes, and keeps the ones already gated', async () => {
+    await themeGenerator(tree, { ...simple, primary: '#635bff' });
+    await themeGenerator(tree, {
+      ...simple,
+      name: 'noir',
+      primary: '#222222',
+      scheme: 'dark',
+    });
+
     const target = readProjectConfiguration(tree, 'web').targets?.[
       'validate-themes'
     ];
     expect(target?.executor).toBe('@fmmenchi/nx-theme-generator:validate');
-    expect(target?.options.themes).toEqual(['apps/web/src/themes/acme.css']);
-  });
-
-  it('is additive: a second theme joins the same target', async () => {
-    await themeGenerator(tree, {
-      name: 'acme',
-      project: 'web',
-      tokensPath: varsPath,
-    });
-    await themeGenerator(tree, {
-      name: 'noir',
-      project: 'web',
-      tokensPath: varsPath,
-    });
-    const target = readProjectConfiguration(tree, 'web').targets?.[
-      'validate-themes'
-    ];
     expect(target?.options.themes).toEqual([
+      'apps/web/src/themes/acme-dark.css',
       'apps/web/src/themes/acme.css',
       'apps/web/src/themes/noir.css',
     ]);
@@ -76,75 +125,42 @@ describe('theme generator', () => {
 
   it('honors skipValidation', async () => {
     await themeGenerator(tree, {
-      name: 'acme',
-      project: 'web',
+      ...simple,
+      primary: '#635bff',
       skipValidation: true,
-      tokensPath: varsPath,
     });
     expect(
       readProjectConfiguration(tree, 'web').targets?.['validate-themes'],
     ).toBeUndefined();
   });
 
-  it('does not scaffold a role that is commented out', async () => {
-    // The completeness assertion above cannot see this: it derives the expected
-    // set with the same regex, so a commented-out role would appear on BOTH
-    // sides and the test would agree with the bug. A synthetic contract with
-    // one live role and one dead one is the only honest probe — the ordinary
-    // `/* off for now` around a block during a retune.
-    const dir = mkdtempSync(join(tmpdir(), 'fm-theme-'));
-    const synthetic = join(dir, 'vars.css');
-    writeFileSync(
-      synthetic,
-      ':root {\n' +
-        '  --fm-color-primary: oklch(41% 0.135 255);\n' +
-        '  /* off for now\n' +
-        '  --fm-color-accent: oklch(50% 0.1 200);\n' +
-        '  */\n' +
-        '}\n',
-    );
-
-    await themeGenerator(tree, {
-      name: 'acme',
-      project: 'web',
-      tokensPath: synthetic,
-    });
-    const css = tree.read('apps/web/src/themes/acme.css', 'utf-8') as string;
-    expect(css).toContain('--fm-color-primary:');
-    expect(css).not.toContain('--fm-color-accent');
+  it('REFUSES what is not a colour, and writes nothing', async () => {
+    await expect(
+      themeGenerator(tree, { ...simple, primary: 'brandish' }),
+    ).rejects.toThrow(/base for "primary" is not a colour/);
+    expect(tree.exists('apps/web/src/themes/acme.css')).toBe(false);
   });
 
-  it("declares the theme's color-scheme, light unless told otherwise", async () => {
-    // Without it, the parts the BROWSER paints — a select's popup, a native
-    // checkbox — keep the page's scheme, and a dark brand theme ships white
-    // native lists on Safari and Firefox (the recorded defect of hand-written
-    // presets).
-    await themeGenerator(tree, {
-      name: 'acme',
-      project: 'web',
-      tokensPath: varsPath,
-    });
-    expect(tree.read('apps/web/src/themes/acme.css', 'utf-8')).toContain(
-      'color-scheme: light;',
-    );
+  it('REFUSES colours beside --from, which already states them all', async () => {
+    await expect(
+      themeGenerator(tree, { ...simple, primary: '#635bff', from: 'a.json' }),
+    ).rejects.toThrow(/cannot be combined with --primary/);
+  });
 
-    await themeGenerator(tree, {
-      name: 'noir',
-      project: 'web',
-      scheme: 'dark',
-      tokensPath: varsPath,
-    });
-    expect(tree.read('apps/web/src/themes/noir.css', 'utf-8')).toContain(
-      'color-scheme: dark;',
+  it('names the ways in when nothing is given and nobody can be asked', async () => {
+    vi.stubEnv('CI', 'true');
+    await expect(themeGenerator(tree, simple)).rejects.toThrow(
+      /--primary=.*--gui.*--from=/,
     );
+    vi.unstubAllEnvs();
   });
 
   it('rejects an invalid data-theme name', async () => {
     await expect(
       themeGenerator(tree, {
+        ...simple,
         name: 'Not Valid',
-        project: 'web',
-        tokensPath: varsPath,
+        primary: '#635bff',
       }),
     ).rejects.toThrow(/Invalid theme name/);
   });
@@ -279,6 +295,38 @@ describe('theme generator — --from', () => {
     await expect(
       themeGenerator(tree, { name: 'acme', project: 'web', from }),
     ).rejects.toThrow(/not tokens of this contract: --brand-shadow/);
+  });
+
+  it('REFUSES a value that would close the block and write CSS of its own', async () => {
+    const from = write({
+      declarations: {
+        ...flatRoles(),
+        '--fm-color-primary': 'red } body { display: none',
+      },
+    });
+
+    await expect(
+      themeGenerator(tree, { name: 'acme', project: 'web', from }),
+    ).rejects.toThrow(/not a single CSS value: --fm-color-primary/);
+  });
+
+  it('SAYS when the file was made against other tokens, and still installs it', async () => {
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => undefined);
+    const from = write({ declarations: flatRoles(), tokensVersion: '0.0.1' });
+
+    await themeGenerator(tree, {
+      name: 'acme',
+      project: 'web',
+      from,
+      tokensPath: varsPath,
+      skipValidation: true,
+    });
+
+    expect(warn.mock.calls.flat().join()).toMatch(
+      /made against @fmmenchi\/tokens 0\.0\.1/,
+    );
+    warn.mockRestore();
+    expect(tree.exists('apps/web/src/themes/acme.css')).toBe(true);
   });
 
   it('REFUSES an empty `declarations`', async () => {
