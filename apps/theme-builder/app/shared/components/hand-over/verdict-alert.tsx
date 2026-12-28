@@ -34,10 +34,8 @@ export function VerdictAlert({ error, problems }: BuiltTheme) {
 
   return (
     <Alert variant="success">
-      <strong>Both themes pass.</strong> Every colour role is assigned in each,
-      and every declared contrast pair clears its floor — measured with{' '}
-      <code>validateTheme</code>, the same function CI runs and the generator
-      runs before it writes.
+      <strong>Both themes pass.</strong> Text and controls have enough contrast,
+      in light and in dark.
     </Alert>
   );
 }

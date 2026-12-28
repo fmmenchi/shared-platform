@@ -68,8 +68,8 @@ export default function Roles() {
       <Prose>
         A role exists to be one half of a pairing: a fill something sits on, or
         the something. Each pair below shows a real sample, the contrast it
-        measures and the floor it has to clear — the same numbers CI checks.
-        Move a role to another rung and watch its pairs move with it.
+        measures and the floor it has to clear. Move a role to another rung and
+        watch its pairs move with it.
       </Prose>
 
       <Stack as="section" gap="l">
