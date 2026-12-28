@@ -25,7 +25,11 @@ export function AppFooter() {
     >
       <Separator />
       <p style={{ margin: 0, maxWidth: 'var(--fm-size-prose)' }}>
-        Built by <code>@fmmenchi</code> with{' '}
+        Built by{' '}
+        <a href="https://github.com/fmmenchi">
+          <code>@fmmenchi</code>
+        </a>{' '}
+        with{' '}
         <span role="img" aria-label="love">
           💛
         </span>{' '}
