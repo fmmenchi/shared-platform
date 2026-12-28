@@ -1,6 +1,6 @@
 # ADR 0039 — A fill is the colour you picked, a state is a mark
 
-- **Status:** proposed
+- **Status:** accepted (2026-12-28)
 - **Date:** 2026-12-28
 - **Deciders:** Fabio Menchicchi
 
