@@ -10,6 +10,8 @@ decision, numbered sequentially: `NNNN-<kebab-title>.md`.
 - **Never rewrite an accepted ADR: supersede it with a new one.** A number is an identifier — it is
   referenced from code comments, commit messages, pull requests and published packages — so it is never
   reused and never renumbered. A gap in the sequence is information, not a mistake.
+- **The theme generator keeps one ADR, [0033](./0033-theme-builder-gui.md), revised in place.** The
+  only exception to the rule above.
 - **Consolidating** several ADRs into one follows the same rule: the new ADR states what is in force,
   the old ones stay, marked `superseded by NNNN` with a pointer forward. Every existing reference still
   lands somewhere that redirects it.
@@ -40,11 +42,10 @@ Read these. The decisions, grouped as they are actually made.
 | [0030](./0030-an-announcement-is-an-event.md)         | An announcement is an event, and announcing is not releasing             |
 | [0031](./0031-being-describable-is-a-fact.md)         | Being describable is a fact; the release record decides who gets an SBOM |
 | [0032](./0032-tokens-gain-a-primitive-layer.md)       | Tokens gain a primitive layer, derived with relative colour              |
-| [0033](./0033-theme-builder-gui.md)                   | The theme generator: one way into a workspace, an app with two hosts     |
+| [0033](./0033-theme-builder-gui.md)                   | The theme generator: every decision about it                             |
 | [0034](./0034-a-side-panel-is-not-a-drawer.md)        | A non-modal side panel is not a drawer (proposed)                        |
 | [0035](./0035-a-tag-is-a-value-you-can-take-back.md)  | A tag is a value you can take back (proposed)                            |
 | [0038](./0038-the-release-is-an-nx-plugin.md)         | The release is an Nx plugin, and releases what changed                   |
-| [0039](./0039-a-fill-is-the-colour-you-picked.md)     | A fill is the colour you picked, a state is a mark                       |
 
 ## Proposed
 
