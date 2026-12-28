@@ -1,3 +1,17 @@
+## 0.0.30 (2026-12-28)
+
+### 🚀 Features
+
+- **nx-theme-generator:** choose how round a theme's corners are ([5d1c0dee](https://github.com/fmmenchi/shared-platform/commit/5d1c0dee))
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/theme to 0.0.11
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.29 (2026-12-28)
 
 ### 🩹 Fixes
