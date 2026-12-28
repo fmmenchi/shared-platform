@@ -99,9 +99,14 @@ describe('the simple mode', () => {
   it('leaves the dark marks and links lighter than the button', () => {
     const { dark } = completeTheme(reference, { primary: '#635bff' });
 
-    for (const role of ['primary-mark', 'link', 'ring']) {
+    // The mark and the link are read, so they sit a rung above the ring.
+    for (const [role, step] of [
+      ['primary-mark', 400],
+      ['link', 400],
+      ['ring', 500],
+    ]) {
       expect(dark.declarations[`--fm-color-${role}`]).toBe(
-        'var(--fm-palette-primary-500)',
+        `var(--fm-palette-primary-${step})`,
       );
     }
   });

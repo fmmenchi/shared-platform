@@ -88,10 +88,15 @@ the same brand read as two.
    `destructive` is a fill too.
 2. **A fill may be the base itself**, not only a rung: the pale rungs are washes, and the closest one to
    that yellow is a beige.
-3. **The text on a fill is white where white is legible, the page's dark ink where it is not.**
+3. **The picked colour wins over the colour of its text.** White where white is legible, the page's dark
+   ink where it is not. White on a coral is 3.1:1, so `#ff5a5f` keeps its colour and gets dark text.
+   Where neither is legible the fill has to move, and white is tried first.
 4. **States move away from the text**: darker under white, lighter under dark, and darker again for a
    fill too close to white, lighter for one too close to black. The validator asks that hover and active are distinct and move the same way.
-5. **No floor is lowered**: 4.5:1 for text, 3:1 for marks and the focus ring, and APCA.
+5. **No floor is lowered**: 4.5:1 for text, 3:1 for marks and the focus ring, and |Lc| 45 in APCA. Both
+   formulas are asked because neither is enough: WCAG 2 is what the law and the checkers read, and it
+   overstates dark pairs, which APCA does not. The themes shipped here also meet |Lc| 60, the body-text
+   guideline, and a generated mark takes the closest rung that does.
 6. **Dark follows the same rule.** The fill is the colour picked for light, not the lighter base dark derives
    for its marks and links. It owes 3:1 to the card as well, because a navy on a dark page has no hue to
    be seen by: `#1e3a8a` is lightened until it does.
@@ -123,6 +128,8 @@ double. `--radius` and the wizard ask it the same way.
   owed 3:1 to the page.
 - **One mark for all three families.** The current page is `accent` and a pressed toggle `secondary`: it
   would repaint them in the reference theme.
+- **Darkening a coral until white passes** (§7). It reads better by APCA, and it is `#da3642`: not the
+  colour somebody picked.
 
 ## Consequences
 
