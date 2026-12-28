@@ -1,6 +1,6 @@
 # ADR 0038 — The release is an Nx plugin, and releases what changed
 
-- **Status:** proposed
+- **Status:** accepted (2026-12-28)
 - **Date:** 2026-12-28
 - **Deciders:** Fabio Menchicchi
 
