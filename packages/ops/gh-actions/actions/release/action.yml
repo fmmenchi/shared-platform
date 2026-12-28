@@ -1,8 +1,9 @@
 name: Release
 description: >-
-  Run `nx release` through @fmmenchi/ci and emit a record of what it released
+  Run the `release` target of @fmmenchi/nx-release and emit a record of what it released
   ({ project, version, tag } per release). The record is what the SBOM and announce steps
-  read. Requires a prior `setup`, and @fmmenchi/ci installed.
+  read. Requires a prior `setup`, and the plugin registered in nx.json
+  (`pnpm nx add @fmmenchi/nx-release`), which is also where its options live.
 
 inputs:
   dry-run:
@@ -15,7 +16,7 @@ inputs:
       when verbose). Off by default — a release is loud enough — but it is the ONLY way a
       wrong one is visible, and a release misbehaves in CI, not on somebody's laptop. A
       premature push from the version step was invisible for exactly as long as this was
-      unreachable. Harmless against an older @fmmenchi/ci, which ignores the variable.
+      unreachable.
     required: false
     default: 'false'
   github-token:
@@ -48,35 +49,29 @@ outputs:
 runs:
   using: composite
   steps:
-    # RESOLVED, then run as a script. Two traps, both met head-on:
-    #   - not the bin (`pnpm exec fmmenchi-release`): pnpm links bins at INSTALL time and
-    #     silently skips one whose target does not exist yet, which is always the case in a
-    #     repo that builds @fmmenchi/ci from source after installing. This brick died on its
-    #     first real run with `Command "fmmenchi-release" not found`.
-    #   - not `node -e "import(…)"` either: that leaves process.argv[1] undefined, and nx's
-    #     task runner reads it to name the run — publishing crashed with
-    #     `ERR_INVALID_ARG_TYPE: The "path" argument must be of type string`.
-    # `require.resolve` honours the package's exports map, so the path is right in a
-    # consumer and here, and node gets a real script to run.
+    # `-p .` is the workspace root, whose project NAME differs in every repo. A run that matches
+    # nothing exits 0, so the record is what proves the release ran: without it, an unregistered
+    # plugin would be a release step that succeeds without releasing.
     - name: Release
       id: run
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
         NODE_AUTH_TOKEN: ${{ inputs.github-token }}
-        RELEASE_DRY_RUN: ${{ inputs.dry-run }}
-        RELEASE_VERBOSE: ${{ inputs.verbose }}
+        TARGET: ${{ inputs.dry-run == 'true' && 'release-preview' || 'release' }}
+        VERBOSE: ${{ inputs.verbose }}
         RELEASE_RESULT_FILE: ${{ runner.temp }}/release-result.json
         NEW_TAGS_FILE: ${{ runner.temp }}/new_tags.txt
       run: |
-        entry=$(node -p "require.resolve('@fmmenchi/ci/release')") || entry=''
-        # Checked, because `node ""` exits 0 doing nothing: an unresolved entrypoint would
-        # otherwise be a release step that succeeds without releasing. Measured.
-        if [ -z "$entry" ]; then
-          echo "::error::cannot resolve @fmmenchi/ci/release — is @fmmenchi/ci installed (and built, if it is a source project here)?"
+        rm -f "$RELEASE_RESULT_FILE" "$NEW_TAGS_FILE"
+        # `static`, or nx keeps the release's own output in a file and logs a summary.
+        args=(--output-style=static --resultFile="$RELEASE_RESULT_FILE" --tagsFile="$NEW_TAGS_FILE")
+        if [ "$VERBOSE" = "true" ]; then args+=(--verbose); fi
+        pnpm nx run-many -p . -t "$TARGET" "${args[@]}"
+        if [ ! -s "$RELEASE_RESULT_FILE" ]; then
+          echo "::error::nothing ran: the workspace root has no '$TARGET' target. Register the plugin with 'pnpm nx add @fmmenchi/nx-release'."
           exit 1
         fi
-        node "$entry"
         # `version` and `tag` are the outputs that stop a caller re-deriving what this step
         # already knows. Without them a deploy job reaches for `git describe`, which needs a
         # full-history checkout, a tag glob, and answers with the PREVIOUS tag on a push that

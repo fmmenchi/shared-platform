@@ -9,8 +9,8 @@ long-form [concepts](./docs/concepts/index.md) / [guides](./docs/index.md) /
 ## Shape
 
 - **Composite actions** in `actions/` (`setup`, `compute-context`, `trivy-scan`, `release`,
-  `attach-sbom`, `notify`, `notify-failure`) — thin glue over `@fmmenchi/nx-trivy` (an nx plugin, run as a target) and
-  `@fmmenchi/ci`'s bins (`fmmenchi-release`, `fmmenchi-notify`), plus pure-computation bricks
+  `attach-sbom`, `notify`, `notify-failure`) — thin glue over `@fmmenchi/nx-trivy` and
+  `@fmmenchi/nx-release` (nx plugins, run as targets) and `@fmmenchi/ci`'s bin (`fmmenchi-notify`), plus pure-computation bricks
   (`compute-context` derives the canonical run
   context — event kind, release flag, sha/ref slugs — once, for every downstream job). One source of
   truth: plugin logic is never duplicated here.
@@ -27,8 +27,7 @@ long-form [concepts](./docs/concepts/index.md) / [guides](./docs/index.md) /
 ## Rules
 
 - **Actions reference the packages, never inline trivy/slack** — an action shells out to
-  `pnpm nx run <project>:<target>` (trivy) or to a bin (`pnpm exec fmmenchi-release`,
-  `pnpm exec fmmenchi-notify`). Keep it that way (no duplication).
+  `pnpm nx run <project>:<target>` (trivy, release) or to a bin (`pnpm exec fmmenchi-notify`). Keep it that way (no duplication).
 - **A task on the workspace is a plugin; an event passing through is a bin.** Trivy scanning is a
   target with options, configurations and inference — a plugin earns that. Announcing is a one-shot
   side effect with no per-project configuration: once the event carried its own identity there was

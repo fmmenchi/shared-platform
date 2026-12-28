@@ -95,10 +95,11 @@ named volume, which is the zero-config default.
 
 ## `release`
 
-Run `nx release` through `@fmmenchi/ci` and emit a **record** of what it released — one
+Run the `release` target of `@fmmenchi/nx-release` and emit a **record** of what it released — one
 `{ project, version, tag }` per release, asked of nx rather than deduced from a git-tag diff. It
-names no project and no path: the script is a bin (`pnpm exec fmmenchi-release`), so the same
-command runs in a consumer and in the repo that publishes it.
+finds the target on the workspace root, whatever that project is called, and fails when the plugin is
+not registered (`pnpm nx add @fmmenchi/nx-release`). Which packages go out is the plugin's option in
+`nx.json`, not an input here, so a preview on a laptop gives the same answer.
 
 | Input          | Type    | Default | Description                                                             |
 | :------------- | :------ | :------ | :---------------------------------------------------------------------- |

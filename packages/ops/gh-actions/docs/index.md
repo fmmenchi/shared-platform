@@ -19,7 +19,7 @@ Pin everything to an **exact** tag — `@gh-actions/v0.3.1`. No tag is ever move
 ## Prerequisites
 
 - The consumer repo is an **nx workspace** with the relevant plugins installed
-  (`pnpm add -D @fmmenchi/nx-trivy @fmmenchi/ci`).
+  (`pnpm add -D @fmmenchi/nx-trivy @fmmenchi/nx-release @fmmenchi/ci`).
 - Those plugins are registered in the root **`nx.json` `plugins`** — `pnpm nx add @fmmenchi/nx-trivy`
   does it for you — so the scan / `announce-*` targets are inferred onto your workspace.
 - SBOMs need no wiring: every project with a package.json infers the target, and the release record decides which releases carry one. The one exception is a `fixed` release group, whose single tag covers several projects: there `attach-sbom` needs `project`.

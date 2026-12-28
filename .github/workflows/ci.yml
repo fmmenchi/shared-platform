@@ -78,9 +78,9 @@ jobs:
       # which is the one thing we took ownership of by composing nx's subcommands ourselves.
       #
       # Its own step, and not folded into the run-many above, for the reason that step's comment
-      # gives at length: it spawns two full nx runs per scenario, so its ~25s would be attributed
+      # gives at length: it spawns two full nx runs per scenario, so its ~90s would be attributed
       # to whichever project's output nx happened to interleave it with.
-      - run: pnpm nx run @fmmenchi/ci:contract
+      - run: pnpm nx run @fmmenchi/nx-release:contract
 
       # The browser-mode suite, alone. Second because a type error makes every
       # test below it meaningless, and this is the slower half.
@@ -191,19 +191,15 @@ jobs:
         with:
           registry-url: 'https://npm.pkg.github.com'
 
-      # The release brick runs @fmmenchi/ci's bin, which is this repo's own source linked
-      # into node_modules — so it has to be built first. A consumer installs it built.
-      - run: pnpm nx build @fmmenchi/ci
-
       - name: Configure git author
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
       # Release, and emit a record of what was released ({ project, version, tag } each) for
-      # the steps below. Same brick, same `pnpm exec fmmenchi-release`, that a consumer runs —
-      # nothing here knows a path into @fmmenchi/ci. nx versions only the projects with
-      # releasing conventional commits, so a root-file-only change releases nothing.
+      # the steps below. Same brick, same target, that a consumer runs. What gets
+      # released is the plugin's `onlyChanged` in nx.json, so `release-preview` on a laptop gives
+      # the same answer: a package goes out when what a consumer installs has changed.
       #
       # `verbose: true` on purpose. nx prints the `git commit` and `git tag` it is about to run
       # only when verbose, so without it the one artefact worth having in a release log — what

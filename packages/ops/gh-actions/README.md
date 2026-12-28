@@ -1,7 +1,7 @@
 # Reusable CI — composite actions & workflows
 
 Shared GitHub Actions building blocks for `@fmmenchi` consumers. The **logic** lives in the nx
-plugins and packages (`@fmmenchi/nx-trivy`, `@fmmenchi/ci`, `@fmmenchi/notify`); these are the thin **glue** that wires them
+plugins and packages (`@fmmenchi/nx-trivy`, `@fmmenchi/nx-release`, `@fmmenchi/ci`, `@fmmenchi/notify`); these are the thin **glue** that wires them
 into CI, so there's one source of truth. **Consumers must be nx workspaces** with the relevant
 plugins installed.
 
