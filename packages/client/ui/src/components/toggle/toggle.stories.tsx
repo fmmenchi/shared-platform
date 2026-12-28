@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Toggle } from './toggle.component.js';
 
 /** Decorative demo icons (the DS ships none — apps inject their own). */
@@ -21,7 +21,7 @@ const BoldIcon = icon('M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z');
 const ItalicIcon = icon('M19 4h-9M14 20H5M15 4L9 20');
 const UnderlineIcon = icon('M6 3v7a6 6 0 0 0 12 0V3M4 21h16');
 
-const meta: Meta<typeof Toggle> = {
+const meta = preview.meta({
   title: 'Components/Buttons/Toggle',
   component: Toggle,
   args: { children: 'Bold' },
@@ -74,23 +74,20 @@ const meta: Meta<typeof Toggle> = {
       table: { type: { summary: 'boolean' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Toggle>;
+});
 
 /** Uncontrolled: it holds its own state and reports every press. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Starts pressed. */
-export const Pressed: Story = { args: { defaultPressed: true } };
+export const Pressed = meta.story({ args: { defaultPressed: true } });
 
 /**
  * The case this component exists for: a toolbar acting on the current
  * selection. Each toggle is independent — for "one of these", that is a radio
  * group, not three toggles.
  */
-export const Toolbar: Story = {
+export const Toolbar = meta.story({
   render: () => (
     <div
       role="group"
@@ -102,22 +99,22 @@ export const Toolbar: Story = {
       <Toggle icon={UnderlineIcon} aria-label="Underline" />
     </div>
   ),
-};
+});
 
 /**
  * Icon-only needs `aria-label`: the icon is decorative, so without one the
  * button has no accessible name and a screen reader announces "button, pressed"
  * with no subject.
  */
-export const IconOnly: Story = {
+export const IconOnly = meta.story({
   // A `render`, not `args`: `children: undefined` relies on Storybook's arg
   // merge dropping the meta-level "Bold", and a story that silently kept its
   // label would still pass while showing the opposite of what it claims.
   render: () => <Toggle icon={BoldIcon} aria-label="Bold" />,
-};
+});
 
 /** Driven from React state — the prop is the truth and wins back every press. */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: function ControlledToggle() {
     const [on, setOn] = useState(false);
     return (
@@ -129,10 +126,10 @@ export const Controlled: Story = {
       </div>
     );
   },
-};
+});
 
 /** Off, on, and unavailable in both states. */
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--fm-space-inline-s)' }}>
       <Toggle>Off</Toggle>
@@ -143,10 +140,10 @@ export const States: Story = {
       </Toggle>
     </div>
   ),
-};
+});
 
 /** The sizes are Button’s; under a coarse pointer all three are 44px tall. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div
       style={{
@@ -166,4 +163,4 @@ export const Sizes: Story = {
       </Toggle>
     </div>
   ),
-};
+});

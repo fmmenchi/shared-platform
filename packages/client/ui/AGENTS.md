@@ -16,6 +16,15 @@ pnpm nx storybook @fmmenchi/ui    # Storybook + MCP at :6006/mcp
 pnpm nx g @fmmenchi/nx-ui:component <name>   # scaffold a new component (the Button archetype)
 ```
 
+The MCP needs that server running. These do not — run them from this folder, before building UI
+with a component and after touching its stories:
+
+```bash
+pnpm exec storybook tools docs list                                # every component, with its id
+pnpm exec storybook tools docs show --id components-buttons-button # props, defaults, real examples
+pnpm exec storybook tools test run src/components/button/button.stories.tsx
+```
+
 ## Rules — open the `.agents/doc/` spoke for your topic
 
 | Spoke                                             | When                                           |

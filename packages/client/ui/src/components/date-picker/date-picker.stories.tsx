@@ -1,12 +1,12 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DatePicker } from './date-picker.component.js';
 import { Field } from '../field/field.component.js';
 import { UiProvider } from '../../i18n/provider.js';
 import { weekdayOf } from '../../date/civil-math.js';
 import type { CivilDate } from '../../date/civil-date.types.js';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Inputs/DatePicker',
   component: DatePicker,
   parameters: {
@@ -17,31 +17,28 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof DatePicker>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * One tag. The field is typed into as a field, the calendar is opened from the
  * trigger inside the border, and the two never disagree about which day is
  * chosen.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: { name: 'departure', 'aria-label': 'Data di partenza' },
   render: (args) => (
     <Field label="Data di partenza">
       <DatePicker {...args} aria-label={undefined} />
     </Field>
   ),
-};
+});
 
 /**
  * SEEDED WITH A DATE, in ISO — the one format that means the same day
  * everywhere. The field shows it the way the locale writes it, and the calendar
  * opens on it rather than on today.
  */
-export const WithAValue: Story = {
+export const WithAValue = meta.story({
   args: {
     name: 'departure',
     defaultValue: '2026-08-12',
@@ -52,7 +49,7 @@ export const WithAValue: Story = {
       <DatePicker {...args} aria-label={undefined} />
     </Field>
   ),
-};
+});
 
 /**
  * THE REASON THE CALENDAR EXISTS. `min`/`max` on a native date input are an
@@ -64,7 +61,7 @@ export const WithAValue: Story = {
  * are typed would make the field unusable; validate on submit as you would
  * anyway.
  */
-export const PerDateRules: Story = {
+export const PerDateRules = meta.story({
   args: {
     name: 'appointment',
     defaultValue: '2026-08-12',
@@ -85,7 +82,7 @@ export const PerDateRules: Story = {
       </Field>
     );
   },
-};
+});
 
 /**
  * THE OTHER SHAPE, and the one to reach for when the user does NOT already know
@@ -112,7 +109,7 @@ export const PerDateRules: Story = {
  * `readOnly` still works and now means what it says — it disables the trigger
  * too, so nothing can change the value.
  */
-export const PickOnly: Story = {
+export const PickOnly = meta.story({
   args: {
     name: 'checkin',
     defaultValue: '2026-08-12',
@@ -124,10 +121,10 @@ export const PickOnly: Story = {
       <DatePicker {...args} aria-label={undefined} />
     </Field>
   ),
-};
+});
 
 /** What it hands back: a `CivilDate`, never a `Date`. */
-export const ReadingTheValue: Story = {
+export const ReadingTheValue = meta.story({
   args: { name: 'departure', 'aria-label': 'Data di partenza' },
   render: function ReadingTheValueStory(args) {
     const [value, setValue] = useState<CivilDate | null>(null);
@@ -148,13 +145,13 @@ export const ReadingTheValue: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * The field's order and separator, the month and weekday names, the digits and
  * the day a week starts on all come from the locale the provider was given.
  */
-export const AcrossLocales: Story = {
+export const AcrossLocales = meta.story({
   args: { name: 'departure', defaultValue: '2026-08-12' },
   render: (args) => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
@@ -169,10 +166,10 @@ export const AcrossLocales: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** Disabled together: a field nobody can type in gets no trigger either. */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     name: 'departure',
     defaultValue: '2026-08-12',
@@ -184,4 +181,4 @@ export const Disabled: Story = {
       <DatePicker {...args} aria-label={undefined} />
     </Field>
   ),
-};
+});

@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormSwitch } from './form-switch.component.js';
 import { UiProvider } from '../../i18n/provider.js';
 import type { UseFormField } from '../../form/form-adapter.types.js';
@@ -53,7 +53,7 @@ function DemoSettings({ children }: { children: ReactNode }) {
   );
 }
 
-const meta: Meta<typeof FormSwitch> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormSwitch',
   component: FormSwitch,
   argTypes: {
@@ -65,23 +65,20 @@ const meta: Meta<typeof FormSwitch> = {
     label: { control: 'text', table: { type: { summary: 'ReactNode' } } },
     hint: { control: 'text', table: { type: { summary: 'ReactNode' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof FormSwitch>;
+});
 
 /** A bound setting — already wired, and saved as it is flipped. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { name: 'notify', label: 'Email me about replies' },
   render: (args) => (
     <DemoSettings>
       <FormSwitch {...args} />
     </DemoSettings>
   ),
-};
+});
 
 /** A settings surface: several bound switches, each saving on change. */
-export const Settings: Story = {
+export const Settings = meta.story({
   render: () => (
     <DemoSettings>
       <FormSwitch name="notify" label="Email me about replies" />
@@ -92,4 +89,4 @@ export const Settings: Story = {
       />
     </DemoSettings>
   ),
-};
+});

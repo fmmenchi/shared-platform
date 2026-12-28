@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { ChoiceField } from './choice-field.component.js';
 import { Checkbox } from '../checkbox/checkbox.component.js';
 import { Radio } from '../radio/radio.component.js';
 
-const meta: Meta<typeof ChoiceField> = {
+const meta = preview.meta({
   title: 'Components/Inputs/ChoiceField',
   component: ChoiceField,
   args: { label: 'Accept the terms and conditions' },
@@ -27,34 +27,31 @@ const meta: Meta<typeof ChoiceField> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof ChoiceField>;
+});
 
 const box = { maxWidth: '22rem' };
 
 /** A consent checkbox — the case this component exists for. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <ChoiceField {...args} style={box}>
       <Checkbox />
     </ChoiceField>
   ),
-};
+});
 
 /** In error. The message lines up under the label, not under the box. */
-export const Invalid: Story = {
+export const Invalid = meta.story({
   args: { error: 'You have to accept to continue.' },
   render: (args) => (
     <ChoiceField {...args} style={box}>
       <Checkbox />
     </ChoiceField>
   ),
-};
+});
 
 /** With a hint — for when ticking the box has a consequence the label doesn't say. */
-export const WithHint: Story = {
+export const WithHint = meta.story({
   args: {
     label: 'Send me product updates',
     hint: 'About one email a month. You can unsubscribe at any time.',
@@ -64,23 +61,23 @@ export const WithHint: Story = {
       <Checkbox />
     </ChoiceField>
   ),
-};
+});
 
 /** A lone radio works the same — one choice, one field. */
-export const WithRadio: Story = {
+export const WithRadio = meta.story({
   args: { label: 'Standard delivery, 3–5 working days' },
   render: (args) => (
     <ChoiceField {...args} style={box}>
       <Radio name="shipping" defaultChecked />
     </ChoiceField>
   ),
-};
+});
 
 /**
  * A long label wraps in its own column, and the control stays put — it does not
  * shrink and does not drift down the block.
  */
-export const LongLabel: Story = {
+export const LongLabel = meta.story({
   args: {
     label:
       'I agree to the processing of my personal data for the purposes described in the privacy policy',
@@ -91,4 +88,4 @@ export const LongLabel: Story = {
       <Checkbox />
     </ChoiceField>
   ),
-};
+});

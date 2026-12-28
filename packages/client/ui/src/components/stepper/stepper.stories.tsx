@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Stepper } from './stepper.component.js';
 import { StepperItem } from '../stepper-item/stepper-item.component.js';
 
-const meta: Meta<typeof Stepper> = {
+const meta = preview.meta({
   title: 'Components/Navigation/Stepper',
   component: Stepper,
   subcomponents: { StepperItem },
@@ -33,13 +33,10 @@ const meta: Meta<typeof Stepper> = {
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Stepper>;
+});
 
 /** A checkout, halfway through. */
-export const Default: Story = {
+export const Default = meta.story({
   render: () => (
     <Stepper>
       <StepperItem status="complete">Cart</StepperItem>
@@ -47,10 +44,10 @@ export const Default: Story = {
       <StepperItem>Payment</StepperItem>
     </Stepper>
   ),
-};
+});
 
 /** The same sequence down a sidebar, where a form takes the rest of the page. */
-export const Vertical: Story = {
+export const Vertical = meta.story({
   render: () => (
     <Stepper orientation="vertical" aria-label="Checkout">
       <StepperItem status="complete">Cart</StepperItem>
@@ -59,7 +56,7 @@ export const Vertical: Story = {
       <StepperItem>Review</StepperItem>
     </Stepper>
   ),
-};
+});
 
 /**
  * A step that failed. It takes the slot rather than sharing it, because a
@@ -67,7 +64,7 @@ export const Vertical: Story = {
  * word ("Has an error") like `complete` does, so the second hue is not the only
  * thing carrying it.
  */
-export const WithAnError: Story = {
+export const WithAnError = meta.story({
   render: () => (
     <Stepper aria-label="Checkout">
       <StepperItem status="complete">Cart</StepperItem>
@@ -75,7 +72,7 @@ export const WithAnError: Story = {
       <StepperItem>Payment</StepperItem>
     </Stepper>
   ),
-};
+});
 
 /**
  * Steps behind the reader are often reachable again — steps ahead usually are
@@ -88,7 +85,7 @@ export const WithAnError: Story = {
  * Browse mode reads both. Put the status in the link's own text if focus-mode
  * announcement matters for your flow.
  */
-export const WithLinksBack: Story = {
+export const WithLinksBack = meta.story({
   render: () => (
     <Stepper aria-label="Checkout">
       <StepperItem status="complete">
@@ -98,10 +95,10 @@ export const WithLinksBack: Story = {
       <StepperItem>Payment</StepperItem>
     </Stepper>
   ),
-};
+});
 
 /** The first step, before anything is done. */
-export const AtTheStart: Story = {
+export const AtTheStart = meta.story({
   render: () => (
     <Stepper aria-label="Onboarding">
       <StepperItem status="current">Account</StepperItem>
@@ -109,10 +106,10 @@ export const AtTheStart: Story = {
       <StepperItem>Team</StepperItem>
     </Stepper>
   ),
-};
+});
 
 /** A long sequence wraps rather than overflowing. */
-export const Wrapping: Story = {
+export const Wrapping = meta.story({
   render: () => (
     <div style={{ maxWidth: '22rem' }}>
       <Stepper aria-label="Application">
@@ -125,13 +122,13 @@ export const Wrapping: Story = {
       </Stepper>
     </div>
   ),
-};
+});
 
 /**
  * Right-to-left: the row reverses and the connector follows it, because the
  * geometry is written in logical properties.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   render: () => (
     <div dir="rtl">
       <Stepper aria-label="الدفع">
@@ -141,4 +138,4 @@ export const RightToLeft: Story = {
       </Stepper>
     </div>
   ),
-};
+});

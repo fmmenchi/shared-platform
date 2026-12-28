@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Breadcrumb } from './breadcrumb.component.js';
 import { BreadcrumbLink } from '../breadcrumb-link/breadcrumb-link.component.js';
 
-const meta: Meta<typeof Breadcrumb> = {
+const meta = preview.meta({
   title: 'Components/Navigation/Breadcrumb',
   component: Breadcrumb,
   subcomponents: { BreadcrumbLink },
@@ -24,13 +24,10 @@ const meta: Meta<typeof Breadcrumb> = {
       },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Breadcrumb>;
+});
 
 /** The common case: a hierarchy, the last crumb marked as the page. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <Breadcrumb {...args}>
       <BreadcrumbLink href="#home">Home</BreadcrumbLink>
@@ -40,10 +37,10 @@ export const Default: Story = {
       </BreadcrumbLink>
     </Breadcrumb>
   ),
-};
+});
 
 /** A deep trail WRAPS between crumbs, never inside one. */
-export const DeepTrail: Story = {
+export const DeepTrail = meta.story({
   render: () => (
     <div style={{ maxWidth: '18rem' }}>
       <Breadcrumb>
@@ -58,7 +55,7 @@ export const DeepTrail: Story = {
       </Breadcrumb>
     </div>
   ),
-};
+});
 
 /**
  * A trail that is a flow, not a hierarchy: the current crumb is a step.
@@ -68,7 +65,7 @@ export const DeepTrail: Story = {
  * reach for `Stepper`: `current` is a single-valued marker with nowhere to say
  * "behind you", so a breadcrumb leaves that unsaid rather than unsaid-and-shown.
  */
-export const WizardSteps: Story = {
+export const WizardSteps = meta.story({
   render: () => (
     <Breadcrumb aria-label="Checkout steps">
       <BreadcrumbLink href="#cart">Cart</BreadcrumbLink>
@@ -78,4 +75,4 @@ export const WizardSteps: Story = {
       <BreadcrumbLink href="#payment">Payment</BreadcrumbLink>
     </Breadcrumb>
   ),
-};
+});

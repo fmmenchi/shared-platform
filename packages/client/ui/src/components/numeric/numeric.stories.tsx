@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Numeric } from './numeric.component.js';
 
-const meta: Meta<typeof Numeric> = {
+const meta = preview.meta({
   title: 'Components/Data display/Numeric',
   component: Numeric,
   args: { value: 12345.5 },
@@ -58,15 +58,12 @@ const meta: Meta<typeof Numeric> = {
       },
     },
   },
-};
-export default meta;
+});
 
-type Story = StoryObj<typeof Numeric>;
-
-export const Number_: Story = { name: 'Number' };
+export const Number_ = meta.story({ name: 'Number' });
 
 /** Each format on a value that suits it. */
-export const Formats: Story = {
+export const Formats = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-xs)' }}>
       <Numeric value={12345.678} />
@@ -75,13 +72,13 @@ export const Formats: Story = {
       <Numeric value={0.155} format="percent" maximumFractionDigits={1} />
     </div>
   ),
-};
+});
 
 /**
  * Zero is a number. Every hand-rolled formatter guards with `value ? … : ''`
  * and turns a balance of zero into an empty cell, which reads as missing data.
  */
-export const Zero: Story = {
+export const Zero = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-xs)' }}>
       <Numeric value={0} />
@@ -89,14 +86,14 @@ export const Zero: Story = {
       <Numeric value={null} fallback="—" />
     </div>
   ),
-};
+});
 
 /**
  * `auto` follows the language: Italian declares `minimumGroupingDigits: 2`, so
  * four digits are written plain. `always` overrides the language, which is what
  * `useGrouping: true` does and why it is not the default.
  */
-export const Grouping: Story = {
+export const Grouping = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-xs)' }}>
       <Numeric value={1234} grouping="auto" />
@@ -104,4 +101,4 @@ export const Grouping: Story = {
       <Numeric value={1234} grouping="never" />
     </div>
   ),
-};
+});

@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Nav } from './nav.component.js';
 import { NavGroup } from '../nav-group/nav-group.component.js';
 import { NavLink } from '../nav-link/nav-link.component.js';
 
-const meta: Meta<typeof Nav> = {
+const meta = preview.meta({
   title: 'Components/Navigation/Nav',
   component: Nav,
   argTypes: {
@@ -29,13 +29,10 @@ const meta: Meta<typeof Nav> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Nav>;
+});
 
 /** A bar: the groups sit side by side and open over the page, one at a time. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { label: 'Main', orientation: 'horizontal' },
   render: (args) => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
@@ -56,14 +53,14 @@ export const Default: Story = {
       </Nav>
     </div>
   ),
-};
+});
 
 /**
  * A sidebar: the groups open IN PLACE and indented, and every section the
  * reader opened stays open — shutting one to open another loses the place they
  * were keeping.
  */
-export const Sidebar: Story = {
+export const Sidebar = meta.story({
   args: { label: 'In this section', orientation: 'vertical' },
   render: (args) => (
     <div style={{ padding: 'var(--fm-space-stack-xl)', maxWidth: '16rem' }}>
@@ -83,4 +80,4 @@ export const Sidebar: Story = {
       </Nav>
     </div>
   ),
-};
+});

@@ -1,10 +1,10 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SegmentedControl } from './segmented-control.component.js';
 import { SegmentedControlItem } from '../segmented-control-item/segmented-control-item.component.js';
 import { Button } from '../button/button.component.js';
 
-const meta: Meta<typeof SegmentedControl> = {
+const meta = preview.meta({
   title: 'Components/Buttons/SegmentedControl',
   component: SegmentedControl,
   argTypes: {
@@ -36,13 +36,10 @@ const meta: Meta<typeof SegmentedControl> = {
       table: { type: { summary: '(value: string) => void' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof SegmentedControl>;
+});
 
 /** One of a small set, drawn as a row of buttons. The arrows move and select. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { label: 'Text alignment', name: 'align', defaultValue: 'left' },
   render: (args) => (
     <SegmentedControl {...args}>
@@ -51,10 +48,10 @@ export const Default: Story = {
       <SegmentedControlItem value="right">Right</SegmentedControlItem>
     </SegmentedControl>
   ),
-};
+});
 
 /** Driven from React state — the prop is the truth. */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: function ControlledGroup() {
     const [range, setRange] = useState('7d');
     return (
@@ -73,13 +70,13 @@ export const Controlled: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * It is a radio group, so it is a field: the chosen value submits under `name`
  * and **Reset** puts the set back where it started.
  */
-export const InAForm: Story = {
+export const InAForm = meta.story({
   render: () => (
     <form
       onSubmit={(event) => event.preventDefault()}
@@ -105,10 +102,10 @@ export const InAForm: Story = {
       </div>
     </form>
   ),
-};
+});
 
 /** An option can be unavailable without leaving the set. */
-export const WithADisabledOption: Story = {
+export const WithADisabledOption = meta.story({
   render: () => (
     <SegmentedControl label="Export format" name="format" defaultValue="csv">
       <SegmentedControlItem value="csv">CSV</SegmentedControlItem>
@@ -118,10 +115,10 @@ export const WithADisabledOption: Story = {
       </SegmentedControlItem>
     </SegmentedControl>
   ),
-};
+});
 
 /** Right to left: the set runs the other way, and so do the arrows. */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   render: () => (
     <div dir="rtl">
       <SegmentedControl
@@ -135,4 +132,4 @@ export const RightToLeft: Story = {
       </SegmentedControl>
     </div>
   ),
-};
+});

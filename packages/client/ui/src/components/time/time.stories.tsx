@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Time } from './time.component.js';
 
 /** Midnight UTC on New Year's Day — the instant that is two different days. */
 const NEW_YEAR = '2026-01-01T00:00:00Z';
 
-const meta: Meta<typeof Time> = {
+const meta = preview.meta({
   title: 'Components/Data display/Time',
   component: Time,
   args: { value: NEW_YEAR, timeZone: 'UTC' },
@@ -55,15 +55,12 @@ const meta: Meta<typeof Time> = {
       },
     },
   },
-};
-export default meta;
+});
 
-type Story = StoryObj<typeof Time>;
-
-export const Date_: Story = { name: 'Date' };
+export const Date_ = meta.story({ name: 'Date' });
 
 /** Every date style, on one instant. */
-export const Styles: Story = {
+export const Styles = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-xs)' }}>
       {(['short', 'medium', 'long', 'full'] as const).map((style) => (
@@ -71,38 +68,38 @@ export const Styles: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** A date with a clock, and a clock on its own. */
-export const WithTime: Story = {
+export const WithTime = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-xs)' }}>
       <Time {...args} value="2026-01-31T14:05:00Z" format="dateTime" />
       <Time {...args} value="2026-01-31T14:05:00Z" format="time" />
     </div>
   ),
-};
+});
 
 /**
  * The same instant in two zones — the reason the zone is a parameter and not an
  * assumption. Inspect the DOM: `dateTime` moves with the visible date, because
  * one element may not make two claims.
  */
-export const Zones: Story = {
+export const Zones = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-xs)' }}>
       <Time {...args} timeZone="Europe/Rome" />
       <Time {...args} timeZone="America/Lima" />
     </div>
   ),
-};
+});
 
 /** Nothing to show, and the screen deciding what that looks like. */
-export const Missing: Story = {
+export const Missing = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-xs)' }}>
       <Time {...args} value={null} fallback="—" />
       <Time {...args} value={null} fallback={<em>never</em>} />
     </div>
   ),
-};
+});

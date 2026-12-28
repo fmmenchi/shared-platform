@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormDatePicker } from './form-date-picker.component.js';
 import { UiProvider } from '../../i18n/provider.js';
 import type { UseFormField } from '../../form/form-adapter.types.js';
@@ -50,7 +50,7 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormDatePicker',
   component: FormDatePicker,
   parameters: {
@@ -61,27 +61,24 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof FormDatePicker>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * One tag per field, and nothing names a form library — not even to get the
  * calendar's choice into the form. Type a date or pick one: the value below
  * updates the same way either time, through an ordinary change event.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: { name: 'departure', label: 'Data di partenza' },
   render: (args) => (
     <DemoForm>
       <FormDatePicker {...args} />
     </DemoForm>
   ),
-};
+});
 
 /** The hint sits before the errors, however many of them there are. */
-export const WithHintAndError: Story = {
+export const WithHintAndError = meta.story({
   args: {
     name: 'appointment',
     label: 'Appuntamento',
@@ -92,4 +89,4 @@ export const WithHintAndError: Story = {
       <FormDatePicker {...args} />
     </DemoForm>
   ),
-};
+});

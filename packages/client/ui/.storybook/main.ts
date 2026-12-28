@@ -1,10 +1,14 @@
+import { defineMain } from '@storybook/react-vite/node';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 
 import remarkGfm from 'remark-gfm';
-import type { StorybookConfig } from '@storybook/react-vite';
 
-const config: StorybookConfig = {
+function getAbsolutePath(value: string): string {
+  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
+}
+
+export default defineMain({
   // No first-run telemetry prompt: it has no TTY in agent/CI runs.
   core: { disableTelemetry: true },
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|ts|tsx)'],
@@ -35,10 +39,4 @@ const config: StorybookConfig = {
       },
     },
   },
-};
-
-function getAbsolutePath(value: string): string {
-  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
-}
-
-export default config;
+});

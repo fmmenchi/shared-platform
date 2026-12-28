@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormSelect } from './form-select.component.js';
 import { FormInput } from '../form-input/form-input.component.js';
 import { UiProvider } from '../../i18n/provider.js';
@@ -49,7 +49,7 @@ const countries = (
   </>
 );
 
-const meta: Meta<typeof FormSelect> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormSelect',
   component: FormSelect,
   args: { name: 'country', label: 'Country', children: countries },
@@ -78,21 +78,18 @@ const meta: Meta<typeof FormSelect> = {
       </DemoForm>
     ),
   ],
-};
-export default meta;
-
-type Story = StoryObj<typeof FormSelect>;
+});
 
 /** One tag per field: label, control, options and messages, already bound. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** The hint sits before the message — pick a country to clear the error. */
-export const WithHint: Story = {
+export const WithHint = meta.story({
   args: { hint: 'Where you pay your taxes.' },
-};
+});
 
 /** Beside a `FormInput`, on the same row and the same height. */
-export const InAForm: Story = {
+export const InAForm = meta.story({
   render: () => (
     <>
       <FormInput name="city" label="City" placeholder="Rome" />
@@ -101,4 +98,4 @@ export const InAForm: Story = {
       </FormSelect>
     </>
   ),
-};
+});

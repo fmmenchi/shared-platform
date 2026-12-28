@@ -1,8 +1,8 @@
+import preview from '../../../.storybook/preview';
 import { useId, useState, type ComponentProps, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Slider } from './slider.component.js';
 
-const meta: Meta<typeof Slider> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Slider',
   component: Slider,
   argTypes: {
@@ -62,10 +62,7 @@ const meta: Meta<typeof Slider> = {
     },
     disabled: { control: 'boolean', table: { type: { summary: 'boolean' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Slider>;
+});
 
 /**
  * The row: an EXTERNAL `<label htmlFor>` — a range input holds no text, so
@@ -85,12 +82,12 @@ const Labelled = ({
 };
 
 /** Label it with `<label htmlFor>`; the browser holds the value. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <Labelled {...args}>Volume</Labelled>,
-};
+});
 
 /** At rest, moved, and unavailable — the fill follows the value. */
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Labelled defaultValue={0}>Empty</Labelled>
@@ -100,16 +97,16 @@ export const States: Story = {
       </Labelled>
     </div>
   ),
-};
+});
 
 /** `min`/`max`/`step` go to the element untouched — so does the keyboard. */
-export const CustomRange: Story = {
+export const CustomRange = meta.story({
   render: () => (
     <Labelled min={0} max={250} step={25} defaultValue={100}>
       Budget (steps of 25)
     </Labelled>
   ),
-};
+});
 
 /**
  * Controlled like any native input: `value` + `onChange`, the parent's state
@@ -118,7 +115,7 @@ export const CustomRange: Story = {
  * uncontrolled too (the component keeps it fresh as the user drags), which is
  * why it is preferred over a static `aria-valuetext`.
  */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: function ControlledSlider() {
     const [minutes, setMinutes] = useState(30);
     const id = useId();
@@ -138,14 +135,14 @@ export const Controlled: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * In a form it is a field like any other: it has a `name`, it submits, and
  * `Reset` puts BOTH facts back — the value and the painted fill — because the
  * DOM owns the first and the component re-reads it for the second.
  */
-export const InAForm: Story = {
+export const InAForm = meta.story({
   render: () => (
     <form
       onSubmit={(event) => event.preventDefault()}
@@ -159,13 +156,13 @@ export const InAForm: Story = {
       </div>
     </form>
   ),
-};
+});
 
 /** Right-to-left: the whole control flips natively; the fill follows. */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   render: () => (
     <div dir="rtl">
       <Labelled defaultValue={30}>مستوى الصوت</Labelled>
     </div>
   ),
-};
+});

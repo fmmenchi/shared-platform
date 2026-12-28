@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { ColorPicker } from './color-picker.component.js';
 import { Field } from '../field/field.component.js';
 import { FieldLabel } from '../field-label/field-label.component.js';
 import { FieldDescription } from '../field-description/field-description.component.js';
 import { Input } from '../input/input.component.js';
 
-const meta: Meta<typeof ColorPicker> = {
+const meta = preview.meta({
   title: 'Components/Inputs/ColorPicker',
   component: ColorPicker,
   argTypes: {
@@ -23,10 +23,7 @@ const meta: Meta<typeof ColorPicker> = {
     },
   },
   args: { defaultValue: '#635bff', 'aria-label': 'Brand colour' },
-};
-export default meta;
-
-type Story = StoryObj<typeof ColorPicker>;
+});
 
 /**
  * `<input type="color">` and nothing else. The platform already ships the picker —
@@ -37,13 +34,13 @@ type Story = StoryObj<typeof ColorPicker>;
  * inside `::-webkit-color-swatch`, which none of `Input`'s text-shaped rules
  * reaches. Same element, different stylesheet.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * In a `Field` it takes its name and its description without being told — the same
  * opt-in wiring `Input` uses, so a colour sits in a form like everything else.
  */
-export const InAField: Story = {
+export const InAField = meta.story({
   render: (args) => (
     <Field>
       <FieldLabel>Brand colour</FieldLabel>
@@ -51,7 +48,7 @@ export const InAField: Story = {
       <FieldDescription>Used for the primary action.</FieldDescription>
     </Field>
   ),
-};
+});
 
 /**
  * **There is no hex field inside this component, on purpose.** A value you can
@@ -62,20 +59,20 @@ export const InAField: Story = {
  * An app that wants both composes them and owns that decision — which is what this
  * story is, rather than a feature.
  */
-export const WithATypedValue: Story = {
+export const WithATypedValue = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--fm-space-inline-s)' }}>
       <ColorPicker {...args} />
       <Input aria-label="Hex" defaultValue={args.defaultValue as string} />
     </div>
   ),
-};
+});
 
 /**
  * Several at once is the shape a theme builder actually needs: one swatch per
  * family, on a row that lines up because the picker is `control-md`'s 36px.
  */
-export const Several: Story = {
+export const Several = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--fm-space-inline-s)' }}>
       <ColorPicker aria-label="Primary" defaultValue="#635bff" />
@@ -84,7 +81,7 @@ export const Several: Story = {
       <ColorPicker aria-label="Negative" defaultValue="#df1b41" />
     </div>
   ),
-};
+});
 
 /** Disabled dims the swatch — see the control's stylesheet for why not a filter. */
-export const Disabled: Story = { args: { disabled: true } };
+export const Disabled = meta.story({ args: { disabled: true } });

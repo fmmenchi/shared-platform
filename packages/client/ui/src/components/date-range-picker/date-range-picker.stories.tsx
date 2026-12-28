@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DateRangePicker } from './date-range-picker.component.js';
 import { Fieldset } from '../fieldset/fieldset.component.js';
 import { FieldsetLegend } from '../fieldset-legend/fieldset-legend.component.js';
@@ -9,7 +9,7 @@ import type { CivilDate, CivilRange } from '../../date/civil-date.types.js';
 
 const AUGUST: CivilDate = { year: 2026, month: 8, day: 1 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Inputs/DateRangePicker',
   component: DateRangePicker,
   parameters: {
@@ -20,10 +20,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof DateRangePicker>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const base = {
   startName: 'checkIn',
@@ -38,7 +35,7 @@ const base = {
  * for the second click — closing on the first would ask the user to reopen the
  * calendar to finish what they had just started.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: { ...base },
   render: (args) => (
     <Fieldset>
@@ -48,10 +45,10 @@ export const Default: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});
 
 /** Seeded with a stay, in ISO. The calendar opens on it, ends and span drawn. */
-export const WithAStay: Story = {
+export const WithAStay = meta.story({
   args: { ...base, defaultStart: '2026-08-12', defaultEnd: '2026-08-15' },
   render: (args) => (
     <Fieldset>
@@ -61,14 +58,14 @@ export const WithAStay: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});
 
 /**
  * THE AIRBNB SHAPE: `pickOnly`, where neither field is typed into and both are
  * the calendar's trigger. Reach for it when the user does not already know the
  * dates — the answer is in the grid, next to the days that are taken.
  */
-export const PickOnly: Story = {
+export const PickOnly = meta.story({
   args: { ...base, defaultStart: '2026-08-12', pickOnly: true },
   render: (args) => (
     <Fieldset>
@@ -78,7 +75,7 @@ export const PickOnly: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});
 
 /**
  * THE REASON THE CALENDAR EXISTS, on a range: `min`/`max` are an interval, not
@@ -88,7 +85,7 @@ export const PickOnly: Story = {
  * It refuses days in the GRID only. Dates typed into the fields pass through
  * every intermediate value on their way to a valid one.
  */
-export const PerDateRules: Story = {
+export const PerDateRules = meta.story({
   args: { ...base },
   render: (args) => {
     const booked = ['2026-08-18', '2026-08-19', '2026-08-27'];
@@ -107,14 +104,14 @@ export const PerDateRules: Story = {
       </Fieldset>
     );
   },
-};
+});
 
 /**
  * What it hands back, and WHEN: on every move, half-made included. The first
  * click reports `{ start, end: null }`, so a consumer can draw that state
  * rather than waiting in the dark for the second.
  */
-export const ReadingTheValue: Story = {
+export const ReadingTheValue = meta.story({
   args: { ...base },
   render: function ReadingTheValueStory(args) {
     const [range, setRange] = useState<CivilRange | null>(null);
@@ -134,4 +131,4 @@ export const ReadingTheValue: Story = {
       </div>
     );
   },
-};
+});

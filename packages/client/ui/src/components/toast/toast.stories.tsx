@@ -1,16 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { ToastRegion } from '../toast-region/toast-region.component.js';
 import { useToast } from '../toast-region/toast-region.context.js';
 import { Button } from '../button/button.component.js';
 
-const meta: Meta<typeof ToastRegion> = {
+const meta = preview.meta({
   title: 'Components/Feedback/Toast',
   component: ToastRegion,
+  // Required, and every story renders its own.
+  args: { children: null },
   parameters: { layout: 'fullscreen' },
-};
-export default meta;
-
-type Story = StoryObj<typeof ToastRegion>;
+});
 
 const TwoShapes = () => {
   const api = useToast();
@@ -100,23 +99,23 @@ const Raise = () => {
  *
  * Put the pointer over a timed one and its clock stops while you read it.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <ToastRegion {...args}>
       <Raise />
     </ToastRegion>
   ),
-};
+});
 
 /** The stack can sit at any edge; `block-end` is the default. */
-export const TopEdge: Story = {
+export const TopEdge = meta.story({
   args: { placement: 'block-start' },
   render: (args) => (
     <ToastRegion {...args}>
       <Raise />
     </ToastRegion>
   ),
-};
+});
 
 /**
  * The two shapes side by side, which is the whole design in one screen.
@@ -125,10 +124,10 @@ export const TopEdge: Story = {
  * with a `duration` carries none, because six seconds is not enough to reach a
  * control that sits after the entire page in the tab order.
  */
-export const StayingAndTimed: Story = {
+export const StayingAndTimed = meta.story({
   render: (args) => (
     <ToastRegion {...args}>
       <TwoShapes />
     </ToastRegion>
   ),
-};
+});

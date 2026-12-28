@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Fieldset } from './fieldset.component.js';
 import { FieldsetLegend } from '../fieldset-legend/fieldset-legend.component.js';
 import { FieldDescription } from '../field-description/field-description.component.js';
@@ -8,7 +8,7 @@ import { Field } from '../field/field.component.js';
 import { FieldLabel } from '../field-label/field-label.component.js';
 import { Input } from '../input/input.component.js';
 
-const meta: Meta<typeof Fieldset> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Fieldset',
   component: Fieldset,
   subcomponents: {
@@ -45,13 +45,10 @@ const meta: Meta<typeof Fieldset> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Fieldset>;
+});
 
 /** A radio group — the case a fieldset exists for. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { invalid: false },
   render: (args) => (
     <Fieldset {...args}>
@@ -67,13 +64,13 @@ export const Default: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});
 
 /** The message is described once, for the whole group, instead of repeated on
  *  every option. `role="radiogroup"` is what lets `invalid` also expose
  *  `aria-invalid` — on a plain `<fieldset>` (`role=group`) that attribute has no
  *  meaning, so the error text alone conveys the state. */
-export const Invalid: Story = {
+export const Invalid = meta.story({
   render: () => (
     <Fieldset invalid role="radiogroup">
       <FieldsetLegend>Favourite colour</FieldsetLegend>
@@ -88,10 +85,10 @@ export const Invalid: Story = {
       <FieldError>Choose a colour to continue.</FieldError>
     </Fieldset>
   ),
-};
+});
 
 /** `FieldsetContent` owns the options' layout — a stack or a wrapping row. */
-export const Orientation: Story = {
+export const Orientation = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-m)' }}>
       <Fieldset>
@@ -118,13 +115,13 @@ export const Orientation: Story = {
       </Fieldset>
     </div>
   ),
-};
+});
 
 /** Native `disabled` on the fieldset disables every control inside. The reason it
  *  is unavailable sits OUTSIDE the fieldset: nothing inside a disabled group is
  *  focusable, so a `FieldDescription` there could never be reached by anyone
  *  navigating by focus. */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-internal-xs)' }}>
       <p style={{ margin: 0 }}>Sign in to choose a colour.</p>
@@ -141,11 +138,11 @@ export const Disabled: Story = {
       </Fieldset>
     </div>
   ),
-};
+});
 
 /** A group of separate fields, each with its own label — `Field` inside
  *  `Fieldset`. Each description binds to its own owner. */
-export const WithFields: Story = {
+export const WithFields = meta.story({
   render: () => (
     <Fieldset>
       <FieldsetLegend>Billing address</FieldsetLegend>
@@ -162,11 +159,11 @@ export const WithFields: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});
 
 /** Two groups in the consumer's own 2-column grid — a `<fieldset>` shrinks to
  *  its track here only because the UA `min-inline-size: min-content` is reset. */
-export const InAGrid: Story = {
+export const InAGrid = meta.story({
   render: () => (
     <div
       style={{
@@ -199,4 +196,4 @@ export const InAGrid: Story = {
       </Fieldset>
     </div>
   ),
-};
+});

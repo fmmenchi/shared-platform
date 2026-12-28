@@ -1,14 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Card } from './card.component.js';
 import { CardTitle } from '../card-title/card-title.component.js';
 import { CardCover } from '../card-cover/card-cover.component.js';
 import { CardActions } from '../card-actions/card-actions.component.js';
 import { Button } from '../button/button.component.js';
 
-const meta: Meta<typeof Card> = {
+const meta = preview.meta({
   title: 'Components/Layout/Card',
-  component: Card,
+  component: Card<'div'>,
   subcomponents: { CardTitle, CardCover, CardActions },
+  // Required, and every story renders its own.
+  args: { children: null },
   argTypes: {
     children: {
       control: false,
@@ -38,27 +40,24 @@ const meta: Meta<typeof Card> = {
       },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Card>;
+});
 
 /** A card holds one thing and decides nothing about what it is. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <Card {...args} style={{ maxWidth: '22rem' }}>
       <CardTitle level={3}>Weekly digest</CardTitle>
       <p>Four things happened this week that are worth ninety seconds.</p>
     </Card>
   ),
-};
+});
 
 /**
  * Give `CardTitle` a destination and **the whole card becomes clickable** —
  * hover anywhere. The anchor is still only around the title, so a screen
  * reader announces "Weekly digest, link" rather than reading the card out.
  */
-export const Linked: Story = {
+export const Linked = meta.story({
   render: (args) => (
     <Card {...args} style={{ maxWidth: '22rem' }}>
       <CardTitle level={3} href="/digest">
@@ -67,14 +66,14 @@ export const Linked: Story = {
       <p>Four things happened this week that are worth ninety seconds.</p>
     </Card>
   ),
-};
+});
 
 /**
  * `CardCover` reaches the edges by cancelling exactly the card's padding, and
  * rounds its own corners — the card deliberately does not clip its contents,
  * because that would clip the focus ring of everything inside it too.
  */
-export const WithMedia: Story = {
+export const WithMedia = meta.story({
   render: (args) => (
     <Card {...args} style={{ maxWidth: '22rem' }}>
       <CardCover
@@ -87,7 +86,7 @@ export const WithMedia: Story = {
       <p>Four things happened this week.</p>
     </Card>
   ),
-};
+});
 
 /**
  * The two things that only mean something **in a grid**: the actions row pins
@@ -95,7 +94,7 @@ export const WithMedia: Story = {
  * their buttons up — and it sits above the title's invisible layer, so the
  * buttons stay clickable on a card that is itself a link.
  */
-export const InAGrid: Story = {
+export const InAGrid = meta.story({
   render: (args) => (
     <div
       style={{
@@ -128,10 +127,10 @@ export const InAGrid: Story = {
       </Card>
     </div>
   ),
-};
+});
 
 /** A shadow instead of a hairline, for a card that floats above content. */
-export const Elevated: Story = {
+export const Elevated = meta.story({
   args: { variant: 'elevated' },
   render: (args) => (
     <Card {...args} style={{ maxWidth: '22rem' }}>
@@ -139,4 +138,4 @@ export const Elevated: Story = {
       <p>Four things happened this week.</p>
     </Card>
   ),
-};
+});

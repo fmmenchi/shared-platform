@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Separator } from './separator.component.js';
 
-const meta: Meta<typeof Separator> = {
+const meta = preview.meta({
   title: 'Components/Utilities/Separator',
   component: Separator,
   // The Props table is CURATED here (react-docgen can't derive it) — every
@@ -27,13 +27,10 @@ const meta: Meta<typeof Separator> = {
       },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Separator>;
+});
 
 /** The default: a horizontal rule between stacked regions of content. */
-export const Horizontal: Story = {
+export const Horizontal = meta.story({
   render: (args) => (
     <div
       style={{
@@ -47,14 +44,14 @@ export const Horizontal: Story = {
       <p>The changelog that follows it, a different region of the page.</p>
     </div>
   ),
-};
+});
 
 /**
  * Vertical, in a flex row of metadata. The row gives it its height
  * (`align-self: stretch`); standing alone there is no row to take it from,
  * and the consumer must give it an explicit `block-size`.
  */
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: { orientation: 'vertical' },
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--fm-space-inline-s)' }}>
@@ -65,13 +62,13 @@ export const Vertical: Story = {
       <span>Shared yesterday</span>
     </div>
   ),
-};
+});
 
 /**
  * Decorative: the same line, hidden from assistive tech — here it only
  * repeats the boundary the heading already states.
  */
-export const Decorative: Story = {
+export const Decorative = meta.story({
   args: { decorative: true },
   render: (args) => (
     <div
@@ -86,4 +83,4 @@ export const Decorative: Story = {
       <p>The heading names the section; the line is only underlining it.</p>
     </div>
   ),
-};
+});

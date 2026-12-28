@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Field } from './field.component.js';
 import { FieldLabel } from '../field-label/field-label.component.js';
 import { FieldDescription } from '../field-description/field-description.component.js';
@@ -6,7 +6,7 @@ import { FieldError } from '../field-error/field-error.component.js';
 import { Input } from '../input/input.component.js';
 import { Badge } from '../badge/badge.component.js';
 
-const meta: Meta<typeof Field> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Field',
   component: Field,
   subcomponents: { FieldLabel, FieldDescription, FieldError },
@@ -39,41 +39,38 @@ const meta: Meta<typeof Field> = {
       },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Field>;
+});
 
 const box = { maxWidth: '20rem' };
 
 /** The ordinary field: label, control, hint — two tags. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { label: 'Email', hint: 'We’ll never share it.' },
   render: (args) => (
     <Field {...args} style={box}>
       <Input type="email" placeholder="you@example.com" />
     </Field>
   ),
-};
+});
 
 /**
  * In error. Passing `error` is enough — it reveals the message AND sets
  * `aria-invalid`, so the visible state and the announced one cannot disagree.
  */
-export const Invalid: Story = {
+export const Invalid = meta.story({
   args: { label: 'Email', error: 'Enter a valid email address.' },
   render: (args) => (
     <Field {...args} style={box}>
       <Input type="email" defaultValue="not-an-email" />
     </Field>
   ),
-};
+});
 
 /**
  * The idiomatic call passes the error unconditionally: with nothing to report
  * it is `undefined`, which renders nothing and leaves the field valid.
  */
-export const NoErrorYet: Story = {
+export const NoErrorYet = meta.story({
   render: () => (
     <Field
       label="Email"
@@ -84,14 +81,14 @@ export const NoErrorYet: Story = {
       <Input type="email" />
     </Field>
   ),
-};
+});
 
 /**
  * Composing the parts by hand does exactly the same wiring, and is the way in
  * when a part needs more than a string — here a label carrying a badge. Mix
  * freely; just don't give one field two labels.
  */
-export const Composed: Story = {
+export const Composed = meta.story({
   render: () => (
     <Field style={box}>
       <FieldLabel>
@@ -102,10 +99,10 @@ export const Composed: Story = {
       <FieldError>Enter a valid email address.</FieldError>
     </Field>
   ),
-};
+});
 
 /** Several fields — what a form looks like in practice. */
-export const Form: Story = {
+export const Form = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-m)', ...box }}>
       <Field label="Name">
@@ -119,4 +116,4 @@ export const Form: Story = {
       </Field>
     </div>
   ),
-};
+});

@@ -1,9 +1,9 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ComponentProps, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Switch } from './switch.component.js';
 import { ChoiceField } from '../choice-field/choice-field.component.js';
 
-const meta: Meta<typeof Switch> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Switch',
   component: Switch,
   argTypes: {
@@ -27,10 +27,7 @@ const meta: Meta<typeof Switch> = {
     },
     disabled: { control: 'boolean', table: { type: { summary: 'boolean' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Switch>;
+});
 
 /** The row: a native `<label>` wrapping the control. No id, no context. */
 const Setting = ({
@@ -50,12 +47,12 @@ const Setting = ({
 );
 
 /** Label it by nesting it in a `<label>` — no id, and the text joins the target. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <Setting {...args}>Notifications</Setting>,
-};
+});
 
 /** Off, on, and unavailable in both states. */
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Setting>Off</Setting>
@@ -66,14 +63,14 @@ export const States: Story = {
       </Setting>
     </div>
   ),
-};
+});
 
 /**
  * A settings list, which is what a switch is for: each row applies the moment
  * it is flipped. If one of these needed a Save button, it would want to be a
  * checkbox instead.
  */
-export const Settings: Story = {
+export const Settings = meta.story({
   render: function SettingsList() {
     const [state, setState] = useState({ email: true, sms: false });
     return (
@@ -97,14 +94,14 @@ export const Settings: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * In a form it is a field like any other: it has a `name`, it submits, and
  * `Reset` puts it back — none of which a `Toggle` has, because a toggle has no
  * value at all.
  */
-export const InAForm: Story = {
+export const InAForm = meta.story({
   render: () => (
     <form
       onSubmit={(event) => event.preventDefault()}
@@ -118,23 +115,23 @@ export const InAForm: Story = {
       </div>
     </form>
   ),
-};
+});
 
 /** With a hint or an error, the wiring a bare `<label>` cannot do. */
-export const WithAChoiceField: Story = {
+export const WithAChoiceField = meta.story({
   render: () => (
     <ChoiceField label="Notifications" hint="We email once a week, at most.">
       <Switch name="notify" defaultChecked />
     </ChoiceField>
   ),
-};
+});
 
 /** Right-to-left: the knob starts and ends at the other side. */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   render: () => (
     <div dir="rtl" style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Setting>مغلق</Setting>
       <Setting defaultChecked>مفتوح</Setting>
     </div>
   ),
-};
+});

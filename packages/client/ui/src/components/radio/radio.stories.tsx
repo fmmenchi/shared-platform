@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Radio } from './radio.component.js';
 import { Fieldset } from '../fieldset/fieldset.component.js';
 import { FieldsetLegend } from '../fieldset-legend/fieldset-legend.component.js';
@@ -7,7 +7,7 @@ import { FieldsetContent } from '../fieldset-content/fieldset-content.component.
 import { FieldDescription } from '../field-description/field-description.component.js';
 import { FieldError } from '../field-error/field-error.component.js';
 
-const meta: Meta<typeof Radio> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Radio',
   component: Radio,
   args: { name: 'plan' },
@@ -26,10 +26,7 @@ const meta: Meta<typeof Radio> = {
     },
     disabled: { control: 'boolean', table: { type: { summary: 'boolean' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Radio>;
+});
 
 /** The row: a native `<label>` wrapping the control. No id, no context. */
 const row: CSSProperties = {
@@ -48,9 +45,9 @@ const Option = ({
 );
 
 /** The default control surface (drives the Props table). */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <Option {...args}>Free</Option>,
-};
+});
 
 /**
  * The shape to copy: a `Fieldset` names the group, the shared `name` pairs the
@@ -58,7 +55,7 @@ export const Default: Story = {
  * there is no `RadioGroup`, because the platform already groups by `name` and
  * `Fieldset` already names a group.
  */
-export const Group: Story = {
+export const Group = meta.story({
   render: () => (
     <Fieldset role="radiogroup">
       <FieldsetLegend>Plan</FieldsetLegend>
@@ -76,7 +73,7 @@ export const Group: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});
 
 /**
  * The error belongs to the GROUP, not to an option: a `FieldError` inside the
@@ -84,7 +81,7 @@ export const Group: Story = {
  * `role="radiogroup"`. An individual native radio has no border for us to
  * repaint, so there is deliberately no per-option error look.
  */
-export const GroupError: Story = {
+export const GroupError = meta.story({
   render: () => (
     <Fieldset role="radiogroup" invalid>
       <FieldsetLegend>Plan</FieldsetLegend>
@@ -99,10 +96,10 @@ export const GroupError: Story = {
       <FieldError>Choose a plan to continue.</FieldError>
     </Fieldset>
   ),
-};
+});
 
 /** States: unchecked, checked, disabled, and disabled while checked. */
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Option name="s1">Unchecked</Option>
@@ -117,13 +114,13 @@ export const States: Story = {
       </Option>
     </div>
   ),
-};
+});
 
 /**
  * Laid out in a row — `FieldsetContent` takes the orientation, so the options
  * are not positioned by the control itself.
  */
-export const Horizontal: Story = {
+export const Horizontal = meta.story({
   render: () => (
     <Fieldset role="radiogroup">
       <FieldsetLegend>Billing</FieldsetLegend>
@@ -137,4 +134,4 @@ export const Horizontal: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});

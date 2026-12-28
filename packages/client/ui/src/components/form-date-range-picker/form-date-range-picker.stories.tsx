@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormDateRangePicker } from './form-date-range-picker.component.js';
 import { UiProvider } from '../../i18n/provider.js';
 import type { UseFormField } from '../../form/form-adapter.types.js';
@@ -48,7 +48,7 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormDateRangePicker',
   component: FormDateRangePicker,
   parameters: {
@@ -59,10 +59,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof FormDateRangePicker>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const base = {
   startName: 'checkIn',
@@ -77,31 +74,31 @@ const base = {
  * One tag, two bound fields. Pick a stay from the calendar and watch the value
  * below: the adapter reads `event.target.value` and knows nothing about a grid.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: { ...base },
   render: (args) => (
     <DemoForm>
       <FormDateRangePicker {...args} />
     </DemoForm>
   ),
-};
+});
 
 /** The hint sits before the errors, and the errors of BOTH ends are shown. */
-export const WithHintAndError: Story = {
+export const WithHintAndError = meta.story({
   args: { ...base, hint: 'Quando arrivi e quando riparti.' },
   render: (args) => (
     <DemoForm>
       <FormDateRangePicker {...args} />
     </DemoForm>
   ),
-};
+});
 
 /** Neither field is typed into: both are the calendar's trigger. */
-export const PickOnly: Story = {
+export const PickOnly = meta.story({
   args: { ...base, pickOnly: true },
   render: (args) => (
     <DemoForm>
       <FormDateRangePicker {...args} />
     </DemoForm>
   ),
-};
+});

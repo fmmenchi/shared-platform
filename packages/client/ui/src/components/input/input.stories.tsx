@@ -1,8 +1,8 @@
+import preview from '../../../.storybook/preview';
 import type { ComponentProps } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Input } from './input.component.js';
 
-const meta: Meta<typeof Input> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Input',
   component: Input,
   args: { placeholder: 'you@example.com', size: 'md' },
@@ -25,10 +25,7 @@ const meta: Meta<typeof Input> = {
     },
     disabled: { control: 'boolean', table: { type: { summary: 'boolean' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Input>;
+});
 
 const Field = ({
   label,
@@ -41,12 +38,12 @@ const Field = ({
 );
 
 /** The default control surface (drives the Props table). Always give it a label. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <Field label="Email" {...args} />,
-};
+});
 
 /** sm · md · lg — the same heights as Button. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Field label="Small" size="sm" placeholder="sm" />
@@ -54,10 +51,10 @@ export const Sizes: Story = {
       <Field label="Large" size="lg" placeholder="lg" />
     </div>
   ),
-};
+});
 
 /** States: default, invalid (via `aria-invalid`), disabled. */
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Field label="Default" placeholder="Type here" />
@@ -65,7 +62,7 @@ export const States: Story = {
       <Field label="Disabled" disabled placeholder="Can’t type" />
     </div>
   ),
-};
+});
 
 /**
  * Native input types work — it's a transparent `<input>`.
@@ -77,7 +74,7 @@ export const States: Story = {
  * false — a native time field draws the same 24-hour reading whatever locale
  * the page declares. Reach for `DateInput` and `TimeInput`.
  */
-export const Types: Story = {
+export const Types = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Field label="Email" type="email" placeholder="you@example.com" />
@@ -86,4 +83,4 @@ export const Types: Story = {
       <Field label="Website" type="url" placeholder="https://" />
     </div>
   ),
-};
+});

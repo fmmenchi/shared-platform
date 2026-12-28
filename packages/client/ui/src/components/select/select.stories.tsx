@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import type { ComponentProps } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select } from './select.component.js';
 import { Input } from '../input/input.component.js';
 
@@ -12,7 +12,7 @@ const countries = (
   </>
 );
 
-const meta: Meta<typeof Select> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Select',
   component: Select,
   args: { size: 'md', children: countries },
@@ -43,10 +43,7 @@ const meta: Meta<typeof Select> = {
     },
     disabled: { control: 'boolean', table: { type: { summary: 'boolean' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Select>;
+});
 
 const Field = ({
   label,
@@ -59,12 +56,12 @@ const Field = ({
 );
 
 /** The default control surface (drives the Props table). Always give it a label. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <Field label="Country" {...args} />,
-};
+});
 
 /** sm · md · lg — the same heights as Input and Button. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Field label="Small" size="sm">
@@ -78,10 +75,10 @@ export const Sizes: Story = {
       </Field>
     </div>
   ),
-};
+});
 
 /** States: default, invalid (via `aria-invalid`), disabled. */
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Field label="Default">{countries}</Field>
@@ -93,10 +90,10 @@ export const States: Story = {
       </Field>
     </div>
   ),
-};
+});
 
 /** `<optgroup>` works, because the options are just HTML. */
-export const Groups: Story = {
+export const Groups = meta.story({
   render: () => (
     <Field label="Country">
       <option value="">Choose…</option>
@@ -110,10 +107,10 @@ export const Groups: Story = {
       </optgroup>
     </Field>
   ),
-};
+});
 
 /** Beside an Input: same height, same rhythm, same row. */
-export const WithAnInput: Story = {
+export const WithAnInput = meta.story({
   render: () => (
     <div
       style={{
@@ -130,4 +127,4 @@ export const WithAnInput: Story = {
       <Field label="Country">{countries}</Field>
     </div>
   ),
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { FormColorPicker } from './form-color-picker.component.js';
 import { Fieldset } from '../fieldset/fieldset.component.js';
 import { FieldsetContent } from '../fieldset-content/fieldset-content.component.js';
@@ -11,7 +11,7 @@ const bound =
   (errors: Record<string, string[]> = {}): UseFormField =>
   (name) => ({ control: { name }, errors: errors[name] });
 
-const meta: Meta<typeof FormColorPicker> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormColorPicker',
   component: FormColorPicker,
   argTypes: {
@@ -43,22 +43,19 @@ const meta: Meta<typeof FormColorPicker> = {
       </UiProvider>
     ),
   ],
-};
-export default meta;
-
-type Story = StoryObj<typeof FormColorPicker>;
+});
 
 /**
  * `<Field><ColorPicker /></Field>`, assembled and already bound to the form library
  * in scope. Nothing below the provider names a library, so swapping one is a single
  * line in a single place.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** With a hint, which is read as part of the control's description. */
-export const WithAHint: Story = {
+export const WithAHint = meta.story({
   args: { hint: 'Used for the primary action and its hover.' },
-};
+});
 
 /**
  * **A colour field is never empty**, and that changes what validation is for.
@@ -67,7 +64,7 @@ export const WithAHint: Story = {
  * black. What a schema can still say is whether the value is one a THEME may hold,
  * and a colour often fails in more than one way at once.
  */
-export const WithErrors: Story = {
+export const WithErrors = meta.story({
   decorators: [
     (Story) => (
       <UiProvider
@@ -88,7 +85,7 @@ export const WithErrors: Story = {
     ),
   ],
   args: { hint: 'Used for the primary action and its hover.' },
-};
+});
 
 /**
  * The shape a theme builder needs: the seven families are ONE question, so they are
@@ -96,7 +93,7 @@ export const WithErrors: Story = {
  * each field, so "primary" is heard as "Brand colours, primary" rather than as a
  * word on its own.
  */
-export const AsAGroup: Story = {
+export const AsAGroup = meta.story({
   render: () => (
     <Fieldset>
       <FieldsetLegend>Brand colours</FieldsetLegend>
@@ -108,4 +105,4 @@ export const AsAGroup: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});

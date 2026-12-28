@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Combobox } from './combobox.component.js';
 import type { ComboboxProps } from './combobox.types.js';
 
@@ -18,9 +18,9 @@ const CITIES: City[] = [
   { id: '6', name: 'München', country: 'Deutschland' },
 ];
 
-const meta: Meta<typeof Combobox<City>> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Combobox',
-  component: Combobox,
+  component: Combobox<City>,
   args: {
     items: CITIES,
     getKey: (city: City) => city.id,
@@ -81,19 +81,16 @@ const meta: Meta<typeof Combobox<City>> = {
       table: { type: { summary: 'string' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Combobox<City>>;
+});
 
 /** Type to narrow, arrows to walk, Enter to choose. */
-export const Default: Story = {};
+export const Default = meta.story({});
 
 /**
  * Rows that are not a single string. `getLabel` still decides what the field
  * reads after a pick — a chosen row has to become text a person can edit.
  */
-export const RichRows: Story = {
+export const RichRows = meta.story({
   args: {
     renderItem: (city) => (
       <span
@@ -108,7 +105,7 @@ export const RichRows: Story = {
       </span>
     ),
   },
-};
+});
 
 /**
  * The query, the choice and the open state can all be held outside. Here the
@@ -148,9 +145,9 @@ function ControlledDemo({
   );
 }
 
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: (args) => <ControlledDemo {...args} />,
-};
+});
 
 /**
  * A last row offering to create what was typed — an option, so the arrows reach
@@ -183,17 +180,17 @@ function CreatableDemo({
   );
 }
 
-export const Creatable: Story = {
+export const Creatable = meta.story({
   render: (args) => <CreatableDemo {...args} />,
-};
+});
 
 /**
  * Free text, which is off by default: here the typed string is itself the
  * value, so an unmatched query still submits.
  */
-export const FreeText: Story = {
+export const FreeText = meta.story({
   args: { freeText: true, name: 'city' },
-};
+});
 
 /**
  * SEVERAL OF MANY. The list stays open as you pick, each choice becomes a tag
@@ -203,12 +200,12 @@ export const FreeText: Story = {
  * tag that took its place rather than dropping it — and then hands it back to
  * the field, which is where you are most likely to type next.
  */
-export const Multiple: Story = {
+export const Multiple = meta.story({
   args: { multiple: true, defaultValue: ['1', '3'] },
-};
+});
 
 /** The three heights, matching every other control on the row. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Combobox {...args} size="sm" />
@@ -216,13 +213,13 @@ export const Sizes: Story = {
       <Combobox {...args} size="lg" />
     </div>
   ),
-};
+});
 
 /**
  * In a form it is an ordinary field: the hidden carrier is what `FormData`
  * collects, so the key goes with the rest.
  */
-export const InAForm: Story = {
+export const InAForm = meta.story({
   render: (args) => (
     <form
       onSubmit={(event) => {
@@ -236,4 +233,4 @@ export const InAForm: Story = {
       <button type="submit">Submit</button>
     </form>
   ),
-};
+});

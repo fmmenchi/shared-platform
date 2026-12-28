@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormCombobox } from './form-combobox.component.js';
 import { UiProvider } from '../../i18n/provider.js';
 import type {
@@ -75,9 +75,9 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta: Meta<typeof FormCombobox<City>> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormCombobox',
-  component: FormCombobox,
+  component: FormCombobox<City>,
   args: {
     name: 'city',
     label: 'City',
@@ -116,24 +116,21 @@ const meta: Meta<typeof FormCombobox<City>> = {
       </DemoForm>
     ),
   ],
-};
-export default meta;
-
-type Story = StoryObj<typeof FormCombobox<City>>;
+});
 
 /** Bound, labelled, and reporting to the binding on every pick. */
-export const Default: Story = {};
+export const Default = meta.story({});
 
 /**
  * SEVERAL OF MANY, bound through the option port — the only one that can hold a
  * set. What the demo adapter stores is printed below the field, so a removal
  * can be seen leaving the form's own value rather than only the screen.
  */
-export const Multiple: Story = {
+export const Multiple = meta.story({
   args: { multiple: true, name: 'cities', label: 'Cities' },
-};
+});
 
 /** With a hint, and the error the demo adapter reports until something is chosen. */
-export const WithHint: Story = {
+export const WithHint = meta.story({
   args: { hint: 'Where the order ships.' },
-};
+});

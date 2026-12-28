@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Avatar } from './avatar.component.js';
 
 // A self-contained portrait (data URI) so stories render identically offline
@@ -7,7 +7,7 @@ const PORTRAIT =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%235b21b6'/%3E%3Ccircle cx='40' cy='30' r='14' fill='%23ede9fe'/%3E%3Ccircle cx='40' cy='78' r='26' fill='%23ede9fe'/%3E%3C/svg%3E";
 const BROKEN = '/this-image-does-not-exist.png';
 
-const meta: Meta<typeof Avatar> = {
+const meta = preview.meta({
   title: 'Components/Data display/Avatar',
   component: Avatar,
   args: { name: 'Ada Lovelace', size: 'md' },
@@ -51,27 +51,24 @@ const meta: Meta<typeof Avatar> = {
       table: { type: { summary: "'eager' | 'lazy'" } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Avatar>;
+});
 
 /** The default control surface (drives the Props table). */
-export const Default: Story = { args: { src: PORTRAIT } };
+export const Default = meta.story({ args: { src: PORTRAIT } });
 
 /** No image: initials derived from the name (first + last word). */
-export const Initials: Story = { args: { name: 'Ada Lovelace' } };
+export const Initials = meta.story({ args: { name: 'Ada Lovelace' } });
 
 /** The image failed to load — the initials take its place, same markup. */
-export const BrokenSource: Story = {
+export const BrokenSource = meta.story({
   args: { name: 'Ada Lovelace', src: BROKEN },
-};
+});
 
 /** No name, no image: a decorative silhouette, hidden from assistive tech. */
-export const Decorative: Story = { args: { name: undefined } };
+export const Decorative = meta.story({ args: { name: undefined } });
 
 /** sm · md · lg, image and initials side by side. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div
       style={{
@@ -88,4 +85,4 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
+});

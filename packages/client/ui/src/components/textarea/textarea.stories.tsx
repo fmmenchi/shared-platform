@@ -1,8 +1,8 @@
+import preview from '../../../.storybook/preview';
 import type { ComponentProps } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Textarea } from './textarea.component.js';
 
-const meta: Meta<typeof Textarea> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Textarea',
   component: Textarea,
   args: { placeholder: 'Tell us more…', size: 'md', rows: 3 },
@@ -42,10 +42,7 @@ const meta: Meta<typeof Textarea> = {
     },
     disabled: { control: 'boolean', table: { type: { summary: 'boolean' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Textarea>;
+});
 
 const Field = ({
   label,
@@ -58,12 +55,12 @@ const Field = ({
 );
 
 /** The default control surface (drives the Props table). Always give it a label. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <Field label="Notes" {...args} />,
-};
+});
 
 /** sm · md · lg — type scale and padding. The height stays `rows`. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Field label="Small" size="sm" rows={2} placeholder="sm" />
@@ -71,10 +68,10 @@ export const Sizes: Story = {
       <Field label="Large" size="lg" rows={2} placeholder="lg" />
     </div>
   ),
-};
+});
 
 /** States: default, invalid (via `aria-invalid`), disabled, read-only. */
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Field label="Default" placeholder="Type here" />
@@ -83,14 +80,14 @@ export const States: Story = {
       <Field label="Read-only" readOnly defaultValue="Already said." />
     </div>
   ),
-};
+});
 
 /**
  * `rows` sets the height and `resize` says whether the user may change it.
  * Dragging is vertical-only by default: the browser's `both` lets a field grow
  * wider than the form that contains it, which no layout survives.
  */
-export const Resize: Story = {
+export const Resize = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Field
@@ -102,4 +99,4 @@ export const Resize: Story = {
       <Field label="Taller" rows={6} placeholder="rows={6}" />
     </div>
   ),
-};
+});

@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Heading } from './heading.component.js';
 
-const meta: Meta<typeof Heading> = {
+const meta = preview.meta({
   title: 'Components/Typography/Heading',
   component: Heading,
   args: { level: 2, children: 'The quick brown fox' },
@@ -24,15 +24,12 @@ const meta: Meta<typeof Heading> = {
       },
     },
   },
-};
-export default meta;
+});
 
-type Story = StoryObj<typeof Heading>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Every level at its own size — the outline and the scale agreeing. */
-export const Levels: Story = {
+export const Levels = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
       {([1, 2, 3, 4, 5, 6] as const).map((level) => (
@@ -42,14 +39,14 @@ export const Levels: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /**
  * The reason the component exists: three headings that are the SAME level —
  * so the outline reads h2, h2, h2 — rendered at three sizes. In raw markup the
  * small one would have become an `<h4>` and the outline would have lied.
  */
-export const SizeIsNotLevel: Story = {
+export const SizeIsNotLevel = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <Heading level={2} size="h2">
@@ -63,10 +60,10 @@ export const SizeIsNotLevel: Story = {
       </Heading>
     </div>
   ),
-};
+});
 
 /** The whole scale, on one level, for choosing a step. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
       {(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const).map((size) => (
@@ -76,4 +73,4 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
+});

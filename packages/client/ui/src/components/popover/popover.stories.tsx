@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Popover } from './popover.component.js';
 import { PopoverTrigger } from '../popover-trigger/popover-trigger.component.js';
 import { PopoverContent } from '../popover-content/popover-content.component.js';
@@ -7,9 +7,11 @@ import { PopoverClose } from '../popover-close/popover-close.component.js';
 import { Button } from '../button/button.component.js';
 import { Input } from '../input/input.component.js';
 
-const meta: Meta<typeof Popover> = {
+const meta = preview.meta({
   title: 'Components/Overlays/Popover',
   component: Popover,
+  // Required, and every story renders its own.
+  args: { children: null },
   // The Props table is CURATED here (react-docgen can't derive it).
   argTypes: {
     children: {
@@ -48,13 +50,10 @@ const meta: Meta<typeof Popover> = {
       table: { type: { summary: '(open: boolean) => void' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Popover>;
+});
 
 /** Click the trigger. `Escape`, or a click outside, closes it. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Popover {...args}>
@@ -67,13 +66,13 @@ export const Default: Story = {
       </Popover>
     </div>
   ),
-};
+});
 
 /**
  * What separates it from a tooltip: the content takes focus, so anything in it
  * can be operated. Tab through the field and the buttons.
  */
-export const WithAForm: Story = {
+export const WithAForm = meta.story({
   render: () => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Popover placement="bottom-start">
@@ -97,13 +96,13 @@ export const WithAForm: Story = {
       </Popover>
     </div>
   ),
-};
+});
 
 /**
  * The side is a preference: it flips when there is no room and slides back in
  * when it would leave the viewport.
  */
-export const Placements: Story = {
+export const Placements = meta.story({
   render: () => (
     <div
       style={{
@@ -123,4 +122,4 @@ export const Placements: Story = {
       ))}
     </div>
   ),
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { VisuallyHidden } from './visually-hidden.component.js';
 import { Button } from '../button/button.component.js';
 
@@ -14,7 +14,7 @@ import { Button } from '../button/button.component.js';
  * violation among the findings that motivated it. The guard is demonstrated in
  * `visually-hidden.test.tsx`, where it costs nobody their focus ring.
  */
-const meta: Meta<typeof VisuallyHidden> = {
+const meta = preview.meta({
   title: 'Components/Utilities/VisuallyHidden',
   component: VisuallyHidden,
   args: { children: 'and this part is only announced' },
@@ -39,30 +39,27 @@ const meta: Meta<typeof VisuallyHidden> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof VisuallyHidden>;
+});
 
 /**
  * The control surface that drives the Props table. Args are spread, so the
  * `as` and `children` controls actually do something — inspect the DOM to see
  * the text that never reaches the screen.
  */
-export const Playground: Story = {
+export const Playground = meta.story({
   render: (args) => (
     <div>
       Visible text <VisuallyHidden {...args} />
     </div>
   ),
-};
+});
 
 /**
  * The everyday case: an action whose meaning is carried by an icon, given the
  * words a reader needs. The button's accessible name becomes "Delete the
  * invoice from March" — asserted in the tests, not only claimed here.
  */
-export const Usage: Story = {
+export const Usage = meta.story({
   render: () => (
     <p>
       <Button variant="destructive">
@@ -70,14 +67,14 @@ export const Usage: Story = {
       </Button>
     </p>
   ),
-};
+});
 
 /**
  * A heading the document owes its outline and the design does not draw. `as`
  * puts the hiding ON the `<h2>`; wrapping one would leave an empty heading box
  * in the flow, with a heading's own margins.
  */
-export const AsAHeading: Story = {
+export const AsAHeading = meta.story({
   render: () => (
     <section>
       <VisuallyHidden as="h2">Search results</VisuallyHidden>
@@ -87,13 +84,13 @@ export const AsAHeading: Story = {
       </ul>
     </section>
   ),
-};
+});
 
 /**
  * A qualifier that would be noise on screen and is information to a reader.
  * The link's accessible name becomes "Read the changelog (opens in a new tab)".
  */
-export const InlineQualifier: Story = {
+export const InlineQualifier = meta.story({
   render: () => (
     <p>
       <a href="https://example.com" target="_blank" rel="noreferrer">
@@ -102,4 +99,4 @@ export const InlineQualifier: Story = {
       </a>
     </p>
   ),
-};
+});

@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormTimeInput } from './form-time-input.component.js';
 import { UiProvider } from '../../i18n/provider.js';
 import type { UseFormField } from '../../form/form-adapter.types.js';
@@ -47,7 +47,7 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormTimeInput',
   component: FormTimeInput,
   parameters: {
@@ -58,19 +58,16 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof FormTimeInput>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { name: 'opens', label: 'Opens at', hint: 'When the doors open' },
   render: (args) => (
     <DemoForm>
       <FormTimeInput {...args} />
     </DemoForm>
   ),
-};
+});
 
 /**
  * WHAT THE BINDING SEES, beside what the reader sees, on an `en-US` page.
@@ -79,7 +76,7 @@ export const Default: Story = {
  * printed below, and the one a schema validates — says `14:30`. They are never
  * the same string here, which is the whole reason the carrier exists.
  */
-export const WhatTheBindingSees: Story = {
+export const WhatTheBindingSees = meta.story({
   args: { name: 'opens', label: 'Opens at', hint: 'Try 0230, then p' },
   render: (args) => (
     <UiProvider adapters={{ i18n: { locale: 'en-US' } }}>
@@ -88,10 +85,10 @@ export const WhatTheBindingSees: Story = {
       </DemoForm>
     </UiProvider>
   ),
-};
+});
 
 /** Errors: one statement per message, with the hint keeping its place first. */
-export const WithErrors: Story = {
+export const WithErrors = meta.story({
   args: {
     name: 'closes',
     label: 'Closes at',
@@ -102,13 +99,13 @@ export const WithErrors: Story = {
       <FormTimeInput {...args} />
     </DemoForm>
   ),
-};
+});
 
 /**
  * The pair, as a page would actually use it — and the same value under two
  * locales, so the disagreement this component removes is visible in one screen.
  */
-export const AcrossLocales: Story = {
+export const AcrossLocales = meta.story({
   args: { name: 'opens', label: 'Opens at' },
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-l)' }}>
@@ -122,4 +119,4 @@ export const AcrossLocales: Story = {
       ))}
     </div>
   ),
-};
+});

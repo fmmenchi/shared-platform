@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Alert } from './alert.component.js';
 
 const VARIANTS = ['info', 'success', 'warning', 'error'] as const;
 
-const meta: Meta<typeof Alert> = {
+const meta = preview.meta({
   title: 'Components/Feedback/Alert',
   component: Alert,
   args: { children: 'Your changes have been saved.', variant: 'info' },
@@ -40,16 +40,13 @@ const meta: Meta<typeof Alert> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Alert>;
+});
 
 /** The default control surface (drives the Props table). */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Every status variant. */
-export const Gallery: Story = {
+export const Gallery = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Alert variant="info">A new version is available.</Alert>
@@ -58,19 +55,19 @@ export const Gallery: Story = {
       <Alert variant="error">We couldn’t process your payment.</Alert>
     </div>
   ),
-};
+});
 
 /** With a bold title above the message. */
-export const WithTitle: Story = {
+export const WithTitle = meta.story({
   args: {
     variant: 'error',
     title: 'Payment failed',
     children: 'Your card was declined. Try another payment method.',
   },
-};
+});
 
 /** With a decorative leading icon (the text still carries the meaning). */
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
     variant: 'success',
     title: 'Saved',
@@ -81,4 +78,4 @@ export const WithIcon: Story = {
       </svg>
     ),
   },
-};
+});

@@ -1,12 +1,12 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DateInput } from './date-input.component.js';
 import { Field } from '../field/field.component.js';
 import { Button } from '../button/button.component.js';
 import { UiProvider } from '../../i18n/provider.js';
 import type { CivilDate } from '../../date/civil-date.types.js';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Inputs/DateInput',
   component: DateInput,
   parameters: {
@@ -17,18 +17,15 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof DateInput>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: () => (
     <Field label="Date of birth">
       <DateInput name="dob" defaultValue="1985-03-12" />
     </Field>
   ),
-};
+});
 
 /**
  * THE POINT OF THE COMPONENT, in one screen: the same ISO date — `2026-08-12` —
@@ -38,7 +35,7 @@ export const Default: Story = {
  * stored underneath never does. A native `input[type=date]` renders identically
  * in all four, in whatever order the operating system prefers.
  */
-export const AcrossLocales: Story = {
+export const AcrossLocales = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-l)' }}>
       {[
@@ -55,10 +52,10 @@ export const AcrossLocales: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** Empty, so the placeholder shows the format each locale expects. */
-export const TheFormatHint: Story = {
+export const TheFormatHint = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-l)' }}>
       {['it', 'en-US', 'en-GB', 'ja-JP'].map((locale) => (
@@ -70,10 +67,10 @@ export const TheFormatHint: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** The value as the consumer receives it: a day, never a `Date`. */
-export const ReadingTheValue: Story = {
+export const ReadingTheValue = meta.story({
   render: function ReadingTheValueStory() {
     const [date, setDate] = useState<CivilDate | null>(null);
     return (
@@ -92,13 +89,13 @@ export const ReadingTheValue: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * One name in `FormData`, holding ISO — not the text on screen — and
  * `form.reset()` puts it back. The two properties the hidden carrier exists for.
  */
-export const InAForm: Story = {
+export const InAForm = meta.story({
   render: function InAFormStory() {
     const [posted, setPosted] = useState<string>('—');
     return (
@@ -129,10 +126,10 @@ export const InAForm: Story = {
       </UiProvider>
     );
   },
-};
+});
 
 /** The sizes are `Input`'s, because this is an `Input`. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-m)' }}>
       {(['sm', 'md', 'lg'] as const).map((size) => (
@@ -142,4 +139,4 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
+});

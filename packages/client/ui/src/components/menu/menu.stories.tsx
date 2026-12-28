@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Menu } from './menu.component.js';
 import { MenuTrigger } from '../menu-trigger/menu-trigger.component.js';
 import { MenuContent } from '../menu-content/menu-content.component.js';
@@ -9,9 +9,11 @@ import { MenuItemRadio } from '../menu-item-radio/menu-item-radio.component.js';
 import { MenuGroup } from '../menu-group/menu-group.component.js';
 import { MenuSeparator } from '../menu-separator/menu-separator.component.js';
 
-const meta: Meta<typeof Menu> = {
+const meta = preview.meta({
   title: 'Components/Overlays/Menu',
   component: Menu,
+  // Required, and every story renders its own.
+  args: { children: null },
   // The Props table is CURATED here (react-docgen can't derive it).
   argTypes: {
     children: {
@@ -43,16 +45,13 @@ const meta: Meta<typeof Menu> = {
       table: { type: { summary: '(open: boolean) => void' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Menu>;
+});
 
 /**
  * Open it and use the arrows: one Tab stop, `Home`/`End`, wrapping at the ends,
  * and the disabled command reached like any other, and inert.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Menu {...args}>
@@ -66,7 +65,7 @@ export const Default: Story = {
       </Menu>
     </div>
   ),
-};
+});
 
 /**
  * A submenu is a `Menu` inside a `MenuContent` — same component, so same
@@ -74,7 +73,7 @@ export const Default: Story = {
  * (mirrored for a right-to-left reader); `Escape` unwinds one level at a time,
  * and choosing a command closes the lot.
  */
-export const Submenu: Story = {
+export const Submenu = meta.story({
   render: () => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Menu>
@@ -101,14 +100,14 @@ export const Submenu: Story = {
       </Menu>
     </div>
   ),
-};
+});
 
 /**
  * Type a letter or two with it open: the focus goes to the command that starts
  * with what you typed. The same letter over and over walks the ones that share
  * it, and the search forgets itself a second after you stop.
  */
-export const Typeahead: Story = {
+export const Typeahead = meta.story({
   render: () => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Menu>
@@ -125,7 +124,7 @@ export const Typeahead: Story = {
       </Menu>
     </div>
   ),
-};
+});
 
 /**
  * The same menu on a touch screen. Open this story in a device toolbar (or on a
@@ -133,7 +132,7 @@ export const Typeahead: Story = {
  * finger — one media query, no JavaScript, so it follows the INPUT rather than
  * the screen width.
  */
-export const OnTouch: Story = {
+export const OnTouch = meta.story({
   render: () => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Menu>
@@ -147,10 +146,10 @@ export const OnTouch: Story = {
       </Menu>
     </div>
   ),
-};
+});
 
 /** The pointer and the keyboard highlight the same item, never two. */
-export const PointerAndKeyboard: Story = {
+export const PointerAndKeyboard = meta.story({
   render: () => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Menu>
@@ -163,7 +162,7 @@ export const PointerAndKeyboard: Story = {
       </Menu>
     </div>
   ),
-};
+});
 
 /**
  * Commands that carry a STATE. The mark is a real `<input>` wearing the menu's
@@ -171,7 +170,7 @@ export const PointerAndKeyboard: Story = {
  * and the dot exactly as it draws them in a form, and a radio set is grouped by
  * `name` by the browser rather than by us.
  */
-export const Checkable: Story = {
+export const Checkable = meta.story({
   render: (args) => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Menu {...args}>
@@ -196,4 +195,4 @@ export const Checkable: Story = {
       </Menu>
     </div>
   ),
-};
+});
