@@ -11,8 +11,8 @@ const meta = preview.meta({
   title: 'Components/<%= className %>',
   component: <%= className %>,
   args: { children: '<%= className %>' },
-  // The Props table is CURATED here (react-docgen can't derive it) — declare
-  // every public prop with type summary, default and description.
+  // Storybook reads types, defaults and JSDoc from the component. An entry here
+  // overrides what it read: write one to say it better or to pick the control.
   argTypes: {
     variant: {
       control: 'inline-radio',
