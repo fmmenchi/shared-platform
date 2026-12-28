@@ -22,21 +22,94 @@ updates:
     labels:
       - dependencies
     ignore:
+      # NX DECIDES THESE, so `nx migrate` moves them: it knows which versions its plugins support
+      # and rewrites the configuration with them, where a bump only changes the number. Proposed
+      # here they came back every Monday in a pull request nobody could merge.
+      # `update-types` on purpose: without it the rule would also silence security updates.
+      - dependency-name: nx
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: '@nx/*'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: '@babel/*'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: '@react-router/*'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: react-router
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: '@storybook/*'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: storybook
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: '@swc/*'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: '@types/react'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: '@types/react-dom'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: '@vitejs/plugin-react'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: eslint
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: eslint-config-prettier
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: jsdom
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: typescript-eslint
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      - dependency-name: vite
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
       # TypeScript is coupled to Nx's tooling: Nx needs the programmatic compiler API, which TS 7.0
       # dropped (expected back, in a new form, in TS 7.1). Adopt majors via `nx migrate` / Nx's TS7
       # side-by-side guide, not a standalone bump. See nrwl/nx#36306.
       - dependency-name: typescript
-        update-types:
-          - version-update:semver-major
-      # Babel 8 presets/plugins peer-require @babel/core@^8, but @nx/js@23.x hard-pins
-      # @babel/core@^7 for the Storybook/React build toolchain — so a Babel major breaks CI.
-      # Moves with Nx (nx migrate), not a standalone bump. See docs/known-issues.
-      - dependency-name: '@babel/*'
-        update-types:
-          - version-update:semver-major
-      # ESLint majors move with Nx (nx migrate), which adapts the configs and plugins with them.
-      # See docs/known-issues.
-      - dependency-name: eslint
         update-types:
           - version-update:semver-major
     groups:
