@@ -16,6 +16,8 @@ import { useFonts } from '../../state/fonts-store';
 import { useRamp } from '../../state/ramp-store';
 import { useThemedDeclarations } from '../../state/role-overrides';
 import { Demo } from './demos/demos';
+import { WEIGHTS } from '../../logic/theme/font-catalogue';
+import { FontFiles } from './font-files';
 import { Section } from './section';
 import { ThemeScope } from './theme-scope';
 
@@ -85,6 +87,7 @@ export function ThemePreview() {
     // NO PADDING HERE, because the host already has an opinion about it: a page
     // insets its content and `SidePanel` insets itself. Two of them was two of them.
     <Stack gap="l">
+      <FontFiles fonts={[...new Set(Object.values(fonts))]} weights={WEIGHTS} />
       {error !== null && (
         <Alert variant="error">
           These bases do not make a {scheme} theme, so this is the reference

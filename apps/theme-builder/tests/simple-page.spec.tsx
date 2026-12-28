@@ -2,7 +2,7 @@ import { completeTheme } from '@fmmenchi/theme';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { formatHex } from 'culori';
 import { MemoryRouter } from 'react-router';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import Simple from '../app/routes/simple/route';
 import { modeOf, useModeLink } from '../app/shared/logic/url/mode';
@@ -69,6 +69,8 @@ const discardButton = () =>
 
 describe('the simple page', () => {
   let stores: () => Stores;
+  afterEach(() => vi.restoreAllMocks());
+
   beforeEach(() => {
     stores = openPage();
   });
@@ -118,6 +120,38 @@ describe('the simple page', () => {
       expect(font(scheme, 'sans')).toMatch(/^'Inter', ui-sans-serif/);
       expect(font(scheme, 'heading')).toBe('var(--fm-font-sans)');
     }
+  });
+
+  it('says what the app has to install for a font from the list', () => {
+    expect(screen.queryByText(/npm install/)).toBeNull();
+
+    fireEvent.change(screen.getByLabelText('Text font'), {
+      target: { value: 'Inter' },
+    });
+
+    expect(screen.getByText(/npm install @fontsource\/inter/)).toBeTruthy();
+  });
+
+  it('goes back to the system font from the list', () => {
+    // jsdom lays nothing out, and the list closes on a field that takes no room.
+    vi.spyOn(Element.prototype, 'getClientRects').mockReturnValue([
+      {},
+    ] as unknown as DOMRectList);
+    const field = screen.getByLabelText<HTMLInputElement>('Text font');
+    const choose = (name: string) => {
+      fireEvent.click(field);
+      // By its text: jsdom shows no popover, so its rows have no accessible name.
+      fireEvent.mouseDown(
+        screen.getByText(name, { selector: '[role=option] *' }),
+      );
+    };
+
+    choose('Inter');
+    expect(field.value).toBe('Inter');
+
+    choose('System font');
+    expect(field.value).toBe('System font');
+    expect(screen.queryByText(/npm install/)).toBeNull();
   });
 
   it('hands over nothing while a font is not one name', () => {

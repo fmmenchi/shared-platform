@@ -54,7 +54,11 @@ describe('in-app navigation', () => {
     const found: string[] = [];
 
     for (const file of files) {
-      const src = readFileSync(file, 'utf8');
+      // A stylesheet's href loads a file and takes nobody anywhere.
+      const src = readFileSync(file, 'utf8').replace(
+        /<link\b[^>]*rel="stylesheet"[^>]*>/g,
+        '',
+      );
       // Both spellings, because only one of them was the bug: a string literal and
       // ANY expression. An expression is judged by being one — its value is not
       // knowable here, and every value it could hold in this app is the router's job.

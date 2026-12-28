@@ -79,6 +79,21 @@ the font, and using it for the page. The second is one import, after the tokens:
 or `font-family: var(--fm-font-sans)` on the `body`. Without it only headings change, because every other
 component takes the font of the page. `--headingFont` gives headings one of their own.
 
+For an open-source font, [Fontsource](https://fontsource.org/) publishes the files on npm under the same name:
+
+```bash
+npm install @fontsource/inter
+```
+
+```ts
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+```
+
+Take that package and not `@fontsource-variable/inter`, whose font is called "Inter Variable".
+
 ## Step 2: Apply it
 
 The first two ways write `apps/web/src/themes/acme.css` and `acme-dark.css`. Import them with your

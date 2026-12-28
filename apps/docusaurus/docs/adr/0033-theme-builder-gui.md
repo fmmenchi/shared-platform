@@ -124,13 +124,16 @@ double. `--radius` and the wizard ask it the same way.
 
 ### 9 · A theme names its fonts, and only the ones somebody chose
 
-`--font` and `--headingFont`, or two fields in the wizard, state `--fm-font-sans` and `--fm-font-heading`.
+`--font` and `--headingFont`, or two menus in the wizard, state `--fm-font-sans` and `--fm-font-heading`.
 
 - **A name, not a file.** The app loads the font. The installed stack stays behind it for when it has not.
 - **Nothing when nobody chose**, unlike the corners: an app often sets its own font at `:root`, and a theme
   that restated the installed one would undo it.
 - **The page has to use it.** Components inherit the page's font, and only headings name the token. The
   optional `baseline.css` sets it, and the generator says so. Measured on 296 stories: with it, all text follows.
+- **The wizard's menu lists fonts an app can install**: fifteen open-source families, each a Fontsource
+  package on npm. The preview reads the same files from jsDelivr, only once somebody opens the menu or
+  picks one. Any other name can still be typed.
 - **One name, checked as a name.** Whether the font exists is the app's to know.
 
 ## Alternatives considered
