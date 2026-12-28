@@ -1,3 +1,19 @@
+## 0.5.0 (2026-12-28)
+
+### 🚀 Features
+
+- ⚠️  **gh-actions:** run the release plugin's target ([299e693f](https://github.com/fmmenchi/shared-platform/commit/299e693f))
+
+### ⚠️  Breaking Changes
+
+- **gh-actions:** run the release plugin's target  ([299e693f](https://github.com/fmmenchi/shared-platform/commit/299e693f))
+  the `release` action needs @fmmenchi/nx-release registered in
+  nx.json, and no longer runs the script in @fmmenchi/ci.
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.4.7 (2026-11-29)
 
 This was a version bump only for @fmmenchi/gh-actions to align it with other projects, there were no code changes.

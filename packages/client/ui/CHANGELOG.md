@@ -1,3 +1,13 @@
+## 0.7.26 (2026-12-28)
+
+### 🩹 Fixes
+
+- **form-error-summary:** list the errors in the order of the fields ([b13b9f48](https://github.com/fmmenchi/shared-platform/commit/b13b9f48))
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.7.25 (2026-12-27)
 
 ### 🧱 Updated Dependencies

@@ -1,6 +1,6 @@
 {
   "name": "@fmmenchi/nx-release",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Nx plugin for releases: `nx release` with a preview, a record of what was released, and the option to leave out packages that did not change.",
   "license": "UNLICENSED",
   "repository": {

@@ -1,3 +1,20 @@
+## 0.3.0 (2026-12-28)
+
+### 🚀 Features
+
+- ⚠️  **ci:** leave the release to @fmmenchi/nx-release ([9c416c00](https://github.com/fmmenchi/shared-platform/commit/9c416c00))
+- **nx-release:** release through an nx plugin, and only what changed ([114f3a69](https://github.com/fmmenchi/shared-platform/commit/114f3a69))
+
+### ⚠️  Breaking Changes
+
+- **ci:** leave the release to @fmmenchi/nx-release  ([9c416c00](https://github.com/fmmenchi/shared-platform/commit/9c416c00))
+  `fmmenchi-release` and its helpers are gone. Run
+  `nx add @fmmenchi/nx-release`, and update the `release` action with it.
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.2.7 (2026-12-14)
 
 ### 🧱 Updated Dependencies

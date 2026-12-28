@@ -1,6 +1,6 @@
 {
   "name": "@fmmenchi/ci",
-  "version": "0.2.7",
+  "version": "0.3.0",
   "description": "CI helper scripts: announce a release or a failed run through @fmmenchi/notify.",
   "license": "UNLICENSED",
   "repository": {
