@@ -16,7 +16,7 @@ decision, numbered sequentially: `NNNN-<kebab-title>.md`.
 
 ## In force
 
-Read these. Nineteen decisions, grouped as they are actually made.
+Read these. The decisions, grouped as they are actually made.
 
 | ADR                                                   | Title                                                                    |
 | ----------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -43,6 +43,7 @@ Read these. Nineteen decisions, grouped as they are actually made.
 | [0033](./0033-theme-builder-gui.md)                   | The theme generator: one way into a workspace, an app with two hosts     |
 | [0034](./0034-a-side-panel-is-not-a-drawer.md)        | A non-modal side panel is not a drawer (proposed)                        |
 | [0035](./0035-a-tag-is-a-value-you-can-take-back.md)  | A tag is a value you can take back (proposed)                            |
+| [0038](./0038-the-release-is-an-nx-plugin.md)         | The release is an Nx plugin, and releases what changed                   |
 
 ## Proposed
 
@@ -54,7 +55,7 @@ Decided on paper, awaiting review — not yet in force.
 | [0028](./0028-combobox.md)                             | Combobox: the first control we draw ourselves, and its cost              |
 | [0036](./0036-transactional-email-is-its-own-layer.md) | Transactional email is its own layer, not a notify transport             |
 | [0037](./0037-shared-lint-and-format-configs.md)       | Lint and format policy is shared; project architecture is not (proposed) |
-| [0038](./0038-the-release-is-an-nx-plugin.md)          | The release is an Nx plugin, and releases what changed                   |
+| [0039](./0039-a-fill-is-the-colour-you-picked.md)      | A fill is the colour you picked, a state is a mark                       |
 
 ## Superseded
 
