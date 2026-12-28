@@ -27,6 +27,7 @@ import { formatCss, parse as parseColor } from 'culori';
 
 import { generatePalette, toPalette } from './palette.js';
 import { parseCssVars, resolveCssVar } from './utils/parse-css.js';
+import { writtenBase } from './utils/declare-theme.js';
 import { readAliases } from './utils/read-aliases.js';
 import { COLOR_ROLES, PALETTE_FAMILIES, colorVar } from './tokens.types.js';
 import { validateContrast } from './utils/validate-contrast.js';
@@ -90,14 +91,14 @@ export function toTheme(declared: Declarations): Partial<Theme> {
 }
 
 /**
- * The theme a BRAND produces: seven colours in, 84 resolved roles out.
+ * The theme a BRAND produces: seven colours in, 90 resolved roles out.
  *
  * IT TAKES EVERYTHING, and that is the correction worth recording. The first
  * version was `generateTheme(palette, aliases)`, which made the caller do four
  * steps for one question — read the aliases from the stylesheet, read the greys the
  * stylesheet states, generate the brand's ramps, merge the two halves in the right
  * order — and every one of them was a chance to assemble it wrong. The wizard got it
- * wrong immediately: it omitted the greys, and since 34 of the 84 roles point at
+ * wrong immediately: it omitted the greys, and since 37 of the 90 roles point at
  * them, the function threw for EVERY possible set of bases, the shipped ones
  * included. A signature that is easy to misuse got used that way on its first day.
  *
@@ -118,7 +119,7 @@ export function toTheme(declared: Declarations): Partial<Theme> {
  * placements writes a stylesheet rather than a fork.
  *
  * THERE IS NOTHING TO SOLVE HERE, measured before it was written: read off the
- * shipped themes, all 84 roles land EXACTLY on a rung — ΔE 0.0000, not "close" —
+ * shipped themes, all 90 roles land EXACTLY on a rung — ΔE 0.0000, not "close" —
  * with one exception, `scrim`, which is a rung plus alpha. No search, no contrast
  * probing, because `generatePalette` places rungs at absolute lightness (ADR-0033),
  * so a role that clears its floor at a given step clears it for every brand.
@@ -139,7 +140,8 @@ export function toTheme(declared: Declarations): Partial<Theme> {
  * A ROLE THAT IS NOT AN ALIAS IS CARRIED THROUGH, resolved. A stylesheet may state
  * a colour outright — a hand-written brand preset does — and such a role does not
  * depend on the brand at all, so the honest thing is to keep what it says rather
- * than to drop it and call the result partial.
+ * than to drop it and call the result partial. One that names a BASE does depend on
+ * it (ADR-0033 §7), and resolves against the brand's rather than the stylesheet's.
  *
  * THROWS on either kind of hole, listing every one:
  *
@@ -169,6 +171,11 @@ export function generateTheme(
   );
   const palette = { ...stated, ...generatePalette(bases, ramp) };
 
+  const branded = new Map(declared);
+  for (const family of PALETTE_FAMILIES) {
+    branded.set(`--fm-palette-${family}-base`, writtenBase(bases[family]));
+  }
+
   const aliases = readAliases(declared);
   const theme: Partial<Record<ColorRole, string>> = {};
   const holes: string[] = [];
@@ -180,14 +187,13 @@ export function generateTheme(
     const alias = aliases.get(role);
 
     if (alias === undefined) {
-      // Not an alias: the stylesheet either states a colour outright, which is
-      // legitimate and does not depend on the brand, or says nothing at all.
+      // Not a rung: a colour stated outright, one drawn from a base, or nothing.
       const raw = declared.get(colorVar(role));
       if (raw === undefined) {
         holes.push(`${role} (not declared)`);
         continue;
       }
-      theme[role] = resolveCssVar(raw, declared);
+      theme[role] = resolveCssVar(raw, branded);
       continue;
     }
 

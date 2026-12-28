@@ -42,7 +42,7 @@ beforeAll(() => {
   // THE CASE THIS EXECUTOR USED TO REFUSE. A theme whose roles POINT at palette
   // rungs, carrying the palette with it — which is exactly the three-layer file
   // `theme --from` writes, and the whole reason the handoff is declarations rather
-  // than eighty-four finished colours. Measured as written, `var(--fm-palette-…)` is
+  // than ninety finished colours. Measured as written, `var(--fm-palette-…)` is
   // not a colour, so every role came back unparsable and the tool's own output was
   // rejected by the tool's own gate.
   const referenceDeclared = parseTheme(readFileSync(varsPath, 'utf8'));

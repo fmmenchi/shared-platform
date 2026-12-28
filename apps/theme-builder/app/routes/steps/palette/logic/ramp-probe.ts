@@ -38,7 +38,7 @@ import {
  * IT IS NOT CHEAP and it is not meant to be called per render. `generateTheme` builds
  * a whole palette — `generatePalette` bisects each rung into sRGB — and
  * `validateTheme` measures every declared pair; per shape that is one theme and
- * eighty-four roles. Memoise on the bases, which is what `dark-end-control.tsx` does.
+ * ninety roles. Memoise on the bases, which is what `dark-end-control.tsx` does.
  */
 export interface ShapeVerdict {
   /** The ramp that was tried — kept so a caller can label the option it belongs to. */

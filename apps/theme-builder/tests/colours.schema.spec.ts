@@ -137,7 +137,7 @@ describe('the bases schema', () => {
   });
 
   it('generates a theme at all — the greys come from the stylesheet', () => {
-    // The defect this pins: 34 of the 84 roles point at the `neutral` family, which
+    // The defect this pins: 37 of the 90 roles point at the `neutral` family, which
     // `generatePalette` cannot produce because the greys are STATED (ADR-0032). Read
     // rather than generated, or `generateTheme` throws for every possible input —
     // measured, including on the shipped bases.

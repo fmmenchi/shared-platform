@@ -291,7 +291,7 @@ export function deriveDarkBases(bases: Bases, lightness = 0.75): Bases {
  * The other way to get one, and the reason it exists is `neutral`. The greys are
  * stated rather than derived (ADR-0032) — no single base can span 1.00 to 0.05 and
  * still resolve the pale end — so `PALETTE_FAMILIES` is the seven CHROMATIC
- * families and `generatePalette` cannot produce the eighth. Yet 34 of the 84 roles
+ * families and `generatePalette` cannot produce the eighth. Yet 37 of the 90 roles
  * point at it: every surface, every input, the greys.
  *
  * So a complete palette is two halves, and a caller says so:

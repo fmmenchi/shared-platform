@@ -35,7 +35,7 @@ export function homeFamilyOf(
  * arrived in. Nothing is hidden; the same options, sorted by likelihood.
  *
  * A pure function on the shared list rather than a hook per role, because the options
- * are one scheme's fact and the order is one role's — computing the list eighty-four
+ * are one scheme's fact and the order is one role's — computing the list ninety
  * times would be the two conflated.
  */
 export function orderRungOptions<

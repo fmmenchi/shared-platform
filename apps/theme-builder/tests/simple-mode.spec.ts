@@ -49,4 +49,41 @@ describe('the simple mode', () => {
       expect(problems(dark.declarations)).toEqual([]);
     },
   );
+
+  // ADR-0033 §7: an action takes the picked colour, whatever its lightness, except in the
+  // narrow band where neither white nor dark text is legible on it.
+  it.each([
+    ['#40e0d0', 'turquoise'],
+    ['#a3e635', 'lime'],
+    ['#ff5a5f', 'coral'],
+    ['#38bdf8', 'sky'],
+    ['#635bff', 'violet'],
+    ['#1e3a8a', 'navy'],
+    ['#fff3c4', 'cream'],
+    ['#ffffff', 'white'],
+    ['#000000', 'black'],
+  ])('puts %s (%s) on a button as it is', (picked) => {
+    for (const family of ['primary', 'secondary', 'accent'] as const) {
+      const { light } = completeTheme(reference, { [family]: picked });
+      expect(light.fills[0]?.rendered).toBe(picked);
+      expect(problems(light.declarations)).toEqual([]);
+    }
+  });
+
+  it('gives a near-black button a hover somebody can see', () => {
+    const { light } = completeTheme(reference, { primary: '#000000' });
+    const theme = toTheme(new Map(Object.entries(light.declarations)));
+    expect(theme['primary-hover']).toMatch(/^oklch\(23\.5% /);
+  });
+
+  it('never puts the disabled text on its own colour', () => {
+    // The disabled fill gives way to a pale brand, onto the rung its text was on.
+    for (const primary of ['#40e0d0', '#a3e635', '#ffd400', '#1e3a8a']) {
+      const { light } = completeTheme(reference, { primary });
+      const theme = toTheme(new Map(Object.entries(light.declarations)));
+      expect(theme['primary-disabled']).not.toBe(
+        theme['primary-disabled-foreground'],
+      );
+    }
+  });
 });

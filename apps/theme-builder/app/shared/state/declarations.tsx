@@ -90,7 +90,7 @@ function useReference(): Hydrated {
   const declarations = useContext(DeclarationsContext);
 
   // THROWS rather than returning an empty Map. An empty one generates an empty
-  // theme, and the validator then reports all 84 roles missing — which says nothing
+  // theme, and the validator then reports all 90 roles missing — which says nothing
   // about the actual mistake.
   if (declarations === null) {
     throw new Error(

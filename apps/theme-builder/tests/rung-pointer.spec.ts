@@ -2,6 +2,7 @@ import { COLOR_ROLES, colorVar } from '@fmmenchi/theme';
 import { describe, expect, it } from 'vitest';
 
 import {
+  drawnFromBase,
   readPointer,
   writePointer,
   type RungPointer,
@@ -28,5 +29,18 @@ describe('a role’s pointer', () => {
 
   it('leaves a colour stated outright alone', () => {
     expect(readPointer('#ff0000')).toBeUndefined();
+  });
+
+  it('names a colour drawn from a base, which no rung is', () => {
+    expect(drawnFromBase('var(--fm-palette-primary-base)')).toBe(
+      'your primary',
+    );
+    expect(
+      drawnFromBase(
+        'oklch(from var(--fm-palette-accent-base) calc(l + 0.03) c h)',
+      ),
+    ).toBe('close to your accent');
+    expect(drawnFromBase('var(--fm-palette-primary-700)')).toBeUndefined();
+    expect(drawnFromBase('#ff0000')).toBeUndefined();
   });
 });

@@ -21,8 +21,10 @@ export function RenderedColours() {
         What you get
       </Heading>
       <Note>
-        In light, the closest to your colour that keeps the text on it readable.
-        In dark, the same colour made for a dark page.
+        On buttons, in light: your colour, or the closest one that keeps the
+        text on it readable. In dark, the same colour made for a dark page.
+        Checkboxes, tabs and the current page may use a darker one in light, so
+        they show on the page.
       </Note>
       <div style={{ overflowX: 'auto' }}>
         <table

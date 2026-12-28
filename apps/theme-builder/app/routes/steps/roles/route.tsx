@@ -17,6 +17,7 @@ import { useBases } from '../../../shared/state/bases-store';
 import { useEditingScheme } from '../../../shared/logic/url/editing-scheme';
 import { useRamp } from '../../../shared/state/ramp-store';
 import { useThemedDeclarations } from '../../../shared/state/role-overrides';
+import { useStartingDeclarations } from '../../../shared/state/fitted-declarations';
 import { useStepLink } from '../../../shared/logic/url/use-step-link';
 
 /**
@@ -55,6 +56,7 @@ export default function Roles() {
   const { ramps } = useRamp();
   const verdict = useRoleVerdict(
     useThemedDeclarations(scheme),
+    useStartingDeclarations(scheme),
     scheme === 'dark' ? darkBases : bases,
     ramps[scheme],
   );

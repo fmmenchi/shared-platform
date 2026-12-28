@@ -15,7 +15,7 @@ import type { SerializedDeclarations } from '../../state/declarations';
  *     `--fm-palette-primary-700`, and that is a design decision, not a formula.
  *   - THE RUNGS NO BRAND SUPPLIES. The greys are STATED rather than derived
  *     (ADR-0032) — no single base spans 1.00 to 0.05 and still resolves the pale end
- *     — and 34 of the 84 roles point at them.
+ *     — and 37 of the 90 roles point at them.
  *
  * WHY IT IS READ HERE AND NOT SHIPPED AS A FILE. The first attempt emitted
  * `placements.json` and `rungs.json` into `@fmmenchi/tokens` and imported them. That
@@ -51,7 +51,7 @@ export function readDeclarations(): SerializedDeclarations {
 
   // A stylesheet that parsed to nothing is a broken build, not an empty theme. Left
   // alone it surfaces as `generateTheme` producing no roles and the validator
-  // reporting all 84 missing — which says nothing about the actual mistake, and is
+  // reporting all 90 missing — which says nothing about the actual mistake, and is
   // exactly how the `?raw` dead end wasted an afternoon.
   if (light.size === 0) {
     throw new Error(

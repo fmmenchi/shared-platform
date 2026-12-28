@@ -122,7 +122,7 @@ place that will call it.**
 - **A FUNCTION HERE TAKES WHAT IT NEEDS, NOT WHAT IT NEEDS ASSEMBLED.** `generateTheme` first took
   `(palette, aliases)` and was misused on its first day: assembling a palette means merging the greys
   the stylesheet STATES with the brand's generated ramps, in that order, and the wizard omitted the
-  first half — so with 34 of the 84 roles pointing at `neutral` it threw for every possible set of
+  first half — so with 37 of the 90 roles pointing at `neutral` it threw for every possible set of
   bases, the shipped ones included. It takes `(declared, bases, ramp)` now and does the assembly
   itself. **A signature that can be assembled wrongly will be**, and the cost lands on a consumer
   rather than here.

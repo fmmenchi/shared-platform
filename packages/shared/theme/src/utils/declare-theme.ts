@@ -1,4 +1,4 @@
-import { converter, parse as parseColor } from 'culori';
+import { converter, inGamut, parse as parseColor } from 'culori';
 
 import { generatePalette } from '../palette.js';
 import { PALETTE_FAMILIES } from '../tokens.types.js';
@@ -6,6 +6,7 @@ import type { Bases, Ramp } from '../palette.js';
 import type { Declarations } from '../theme.types.js';
 
 const toOklch = converter('oklch');
+const onScreen = inGamut('rgb');
 const brandFamilies = new Set<string>(PALETTE_FAMILIES);
 
 /**
@@ -18,13 +19,13 @@ const round = (value: number, places: number) => Number(value.toFixed(places));
 const floor = (value: number, places: number) =>
   Math.floor(value * 10 ** places + 1e-6) / 10 ** places;
 
-interface Channels {
+export interface Channels {
   readonly l: number;
   readonly c: number;
   readonly h: number;
 }
 
-function channelsOf(css: string): Channels {
+export function channelsOf(css: string): Channels {
   const parsed = toOklch(parseColor(css));
   if (!parsed) throw new Error(`Not a colour: ${JSON.stringify(css)}.`);
   // A grey has no hue; zero is the convention and is unobservable at chroma 0.
@@ -33,6 +34,28 @@ function channelsOf(css: string): Channels {
     c: round(parsed.c, 4),
     h: round(parsed.h ?? 0, 2),
   };
+}
+
+/**
+ * A picked colour's channels, still on the screen once rounded: `#ffd400` sits on the
+ * gamut boundary, and its rounded chroma was past it. A colour picked outside sRGB
+ * stays outside, for the validator to name.
+ */
+export function baseChannels(css: string): Channels {
+  const channels = channelsOf(css);
+  if (!onScreen(css)) return channels;
+
+  let { c } = channels;
+  while (c > 0 && !onScreen({ mode: 'oklch', ...channels, c })) {
+    c = round(c - 0.0001, 4);
+  }
+  return { ...channels, c };
+}
+
+/** A base as a theme writes it, so whoever measures one measures what ships. */
+export function writtenBase(css: string): string {
+  const { l, c, h } = baseChannels(css);
+  return `oklch(${l} ${c} ${h})`;
 }
 
 /**
@@ -46,7 +69,11 @@ function channelsOf(css: string): Channels {
  * The ratio is against the base AS WRITTEN and FLOORED: a rung often sits on the gamut
  * boundary, and a ratio rounded up put `#205cff`'s outside it.
  */
-function relativeRung(family: string, base: Channels, rung: Channels): string {
+export function relativeRung(
+  family: string,
+  base: Channels,
+  rung: Channels,
+): string {
   const offset = round(rung.l - base.l, 4);
   const factor = base.c < 1e-6 ? 1 : floor(rung.c / base.c, 4);
 
@@ -61,7 +88,7 @@ function relativeRung(family: string, base: Channels, rung: Channels): string {
 /**
  * A brand as complete declarations: seven bases, every rung, every role.
  *
- * NOT THE 84 FINISHED COLOURS. Those are a photograph of a theme, with nothing left to
+ * NOT THE 90 FINISHED COLOURS. Those are a photograph of a theme, with nothing left to
  * recompute when somebody changes one base. The roles stay aliases, and the greys no
  * brand supplies (ADR-0032) are copied verbatim, because a custom property resolves
  * where it is DECLARED and a `[data-theme]` block without them is inert.
@@ -75,12 +102,11 @@ export function declareTheme(
   const palette = generatePalette(bases, ramp);
 
   for (const family of PALETTE_FAMILIES) {
-    const { l, c, h } = channelsOf(bases[family]);
-    declarations[`--fm-palette-${family}-base`] = `oklch(${l} ${c} ${h})`;
+    declarations[`--fm-palette-${family}-base`] = writtenBase(bases[family]);
   }
 
   for (const family of PALETTE_FAMILIES) {
-    const base = channelsOf(bases[family]);
+    const base = baseChannels(bases[family]);
     for (const [step, value] of Object.entries(palette[family])) {
       declarations[`--fm-palette-${family}-${step}`] = relativeRung(
         family,

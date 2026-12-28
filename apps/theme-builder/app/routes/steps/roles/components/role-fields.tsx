@@ -8,6 +8,7 @@ import {
   useRoleOverrides,
   useThemedDeclarations,
 } from '../../../../shared/state/role-overrides';
+import { useStartingDeclarations } from '../../../../shared/state/fitted-declarations';
 import { RoleField } from './role-field';
 import type { RungOption } from './rung-menu';
 import {
@@ -31,7 +32,7 @@ import type { RoleVerdict } from '../logic/use-role-verdict';
 export function RoleFields({
   scheme,
   roles,
-  verdict: { theme, palette },
+  verdict: { theme, startingTheme, palette },
 }: {
   readonly scheme: Scheme;
   readonly roles: readonly ColorRole[];
@@ -39,6 +40,7 @@ export function RoleFields({
 }) {
   const declared = useThemedDeclarations(scheme);
   const pristine = useDeclarations(scheme);
+  const starting = useStartingDeclarations(scheme);
   const { overrides, setOverride } = useRoleOverrides(scheme);
   const families = useRungOptions(scheme);
 
@@ -78,6 +80,10 @@ export function RoleFields({
           role={role}
           colour={theme[role]}
           declaration={declared.get(colorVar(role)) ?? ''}
+          start={{
+            declaration: starting.get(colorVar(role)) ?? '',
+            colour: startingTheme[role],
+          }}
           options={optionsFor(role)}
           overridden={overrides[colorVar(role)] !== undefined}
           onPoint={(declaration) => setOverride(role, declaration)}

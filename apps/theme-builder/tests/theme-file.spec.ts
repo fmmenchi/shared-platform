@@ -64,7 +64,7 @@ describe('buildThemeFile', () => {
 
   it('keeps the roles as ALIASES, so the theme is not a photograph', () => {
     // The promise the format rests on: a consumer changing one rung moves every
-    // role that points at it. A file of 84 resolved colours has the same pixels and
+    // role that points at it. A file of 90 resolved colours has the same pixels and
     // nothing left to recompute.
     const { declarations } = buildThemeFile(
       declared,
@@ -76,7 +76,7 @@ describe('buildThemeFile', () => {
     const roles = COLOR_ROLES.map((role) => declarations[colorVar(role)]);
 
     expect(roles.every((value) => value !== undefined)).toBe(true);
-    // 83 of the 84 are a plain var(); `scrim` is a relative colour off one. Neither
+    // 89 of the 90 are a plain var(); `scrim` is a relative colour off one. Neither
     // is a bare literal, which is what a photograph would be.
     expect(
       roles.filter((value) => (value as string).includes('var(--fm-palette-'))
@@ -104,7 +104,7 @@ describe('buildThemeFile', () => {
     }
 
     // And the greys, which no brand supplies (ADR-0032) — without them a
-    // `[data-theme]` block is inert for 34 of the 84 roles, because a custom
+    // `[data-theme]` block is inert for 37 of the 90 roles, because a custom
     // property resolves where it is DECLARED.
     expect(declarations['--fm-palette-neutral-0']).toBeTypeOf('string');
   });
@@ -180,7 +180,7 @@ describe('buildThemeFile', () => {
 
   it('carries a re-pointed SCRIM with its alpha intact', () => {
     // `scrim` is the one role written as a rung seen THROUGH something, and it was
-    // the one row of 84 with no control until the second spelling was handled.
+    // the one row of 90 with no control until the second spelling was handled.
     // Re-pointing it must not turn a wash into an opaque slab.
     const repointed = new Map([
       ...declared,
