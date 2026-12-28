@@ -97,10 +97,10 @@
   }
 
   .switch:checked {
-    @apply bg-primary;
+    @apply bg-primary-mark;
     background-image: radial-gradient(
       circle closest-side,
-      var(--fm-color-primary-foreground) 100%,
+      var(--fm-color-primary-mark-foreground) 100%,
       transparent 100%
     );
     background-position: right center;

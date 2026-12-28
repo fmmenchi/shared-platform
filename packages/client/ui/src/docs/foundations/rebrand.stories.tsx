@@ -15,7 +15,7 @@ import { FieldLabel } from '../../components/field-label/field-label.component.j
  *
  * Seven declarations. That is the whole diff between the two stories here — the
  * bases, and nothing else. Every ramp step recomputes from them because the
- * palette is relative colour evaluated live, and every one of the 84 roles
+ * palette is relative colour evaluated live, and every one of the 90 roles
  * follows because it points at a step. No component is touched, no role is
  * reassigned, no contrast pair is re-tuned by hand.
  *

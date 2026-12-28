@@ -462,6 +462,8 @@
   --fm-color-primary-subtle-foreground: var(--fm-palette-primary-100);
   --fm-color-primary-disabled: var(--fm-palette-primary-1100);
   --fm-color-primary-disabled-foreground: var(--fm-palette-primary-1300);
+  --fm-color-primary-mark: var(--fm-palette-primary-500);
+  --fm-color-primary-mark-foreground: var(--fm-palette-neutral-760);
 
   --fm-color-secondary: var(--fm-palette-secondary-500);
   --fm-color-secondary-foreground: var(--fm-palette-neutral-760);
@@ -471,6 +473,8 @@
   --fm-color-secondary-subtle-foreground: var(--fm-palette-secondary-100);
   --fm-color-secondary-disabled: var(--fm-palette-secondary-1100);
   --fm-color-secondary-disabled-foreground: var(--fm-palette-secondary-1300);
+  --fm-color-secondary-mark: var(--fm-palette-secondary-500);
+  --fm-color-secondary-mark-foreground: var(--fm-palette-neutral-760);
 
   --fm-color-accent: var(--fm-palette-accent-500);
   --fm-color-accent-foreground: var(--fm-palette-neutral-760);
@@ -480,6 +484,8 @@
   --fm-color-accent-subtle-foreground: var(--fm-palette-accent-100);
   --fm-color-accent-disabled: var(--fm-palette-accent-1100);
   --fm-color-accent-disabled-foreground: var(--fm-palette-accent-1300);
+  --fm-color-accent-mark: var(--fm-palette-accent-500);
+  --fm-color-accent-mark-foreground: var(--fm-palette-neutral-760);
 
   --fm-color-destructive: var(--fm-palette-negative-500);
   --fm-color-destructive-foreground: var(--fm-palette-neutral-760);

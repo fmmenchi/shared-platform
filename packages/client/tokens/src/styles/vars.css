@@ -54,7 +54,7 @@
      bare 0.05 grid `background` would land on white beside `card` and
      the page/sheet distinction would vanish. The rest are values a role
      wanted. THAT IS ALLOWED — 36 steps are the vocabulary the theme
-     builder offers for re-pointing any of the 84 roles, and a step no
+     builder offers for re-pointing any of the 90 roles, and a step no
      role uses today is the one somebody picks tomorrow. Do not prune
      them for being unreferenced.
 
@@ -489,6 +489,7 @@
      X-subtle               → soft background (chips, alerts, soft badges)
      X-subtle-foreground    → text ON the soft background
      X-disabled(-foreground)→ disabled fill / its text (AA-exempt)
+     X-mark(-foreground)    → a STATE: selected, on, current, how far. Not destructive.
      ========================================================== */
   --fm-color-primary: var(--fm-palette-primary-700);
   --fm-color-primary-foreground: var(--fm-palette-neutral-0);
@@ -498,6 +499,8 @@
   --fm-color-primary-subtle-foreground: var(--fm-palette-primary-800);
   --fm-color-primary-disabled: var(--fm-palette-primary-200);
   --fm-color-primary-disabled-foreground: var(--fm-palette-primary-100);
+  --fm-color-primary-mark: var(--fm-palette-primary-700);
+  --fm-color-primary-mark-foreground: var(--fm-palette-neutral-0);
 
   --fm-color-secondary: var(--fm-palette-secondary-700);
   --fm-color-secondary-foreground: var(--fm-palette-neutral-0);
@@ -507,6 +510,8 @@
   --fm-color-secondary-subtle-foreground: var(--fm-palette-secondary-800);
   --fm-color-secondary-disabled: var(--fm-palette-secondary-200);
   --fm-color-secondary-disabled-foreground: var(--fm-palette-secondary-100);
+  --fm-color-secondary-mark: var(--fm-palette-secondary-700);
+  --fm-color-secondary-mark-foreground: var(--fm-palette-neutral-0);
 
   --fm-color-accent: var(--fm-palette-accent-700);
   --fm-color-accent-foreground: var(--fm-palette-neutral-0);
@@ -516,6 +521,8 @@
   --fm-color-accent-subtle-foreground: var(--fm-palette-accent-800);
   --fm-color-accent-disabled: var(--fm-palette-accent-200);
   --fm-color-accent-disabled-foreground: var(--fm-palette-accent-100);
+  --fm-color-accent-mark: var(--fm-palette-accent-700);
+  --fm-color-accent-mark-foreground: var(--fm-palette-neutral-0);
 
   --fm-color-destructive: var(--fm-palette-negative-700);
   --fm-color-destructive-foreground: var(--fm-palette-neutral-0);

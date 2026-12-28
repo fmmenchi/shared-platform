@@ -16,8 +16,8 @@
  */
 :root,
 :root[data-theme='dark'] {
-  /* Brand — the primary action family + its states. */
-  --ifm-color-primary: var(--fm-color-primary);
+  /* Brand. Infima paints links and active items with it, so it is the mark. */
+  --ifm-color-primary: var(--fm-color-primary-mark);
   --ifm-color-primary-dark: var(--fm-color-primary-hover);
   --ifm-color-primary-darker: var(--fm-color-primary-hover);
   --ifm-color-primary-darkest: var(--fm-color-primary-active);
@@ -38,7 +38,7 @@
   /* Links follow the token link role. */
   --ifm-link-color: var(--fm-color-link);
   --ifm-link-hover-color: var(--fm-color-link-hover);
-  --ifm-menu-color-active: var(--fm-color-primary);
+  --ifm-menu-color-active: var(--fm-color-primary-mark);
   --ifm-navbar-link-hover-color: var(--fm-color-link);
 
   /* Muted / borders / code. */

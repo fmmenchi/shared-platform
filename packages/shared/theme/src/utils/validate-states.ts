@@ -7,7 +7,7 @@
  * while the set is wrong.
  *
  * Two of them, and both are about a state being distinguishable from its rest
- * state: hover and active must move, and move the right way; disabled must look
+ * state: hover and active must move, and move the same way; disabled must look
  * disabled even though WCAG 1.4.3 exempts it from contrast.
  */
 import { converter, parse as parseColor } from 'culori';
@@ -34,15 +34,15 @@ export function validateStates(
     return parsed ? toOklch(parsed).l : undefined;
   };
 
-  // Polarity anchors on the page surface: a light page darkens its states, a
-  // dark page lightens them. Read from the theme rather than declared, so a
-  // consumer who puts a dark palette on `:root` is judged by what they shipped.
-  const backgroundL = lightnessOf('background');
-  const darkens = backgroundL !== undefined && backgroundL >= 0.5;
-
   for (const family of ACTION_FAMILIES) {
     const base = lightnessOf(family);
     if (base === undefined) continue;
+
+    // WHICH way is the fill's to choose (ADR-0033 §7): dark text wants a lighter hover
+    // where white text wants a darker one, and the contrast pairs hold it to that. What
+    // may not happen is hover going one way and active the other.
+    const hoverL = lightnessOf(`${family}-hover`);
+    const direction = hoverL === undefined ? 0 : Math.sign(hoverL - base);
 
     for (const state of ['hover', 'active'] as const) {
       const stateL = lightnessOf(`${family}-${state}`);
@@ -55,11 +55,11 @@ export function validateStates(
           role: `${family}-${state}`,
           message: `"${family}-${state}" is indistinguishable from "${family}" (ΔL ${delta.toFixed(3)})`,
         });
-      } else if (darkens ? delta > 0 : delta < 0) {
+      } else if (direction !== 0 && Math.sign(delta) !== direction) {
         violations.push({
           kind: 'state-ramp',
           role: `${family}-${state}`,
-          message: `"${family}-${state}" ramps the wrong way for a ${darkens ? 'light' : 'dark'} theme (ΔL ${delta.toFixed(3)})`,
+          message: `"${family}-${state}" moves away from "${family}" the other way from "${family}-hover" (ΔL ${delta.toFixed(3)})`,
         });
       }
     }

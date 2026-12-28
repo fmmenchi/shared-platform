@@ -49,6 +49,8 @@
   --color-primary-disabled-foreground: var(
     --fm-color-primary-disabled-foreground
   );
+  --color-primary-mark: var(--fm-color-primary-mark);
+  --color-primary-mark-foreground: var(--fm-color-primary-mark-foreground);
 
   --color-secondary: var(--fm-color-secondary);
   --color-secondary-foreground: var(--fm-color-secondary-foreground);
@@ -62,6 +64,8 @@
   --color-secondary-disabled-foreground: var(
     --fm-color-secondary-disabled-foreground
   );
+  --color-secondary-mark: var(--fm-color-secondary-mark);
+  --color-secondary-mark-foreground: var(--fm-color-secondary-mark-foreground);
 
   --color-accent: var(--fm-color-accent);
   --color-accent-foreground: var(--fm-color-accent-foreground);
@@ -73,6 +77,8 @@
   --color-accent-disabled-foreground: var(
     --fm-color-accent-disabled-foreground
   );
+  --color-accent-mark: var(--fm-color-accent-mark);
+  --color-accent-mark-foreground: var(--fm-color-accent-mark-foreground);
 
   --color-destructive: var(--fm-color-destructive);
   --color-destructive-foreground: var(--fm-color-destructive-foreground);

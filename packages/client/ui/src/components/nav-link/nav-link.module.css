@@ -56,7 +56,7 @@
     /* `box-shadow` has no logical form, so the reading-edge bar needs the rtl
        override below — the sibling indent in `nav-group.module.css` is
        logical (`border-inline-start`) and this one could not be. */
-    box-shadow: inset 0.125rem 0 0 var(--fm-color-accent);
+    box-shadow: inset 0.125rem 0 0 var(--fm-color-accent-mark);
   }
 
   /* The bar sits on the edge the text STARTS from. In rtl that is the right,
@@ -65,12 +65,12 @@
      this family ships. `:dir()` resolves the computed direction, per the
      package's measured rule. */
   .link[aria-current]:dir(rtl) {
-    box-shadow: inset -0.125rem 0 0 var(--fm-color-accent);
+    box-shadow: inset -0.125rem 0 0 var(--fm-color-accent-mark);
   }
 
   /* THE PAGE — the solid pair, and last, so it wins on equal specificity. */
   .link[aria-current='page'] {
-    @apply bg-accent text-accent-foreground;
+    @apply bg-accent-mark text-accent-mark-foreground;
     box-shadow: none;
   }
 

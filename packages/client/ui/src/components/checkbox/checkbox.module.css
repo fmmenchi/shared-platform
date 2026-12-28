@@ -20,7 +20,7 @@
   .checkbox {
     /* The mark, and the only colour we own. The UA derives the contrasting tick
        from it, and repaints both with system colours in forced colors. */
-    accent-color: var(--fm-color-primary);
+    accent-color: var(--fm-color-primary-mark);
 
     /* Matches Radio, so a form mixing the two lines up. */
     inline-size: 1.125rem;

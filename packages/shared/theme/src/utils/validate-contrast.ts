@@ -10,7 +10,11 @@
 import { APCAcontrast, sRGBtoY } from 'apca-w3';
 import { converter, parse as parseColor, wcagContrast } from 'culori';
 
-import { ACTION_FAMILIES, STATUS_FAMILIES } from '../tokens.types.js';
+import {
+  ACTION_FAMILIES,
+  MARK_FAMILIES,
+  STATUS_FAMILIES,
+} from '../tokens.types.js';
 import type { ColorRole } from '../tokens.types.js';
 import type { ContrastAdvisory, ThemeViolation } from '../theme.types.js';
 
@@ -58,18 +62,27 @@ export const CONTRAST_PAIRS: ReadonlyArray<
   ['popover', 'ring', 3],
   ['input', 'input-invalid', 3], // non-text invalid signal on the field
   ['background', 'input-border', 3], // control boundary vs the page (WCAG 1.4.11)
-  // A checked radio/checkbox paints its mark in `primary` (via `accent-color`).
+  // MARKS (ADR-0033 §7): what says selected, on, current or how far. Told from the
+  // surface by colour alone, so 3:1 against each one a mark is painted on.
+  ...MARK_FAMILIES.flatMap(
+    (f) => [[`${f}-mark`, `${f}-mark-foreground`, 4.5]] as const,
+  ),
+  ['background', 'secondary-mark', 3], // a pressed Toggle, the current page number
+  ['background', 'accent-mark', 3], // a completed Stepper step, the current NavLink
+  ['accent-subtle', 'accent-mark', 3], // the bar of a NavLink's section
+  ['popover', 'primary-mark', 3], // the chosen Select option, a Calendar day
+  // A checked radio/checkbox paints its mark in `primary-mark` (via `accent-color`).
   // That mark is the ONLY thing distinguishing checked from unchecked, so it is a
   // non-text state indicator and owes 3:1 against the page (WCAG 1.4.11) — the
   // fill/foreground pair above says nothing about how the control reads on it.
-  ['background', 'primary', 3],
+  ['background', 'primary-mark', 3],
   // A fill against its groove — `Progress`'s bar, and `Slider`'s fill and
   // thumb, which share the pairing on purpose ("how far along" is one
   // vocabulary). The fill is the ONLY thing telling how far along from how far
   // to go, so it is a non-text indicator and owes 3:1 (WCAG 1.4.11); no other
   // component makes this pairing, since `muted` is elsewhere a surface for
   // text rather than a track under a fill.
-  ['muted', 'primary', 3],
+  ['muted', 'primary-mark', 3],
   // And a SELECTED TABLE ROW repaints the surface under that mark. `Table`
   // tints the row `primary-subtle`, so the checked box — which the component
   // insists is the only thing carrying the selected state, since `aria-selected`
@@ -77,7 +90,7 @@ export const CONTRAST_PAIRS: ReadonlyArray<
   // page, and so does the focus ring that lands on it. Both cleared 3:1 in the
   // reference theme when the row shipped; neither was declared, so no theme was
   // held to it and the check that would have caught a drift did not exist.
-  ['primary-subtle', 'primary', 3],
+  ['primary-subtle', 'primary-mark', 3],
   ['primary-subtle', 'ring', 3],
   ['background', 'link', 4.5],
   ['background', 'link-hover', 4.5],

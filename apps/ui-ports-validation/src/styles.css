@@ -37,9 +37,9 @@ body {
   cursor: pointer;
 }
 .tab[aria-current='page'] {
-  background: var(--fm-color-primary);
-  color: var(--fm-color-primary-foreground);
-  border-color: var(--fm-color-primary);
+  background: var(--fm-color-primary-mark);
+  color: var(--fm-color-primary-mark-foreground);
+  border-color: var(--fm-color-primary-mark);
 }
 .panel {
   display: grid;

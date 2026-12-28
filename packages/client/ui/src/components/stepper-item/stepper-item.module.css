@@ -112,8 +112,8 @@
   /* Behind the reader: filled, and the label steps back so the eye lands on
      where they are now rather than on where they have been. */
   .item[data-status='complete']::before {
-    @apply bg-accent text-accent-foreground;
-    border-color: var(--fm-color-accent);
+    @apply bg-accent-mark text-accent-mark-foreground;
+    border-color: var(--fm-color-accent-mark);
   }
 
   .item[data-status='complete'] {
@@ -128,7 +128,7 @@
   .item[data-status='current']::before {
     @apply bg-accent-subtle text-accent-subtle-foreground;
     border-width: var(--fm-border-width-emphasis);
-    border-color: var(--fm-color-accent);
+    border-color: var(--fm-color-accent-mark);
   }
 
   .item[data-status='current'] {

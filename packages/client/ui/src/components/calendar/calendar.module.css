@@ -75,7 +75,7 @@
   }
 
   .day[data-selected] {
-    @apply bg-primary text-primary-foreground;
+    @apply bg-primary-mark text-primary-mark-foreground;
   }
 
   /* BETWEEN the ends of a range, and never one of them — `isInRange` is strict,

@@ -41,7 +41,7 @@ import { describe, expect, it } from 'vitest';
  *
  * WHAT IT DELIBERATELY DOES NOT ASSERT: that every step has a role pointing at it.
  * Eighteen do not, and that is correct — the theme builder offers all thirty-five for
- * re-pointing any of the 84 roles, so an unreferenced step is the choice a person has
+ * re-pointing any of the 90 roles, so an unreferenced step is the choice a person has
  * not made yet. A test for that would fail on the vocabulary.
  */
 const here = dirname(fileURLToPath(import.meta.url));
