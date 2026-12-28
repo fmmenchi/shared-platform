@@ -1,5 +1,5 @@
 /**
- * THE CONTRACT TEST: does `fmmenchi-release` still do what `nx release` does?
+ * THE CONTRACT TEST: does the `release` target still do what `nx release` does?
  *
  * This script composes `nx release`'s three subcommands and performs the git operations itself,
  * because the combined `release()` discards the tags and notes the release record is made of,
@@ -12,20 +12,22 @@
  * commands, because those are the release: what gets committed, what gets tagged, what gets
  * pushed, and in which order.
  *
- * It is a separate target (`nx run @fmmenchi/ci:contract`) rather than part of `test`, because it
+ * It is a separate target (`nx run @fmmenchi/nx-release:contract`) rather than part of `test`, because it
  * spawns two full nx runs per scenario and the unit suite runs in milliseconds. Keeping them apart
  * keeps both readable — the same reasoning the workspace applies to the browser suite.
  *
- * The instrument this depends on is `RELEASE_VERBOSE=true`, which exists because of a defect it
+ * The instrument this depends on is `--verbose`, which exists because of a defect it
  * would have caught on its own: nx's `gitCommit`/`gitTag` print the command only when verbose, so
  * a premature push from the version step was invisible in a normal rehearsal. That is the shape of
  * bug this test is for.
  */
 import { execFileSync } from 'node:child_process';
 import {
+  cpSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -40,7 +42,6 @@ import { eventsFromReleases } from '@fmmenchi/notify';
 const here = dirname(fileURLToPath(import.meta.url));
 const packageRoot = resolve(here, '..');
 const workspaceRoot = resolve(packageRoot, '../../..');
-const ourEntrypoint = join(packageRoot, 'dist', 'release.js');
 // Resolved, not joined: under pnpm `node_modules/nx` is a symlink into `.pnpm/…`, and nx's own
 // exports map sends `bin/nx.js` to `dist/bin/nx.js`. A hand-built path is wrong on both counts.
 const nxBin = createRequire(import.meta.url).resolve('nx/bin/nx.js');
@@ -54,16 +55,38 @@ const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', args, { cwd, encoding: 'utf-8' });
 
 /**
+ * This repo's `node_modules`, linked entry by entry, with OUR package copied in as npm would
+ * unpack it. A link to it does not do: nx follows the link out of `node_modules`, takes the
+ * plugin for a local one and loads its TypeScript, which no consumer ever has.
+ */
+function installInto(nodeModules: string): void {
+  const source = join(workspaceRoot, 'node_modules');
+  mkdirSync(join(nodeModules, '@fmmenchi', 'nx-release'), { recursive: true });
+  for (const entry of readdirSync(source)) {
+    if (entry === '@fmmenchi') continue;
+    symlinkSync(join(source, entry), join(nodeModules, entry));
+  }
+  for (const file of ['package.json', 'executors.json', 'dist']) {
+    cpSync(
+      join(packageRoot, file),
+      join(nodeModules, '@fmmenchi', 'nx-release', file),
+      { recursive: true },
+    );
+  }
+}
+
+/**
  * A throwaway nx workspace with one package, one tag to resolve the current version from, and one
- * releasable commit. `node_modules` is a symlink to this repo's: nx resolves its version actions
+ * releasable commit. `node_modules` is linked to this repo's: nx resolves its version actions
  * plugin from the workspace root, and installing into a temp dir for every scenario would make
  * this test cost minutes instead of seconds.
  */
 function makeFixture(
   release: Record<string, unknown>,
   packages: string[] = ['a'],
+  onlyChanged = false,
 ): string {
-  const dir = mkdtempSync(join(tmpdir(), 'fmmenchi-release-contract-'));
+  const dir = mkdtempSync(join(tmpdir(), 'nx-release-contract-'));
   fixtures.push(dir);
 
   for (const name of packages) {
@@ -82,7 +105,18 @@ function makeFixture(
     join(dir, 'pnpm-workspace.yaml'),
     "packages:\n  - 'packages/*'\n",
   );
-  writeFileSync(join(dir, 'nx.json'), JSON.stringify({ release }, null, 2));
+  // The plugin comes from the symlinked node_modules, built: the way a consumer loads it.
+  writeFileSync(
+    join(dir, 'nx.json'),
+    JSON.stringify(
+      {
+        release,
+        plugins: [{ plugin: '@fmmenchi/nx-release', options: { onlyChanged } }],
+      },
+      null,
+      2,
+    ),
+  );
   // `projectType: library` is load-bearing. nx's implicit default release group takes only
   // projects whose graph node is a `lib` and is not private (`getDefaultProjects`), so without it
   // BOTH implementations die with "release group __default__ matches no projects" — equally, and
@@ -101,11 +135,7 @@ function makeFixture(
       ),
     );
   }
-  symlinkSync(
-    join(workspaceRoot, 'node_modules'),
-    join(dir, 'node_modules'),
-    'dir',
-  );
+  installInto(join(dir, 'node_modules'));
 
   git(dir, 'init', '--initial-branch=main');
   git(dir, 'config', 'user.email', 'contract@example.com');
@@ -154,7 +184,11 @@ const run = (cmd: string[], cwd: string, env: Record<string, string> = {}) => {
       encoding: 'utf-8',
       stdio: ['ignore', 'pipe', 'pipe'],
       env: {
-        ...process.env,
+        // This suite is itself an nx task: what nx told it about THIS workspace must not reach
+        // a run in another one.
+        ...Object.fromEntries(
+          Object.entries(process.env).filter(([key]) => !key.startsWith('NX_')),
+        ),
         // A daemon started in a temp workspace outlives the test and answers for the wrong root.
         NX_DAEMON: 'false',
         CI: 'true',
@@ -170,15 +204,21 @@ const run = (cmd: string[], cwd: string, env: Record<string, string> = {}) => {
   }
 };
 
-const ours = (dir: string) =>
-  gitCommandsOf(
-    run([ourEntrypoint], dir, {
-      RELEASE_DRY_RUN: 'true',
-      RELEASE_VERBOSE: 'true',
-      RELEASE_RESULT_FILE: join(dir, 'release-result.json'),
-      NEW_TAGS_FILE: join(dir, 'new_tags.txt'),
-    }),
+const preview = (dir: string, ...args: string[]) =>
+  run(
+    [
+      nxBin,
+      'run',
+      'fixture:release-preview',
+      '--resultFile=release-result.json',
+      // Or nx prints a summary and keeps the task's own output in a file.
+      '--output-style=static',
+      ...args,
+    ],
+    dir,
   );
+
+const ours = (dir: string) => gitCommandsOf(preview(dir, '--verbose'));
 
 // `--skip-publish` and not `--yes`: nx rejects the pair as mutually exclusive, and skipping the
 // publish is what keeps the two sides comparable — this test is about git, not registries.
@@ -187,7 +227,7 @@ const theirs = (dir: string) =>
     run([nxBin, 'release', '--dry-run', '--verbose', '--skip-publish'], dir),
   );
 
-describe('fmmenchi-release agrees with `nx release`', () => {
+describe('the release target agrees with `nx release`', () => {
   // THE CASE THE RECORD USED TO DIE ON. nx's `projectChangelogs` defaults to false, so this
   // workspace produces no changelog files — the shape where nx's changelog step has nothing to
   // commit and `commitChanges` throws on an empty list. Both implementations must still stage the
@@ -318,5 +358,99 @@ describe('fmmenchi-release agrees with `nx release`', () => {
     expect(events[0]?.kind === 'release' && events[0].body).toContain(
       'a thing worth releasing',
     );
+  });
+});
+
+/**
+ * `onlyChanged`, the one place this plugin answers differently from `nx release` on
+ * purpose. `lib` changes; what else goes out depends on HOW each of the others names it.
+ */
+describe('onlyChanged releases what a consumer would receive differently', () => {
+  const release = {
+    projectsRelationship: 'independent',
+    releaseTag: { pattern: '{projectName}@{version}' },
+    git: { commit: true, tag: true },
+    version: {
+      conventionalCommits: true,
+      fallbackCurrentVersionResolver: 'disk',
+    },
+  };
+
+  function makeDependents(onlyChanged: boolean): string {
+    const dir = makeFixture(
+      release,
+      ['a', 'dev', 'range', 'dep', 'top', 'inlines'],
+      onlyChanged,
+    );
+    const manifest = (name: string, extra: Record<string, unknown>) => {
+      const file = join(dir, 'packages', name, 'package.json');
+      const current = JSON.parse(readFileSync(file, 'utf-8'));
+      writeFileSync(file, JSON.stringify({ ...current, ...extra }, null, 2));
+    };
+    const onA = { 'pkg-a': 'workspace:*' };
+    manifest('dev', { devDependencies: onA });
+    manifest('range', {
+      peerDependencies: { 'pkg-a': '>=1.0.0' },
+      devDependencies: onA,
+    });
+    manifest('dep', { dependencies: onA });
+    manifest('top', { dependencies: { 'pkg-dep': 'workspace:*' } });
+    manifest('inlines', {
+      devDependencies: onA,
+      nx: { projectType: 'library', implicitDependencies: ['pkg-a'] },
+    });
+    git(dir, 'add', '-A');
+    git(dir, 'commit', '-m', 'chore: who depends on whom');
+    for (const name of ['a', 'dev', 'range', 'dep', 'top', 'inlines']) {
+      git(dir, 'tag', '-f', `pkg-${name}@1.0.0`);
+    }
+    return dir;
+  }
+
+  const commit = (dir: string, file: string, message: string) => {
+    writeFileSync(join(dir, file), `// ${message}\n`);
+    git(dir, 'add', '-A');
+    git(dir, 'commit', '-m', message);
+  };
+
+  const released = (dir: string): string[] => {
+    preview(dir);
+    return JSON.parse(readFileSync(join(dir, 'release-result.json'), 'utf-8'))
+      .releases.map((r: { project: string }) => r.project)
+      .sort();
+  };
+
+  it('leaves out the packages that only develop against it, or accept it by range', () => {
+    const dir = makeDependents(true);
+    commit(dir, 'packages/a/index.js', 'fix(pkg-a): a repair');
+
+    expect(released(dir)).toEqual([
+      'pkg-a',
+      'pkg-dep',
+      'pkg-inlines',
+      'pkg-top',
+    ]);
+  });
+
+  // Non-vacuity for the one above: this is the cascade it narrows.
+  it('releases every dependent when it is off, as nx does', () => {
+    const dir = makeDependents(false);
+    commit(dir, 'packages/a/index.js', 'fix(pkg-a): a repair');
+
+    expect(released(dir)).toEqual([
+      'pkg-a',
+      'pkg-dep',
+      'pkg-dev',
+      'pkg-inlines',
+      'pkg-range',
+      'pkg-top',
+    ]);
+  });
+
+  it('releases nothing when no package changed, rather than everything', () => {
+    const dir = makeDependents(true);
+    commit(dir, 'packages/a/index.js', 'chore(pkg-a): no release');
+
+    expect(released(dir)).toEqual([]);
   });
 });

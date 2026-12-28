@@ -65,7 +65,7 @@ export default [
             },
             {
               // Ops: CI/CD & release automation (the gh-actions reusable toolkit,
-              // the @fmmenchi/ci release helper). Nothing depends on it.
+              // the @fmmenchi/ci notify script). Nothing depends on it.
               sourceTag: 'scope:ops',
               onlyDependOnLibsWithTags: ['scope:ops', 'scope:shared'],
             },

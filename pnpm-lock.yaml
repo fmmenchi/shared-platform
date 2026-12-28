@@ -311,6 +311,9 @@ importers:
       '@fmmenchi/eslint-config':
         specifier: workspace:*
         version: link:packages/tools/eslint-config
+      '@fmmenchi/nx-release':
+        specifier: workspace:*
+        version: link:packages/plugins/release
       '@fmmenchi/prettier-config':
         specifier: workspace:*
         version: link:packages/tools/prettier-config
@@ -764,12 +767,6 @@ importers:
       '@fmmenchi/notify':
         specifier: workspace:*
         version: link:../../shared/notify
-      '@nx/devkit':
-        specifier: ^23.1.1 || ^24.0.4
-        version: 24.2.1(nx@24.2.1(@swc-node/register@1.12.1(@swc/core@1.16.22(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.16.22(@swc/helpers@0.5.24))(typescript@6.0.3))
-      nx:
-        specifier: ^23.1.1 || ^24.0.4
-        version: 24.2.1(@swc-node/register@1.12.1(@swc/core@1.16.22(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.16.22(@swc/helpers@0.5.24))(typescript@6.0.3)
       tslib:
         specifier: ^2.3.0
         version: 2.9.1
@@ -784,6 +781,22 @@ importers:
       tslib:
         specifier: ^2.3.0
         version: 2.9.1
+
+  packages/plugins/release:
+    dependencies:
+      '@nx/devkit':
+        specifier: ^23.1.1 || ^24.0.4
+        version: 24.2.1(nx@24.2.1(@swc-node/register@1.12.1(@swc/core@1.16.22(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.16.22(@swc/helpers@0.5.24))(typescript@6.0.3))
+      nx:
+        specifier: ^23.1.1 || ^24.0.4
+        version: 24.2.1(@swc-node/register@1.12.1(@swc/core@1.16.22(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3))(@swc/core@1.16.22(@swc/helpers@0.5.24))(typescript@6.0.3)
+      tslib:
+        specifier: ^2.3.0
+        version: 2.9.1
+    devDependencies:
+      '@fmmenchi/notify':
+        specifier: workspace:*
+        version: link:../../shared/notify
 
   packages/plugins/theme-generator:
     dependencies:

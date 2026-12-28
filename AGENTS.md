@@ -94,7 +94,7 @@ A vulnerability left visible with a reason beats one hidden behind an override n
 
 - **Structure:** `packages/<scope>/<name>` with scopes `shared` (isomorphic), `client` (FE-only),
   `server` (BE-only), `plugins` (Nx plugins), `tools` (dev/build scripts), `ops` (CI/CD & release
-  automation — the `@fmmenchi/gh-actions` reusable toolkit, `@fmmenchi/ci`) — plus `apps/<name>`
+  automation — the `@fmmenchi/gh-actions` reusable toolkit, `@fmmenchi/ci`; the release itself is a plugin, `@fmmenchi/nx-release`) — plus `apps/<name>`
   (`scope:app`) for the non-published docs site. Boundaries are enforced by ESLint + tags — `client`
   and `server` may depend on `shared`, never on each other; nothing depends on
   `plugins`/`tools`/`ops`; nothing depends on `apps`. `apps/` is excluded from `nx release`. An `ops`

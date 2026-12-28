@@ -1,7 +1,7 @@
 {
   "name": "@fmmenchi/ci",
   "version": "0.2.7",
-  "description": "CI helper scripts for an Nx release monorepo — prints the releasable projects Nx marks affected between two refs.",
+  "description": "CI helper scripts: announce a release or a failed run through @fmmenchi/notify.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
@@ -23,7 +23,6 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./release": "./dist/release.js",
     "./notify": "./dist/notify.js"
   },
   "nx": {
@@ -31,24 +30,7 @@
       "scope:ops",
       "type:util",
       "doc:ops"
-    ],
-    "targets": {
-      "contract": {
-        "executor": "nx:run-commands",
-        "options": {
-          "command": "vitest run --config vitest.contract.config.mts",
-          "cwd": "packages/ops/ci"
-        },
-        "dependsOn": [
-          "build"
-        ],
-        "cache": true,
-        "inputs": [
-          "default",
-          "^default"
-        ]
-      }
-    }
+    ]
   },
   "dependencies": {
     "@fmmenchi/notify": "workspace:*",
@@ -58,20 +40,7 @@
     "dist",
     "!**/*.tsbuildinfo"
   ],
-  "peerDependencies": {
-    "nx": "^23.1.1 || ^24.0.4",
-    "@nx/devkit": "^23.1.1 || ^24.0.4"
-  },
-  "peerDependenciesMeta": {
-    "nx": {
-      "optional": true
-    },
-    "@nx/devkit": {
-      "optional": true
-    }
-  },
   "bin": {
-    "fmmenchi-release": "./dist/release.js",
     "fmmenchi-notify": "./dist/notify.js"
   }
 }

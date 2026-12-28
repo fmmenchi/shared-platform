@@ -144,8 +144,8 @@ there.
 
 :::
 
-Prerequisites: `@fmmenchi/ci` installed (it provides the `fmmenchi-release` and `fmmenchi-notify`
-bins), and an `nx release` config. The tag pattern is read from your own release groups, so any
+Prerequisites: `@fmmenchi/nx-release` registered (`pnpm nx add @fmmenchi/nx-release`),
+`@fmmenchi/ci` installed (it provides `fmmenchi-notify`), and an `nx release` config. The tag pattern is read from your own release groups, so any
 pattern works — `{projectName}@{version}`, `v{version}`, `{releaseGroupName}/v{version}`.
 
 :::tip[Other ways to sequence it]

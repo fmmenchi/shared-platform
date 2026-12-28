@@ -4,10 +4,10 @@ import { defineConfig } from 'vitest/config';
 // against a throwaway workspace, so it is measured in seconds where the unit suite is measured in
 // milliseconds. Mixing them would make the fast one feel slow and the slow one look flaky.
 export default defineConfig(() => ({
-  root: __dirname,
-  cacheDir: '../../../node_modules/.vite/packages/ops/ci-contract',
+  root: import.meta.dirname,
+  cacheDir: '../../../node_modules/.vite/packages/plugins/release-contract',
   test: {
-    name: '@fmmenchi/ci:contract',
+    name: '@fmmenchi/nx-release:contract',
     watch: false,
     globals: true,
     environment: 'node',

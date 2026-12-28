@@ -68,6 +68,9 @@
     },
     {
       "path": "./packages/tools/prettier-config"
+    },
+    {
+      "path": "./packages/plugins/release"
     }
   ],
   "compilerOptions": {}

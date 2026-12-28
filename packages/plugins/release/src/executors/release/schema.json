@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "version": 2,
+  "title": "Release",
+  "description": "Releases the workspace with nx release and reports what it released.",
+  "type": "object",
+  "properties": {
+    "dryRun": {
+      "type": "boolean",
+      "description": "Rehearse: compute and print everything, change nothing.",
+      "default": false
+    },
+    "onlyChanged": {
+      "type": "boolean",
+      "description": "Release only the packages a consumer would receive differently. Set it in the plugin's options in nx.json, so that the release and its preview agree.",
+      "default": false
+    },
+    "verbose": {
+      "type": "boolean",
+      "description": "Print the git commands. `nx run --verbose` does the same."
+    },
+    "resultFile": {
+      "type": "string",
+      "description": "Write the release record here, relative to the workspace root: { dryRun, releases: [{ project, version, tag, notes }], workspace? }."
+    },
+    "tagsFile": {
+      "type": "string",
+      "description": "Write the released package tags here, one per line. Empty on a rehearsal."
+    }
+  },
+  "required": []
+}

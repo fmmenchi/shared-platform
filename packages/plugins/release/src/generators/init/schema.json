@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "NxReleaseInit",
+  "title": "Initialise releases in this workspace",
+  "description": "Registers @fmmenchi/nx-release in nx.json, which is what makes the `release` and `release-preview` targets appear. Run automatically by `nx add @fmmenchi/nx-release`.",
+  "type": "object",
+  "properties": {
+    "onlyChanged": {
+      "type": "boolean",
+      "description": "Release only the packages a consumer would receive differently.",
+      "default": false
+    },
+    "skipFormat": {
+      "type": "boolean",
+      "description": "Skip formatting the files touched by this generator.",
+      "default": false
+    }
+  },
+  "required": []
+}

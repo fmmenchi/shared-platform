@@ -3,7 +3,7 @@ import {
   publishableProjects,
   toReleaseRecords,
   toWorkspaceRelease,
-} from './release-result.js';
+} from './release-result';
 
 const tags = new Map([
   ['@fmmenchi/ui', '@fmmenchi/ui@0.6.1'],

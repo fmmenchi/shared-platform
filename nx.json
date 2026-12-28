@@ -18,6 +18,12 @@
   "plugins": [
     "@fmmenchi/nx-trivy",
     {
+      "plugin": "@fmmenchi/nx-release",
+      "options": {
+        "onlyChanged": true
+      }
+    },
+    {
       "plugin": "@nx/js/typescript",
       "options": {
         "typecheck": {

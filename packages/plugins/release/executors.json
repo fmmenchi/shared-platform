@@ -1,0 +1,9 @@
+{
+  "executors": {
+    "release": {
+      "implementation": "./dist/executors/release/executor",
+      "schema": "./dist/executors/release/schema.json",
+      "description": "Release the workspace, or rehearse it, and report what was released."
+    }
+  }
+}

@@ -44,8 +44,8 @@ function copyPluginAssets() {
 /**
  * THE WIZARD TRAVELS WITH THE PLUGIN: `--gui` serves these files (ADR-0033 §4).
  *
- * A copy of the app's static build, made by a task dependency and not by an import, so
- * nothing in the project graph depends on an app. MISSING IS AN ERROR: a plugin
+ * A copy of the app's static build, made by a task dependency and not by an import: the app
+ * is in `implicitDependencies`, so a change to it releases this plugin. MISSING IS AN ERROR: a plugin
  * published without it would fail on a consumer's machine instead of here.
  */
 function copyWizard() {

@@ -6,30 +6,17 @@ sidebar_position: 0
 
 # @fmmenchi/ci
 
-Release helper scripts for the CI job of an `nx release` monorepo. Small, tested and importable — the
-CI-only shell wiring stays in the workflow, where it belongs.
+`fmmenchi-notify` announces a release, or a failed run, from a CI job.
 
-`nx release` already versions only the projects with releasing conventional commits: a docs- or
-config-only push releases nothing, and a change that legitimately affects everything (`nx.json`, the
-lockfile) releases everything. **No affected pre-filter is needed** — nx does the right thing on its
-own. These scripts wrap the two things it does not give you.
+On GitHub, use the [`notify` and `notify-failure` actions](../gh-actions/reference/actions.md), which
+run it for you.
 
-## Prerequisites
+- [The script](./reference/scripts.md): its inputs, and when it fails.
+- [Concepts](./concepts/index.md): why it never skips in silence.
 
-- An **`nx release`** workspace with conventional commits.
-- A CI job with `contents: write` (tags and releases) and, if it publishes, `packages: write`.
+:::note[Looking for `fmmenchi-release`?]
 
-## 🚀 Guides
+It is now an Nx plugin, [`@fmmenchi/nx-release`](../../plugins/nx-release/index.md). To move: run
+`pnpm nx add @fmmenchi/nx-release`, then update this package and the `release` action together.
 
-- [Release from CI](./guides/release-from-ci.md) — run `nx release` and hand the newly cut tags to
-  the steps that follow.
-
-## 📚 Reference
-
-- [Scripts and API](./reference/scripts.md) — both scripts, every environment variable, and the three
-  pure functions behind them.
-
-## 🏗 Concepts
-
-- [Concepts](./concepts/index.md) — why there is no affected pre-filter, why a package tag is not a
-  toolkit tag, and why the logic is separated from the side effects.
+:::

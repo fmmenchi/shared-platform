@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { remoteReleaseProviderOf, tagsByProject } from './release-git.js';
+import { remoteReleaseProviderOf, tagsByProject } from './release-git';
 import type {
   ReleaseVersionCtor,
   ReleaseVersionCtorArg,
   TagPatternSource,
-} from './release-git.types.js';
+} from './release-git.types';
 
 /**
  * A stand-in for nx's `ReleaseVersion`.

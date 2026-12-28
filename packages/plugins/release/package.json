@@ -1,0 +1,94 @@
+{
+  "name": "@fmmenchi/nx-release",
+  "version": "0.0.1",
+  "description": "Nx plugin for releases: `nx release` with a preview, a record of what was released, and the option to leave out packages that did not change.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmmenchi/shared-platform.git",
+    "directory": "packages/plugins/release"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@fmmenchi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "nx": {
+    "targets": {
+      "build": {
+        "executor": "@nx/js:tsc",
+        "outputs": [
+          "{options.outputPath}"
+        ],
+        "options": {
+          "outputPath": "packages/plugins/release/dist",
+          "main": "packages/plugins/release/src/index.ts",
+          "tsConfig": "packages/plugins/release/tsconfig.lib.json",
+          "rootDir": "packages/plugins/release/src",
+          "generatePackageJson": false,
+          "assets": [
+            {
+              "input": "./packages/plugins/release/src",
+              "glob": "**/!(*.ts)",
+              "output": "."
+            },
+            {
+              "input": "./packages/plugins/release/src",
+              "glob": "**/*.d.ts",
+              "output": "."
+            }
+          ]
+        }
+      },
+      "contract": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "vitest run --config vitest.contract.config.mts",
+          "cwd": "packages/plugins/release"
+        },
+        "dependsOn": [
+          "build"
+        ],
+        "cache": true,
+        "inputs": [
+          "default",
+          "^default"
+        ]
+      }
+    },
+    "tags": [
+      "scope:plugins",
+      "type:plugin",
+      "doc:plugins"
+    ]
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "peerDependencies": {
+    "@nx/devkit": "^23.1.1 || ^24.0.4",
+    "nx": "^23.1.1 || ^24.0.4"
+  },
+  "executors": "./executors.json",
+  "files": [
+    "dist",
+    "!**/*.tsbuildinfo",
+    "executors.json",
+    "generators.json"
+  ],
+  "generators": "./generators.json",
+  "devDependencies": {
+    "@fmmenchi/notify": "workspace:*"
+  }
+}

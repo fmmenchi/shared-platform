@@ -3,7 +3,7 @@ import type {
   ProjectsVersionData,
   ReleaseRecord,
   WorkspaceRelease,
-} from './release-result.types.js';
+} from './release-result.types';
 
 /**
  * Turns what `nx/release` returned into the release record.

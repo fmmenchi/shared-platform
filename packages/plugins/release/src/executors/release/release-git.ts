@@ -1,10 +1,10 @@
-import type { ProjectsVersionData } from './release-result.types.js';
+import type { ProjectsVersionData } from './release-result.types';
 import type {
   ReleaseVersionCtor,
   ReleaseVersionCtorArg,
   RemoteReleaseConfig,
   TagPatternSource,
-} from './release-git.types.js';
+} from './release-git.types';
 
 /**
  * The hosted-release provider a resolved changelog config asks for, or `undefined` when it

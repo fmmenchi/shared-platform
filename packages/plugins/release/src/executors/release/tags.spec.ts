@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPackageTag } from './tags.js';
+import { isPackageTag } from './tags';
 
 describe('isPackageTag', () => {
   it('accepts a scoped published-package tag', () => {
