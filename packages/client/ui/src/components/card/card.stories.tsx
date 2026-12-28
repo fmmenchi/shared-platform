@@ -8,6 +8,7 @@ import { Button } from '../button/button.component.js';
 const meta: Meta<typeof Card> = {
   title: 'Components/Layout/Card',
   component: Card,
+  subcomponents: { CardTitle, CardCover, CardActions },
   argTypes: {
     children: {
       control: false,

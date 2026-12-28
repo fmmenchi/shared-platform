@@ -53,12 +53,12 @@ function ThemedDocsContainer(props: ComponentProps<typeof DocsContainer>) {
 
 const preview = definePreview({
   addons: [addonDocs(), addonA11y()],
+  initialGlobals: { theme: osDefaultTheme, locale: 'en' },
   globalTypes: {
     // Drives the design-token `data-theme` on the root; the tokens define a
     // `[data-theme='dark']` override.
     theme: {
       description: 'Design-token theme',
-      defaultValue: osDefaultTheme,
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',
@@ -73,7 +73,6 @@ const preview = definePreview({
     // `dir` from the locale (`ar` → rtl), so this one control exercises i18n.
     locale: {
       description: 'DS locale (copy + text direction)',
-      defaultValue: 'en',
       toolbar: {
         title: 'Locale',
         icon: 'globe',

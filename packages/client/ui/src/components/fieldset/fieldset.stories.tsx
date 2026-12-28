@@ -11,6 +11,12 @@ import { Input } from '../input/input.component.js';
 const meta: Meta<typeof Fieldset> = {
   title: 'Components/Inputs/Fieldset',
   component: Fieldset,
+  subcomponents: {
+    FieldsetLegend,
+    FieldsetContent,
+    FieldDescription,
+    FieldError,
+  },
   // The Props table is CURATED here (react-docgen can't derive it) — declare
   // every public prop with type summary, default and description.
   argTypes: {

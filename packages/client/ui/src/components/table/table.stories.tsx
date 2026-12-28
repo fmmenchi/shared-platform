@@ -41,6 +41,7 @@ const columns: Column<Person>[] = [
 const meta: Meta<typeof Table<Person>> = {
   title: 'Components/Data display/Table',
   component: Table,
+  subcomponents: { TableToolbar },
   // The Props table is CURATED here (react-docgen can't derive it).
   argTypes: {
     caption: {

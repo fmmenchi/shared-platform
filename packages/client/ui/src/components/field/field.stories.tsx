@@ -9,6 +9,7 @@ import { Badge } from '../badge/badge.component.js';
 const meta: Meta<typeof Field> = {
   title: 'Components/Inputs/Field',
   component: Field,
+  subcomponents: { FieldLabel, FieldDescription, FieldError },
   argTypes: {
     label: {
       control: 'text',
