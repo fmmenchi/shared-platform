@@ -181,6 +181,44 @@ describe('theme generator — a few colours', () => {
     expect(corners('acme-dark')).toEqual(corners('acme'));
   });
 
+  it('names the fonts asked for in both themes, and none otherwise', async () => {
+    await themeGenerator(tree, { ...simple, primary: '#635bff' });
+    expect(read('acme')).not.toContain('--fm-font-');
+
+    await themeGenerator(tree, {
+      ...simple,
+      primary: '#635bff',
+      font: 'Inter',
+      headingFont: 'Playfair Display',
+    });
+    for (const name of ['acme', 'acme-dark']) {
+      expect(read(name)).toMatch(/--fm-font-sans:\s*'Inter', ui-sans-serif/);
+      expect(read(name)).toMatch(
+        /--fm-font-heading:\s*'Playfair Display', var\(--fm-font-sans\);/,
+      );
+    }
+  });
+
+  it('REFUSES a font that is not one name, and writes nothing', async () => {
+    await expect(
+      themeGenerator(tree, {
+        ...simple,
+        primary: '#635bff',
+        font: 'Inter; } body {',
+      }),
+    ).rejects.toThrow('Not a font name');
+    expect(tree.exists('apps/web/src/themes/acme.css')).toBe(false);
+  });
+
+  it.each(['font', 'headingFont'])(
+    'REFUSES --%s beside --from, which carries its own',
+    async (option) => {
+      await expect(
+        themeGenerator(tree, { ...simple, [option]: 'Inter', from: 'a.json' }),
+      ).rejects.toThrow(`cannot be combined with --${option}`);
+    },
+  );
+
   it('REFUSES corners beside --from and --gui, which carry their own', async () => {
     for (const other of [{ from: 'a.json' }, { gui: true }]) {
       await expect(

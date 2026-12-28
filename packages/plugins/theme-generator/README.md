@@ -41,7 +41,7 @@ Then import the files with your styles and apply it:
 Writes `<projectRoot>/<directory>/<name>.css` and `<name>-dark.css`, then registers them in the
 project's `validate-themes` target. Say what you want in **one of three ways**:
 
-- **a few colours** — `--primary`, and any of the other six, with `--radius` for the corners. With none, it asks for one;
+- **a few colours** — `--primary`, and any of the other six, with `--radius` for the corners and `--font` for the text. With no colour, it asks for one;
 - **`--gui`** — the wizard: one colour on one page, or in its expert mode every base, the ramp's ends, and where each role points;
 - **`--from=<file>`** — a theme the wizard exported when run on its own. One file, one theme.
 
@@ -61,6 +61,8 @@ pnpm nx g @fmmenchi/nx-theme-generator:theme <name> --project=<project> [options
 | `--primary`                                                                 | `string`  | _(asked)_     | Your brand colour, any CSS colour. Enough for a whole theme.                                                            |
 | `--secondary`, `--accent`, `--negative`, `--success`, `--warning`, `--info` | `string`  | _(installed)_ | The other colours, each optional.                                                                                       |
 | `--radius`                                                                  | `string`  | `medium`      | How round the corners are, scaled from the installed tokens: `sharp` (none), `medium` (as they are) or `soft` (double). |
+| `--font`                                                                    | `string`  | _(installed)_ | The font for text, by name: `Inter`. Your app loads the file.                                                           |
+| `--headingFont`                                                             | `string`  | _(installed)_ | The font for headings, when it is not the text's.                                                                       |
 | `--gui`                                                                     | `boolean` | `false`       | Open the wizard and write the theme it hands back. Needs a terminal.                                                    |
 | `--from`                                                                    | `string`  | _(none)_      | Install a theme file the wizard exported.                                                                               |
 | `--scheme`                                                                  | `string`  | _(both)_      | `light` or `dark`: write only that one, as `<name>`. With `--from`, which scheme the file is (`light` by default).      |

@@ -15,7 +15,9 @@ function assertOptions(options: ThemeGeneratorSchema): void {
     );
   }
   const choices = Object.keys(pickedFrom(options));
-  if (options.radius) choices.push('radius');
+  for (const choice of ['radius', 'font', 'headingFont'] as const) {
+    if (options[choice]) choices.push(choice);
+  }
   if (options.from && choices.length > 0) {
     throw new Error(
       `--from already states the whole theme, so it cannot be combined with --${choices.join(', --')}.`,

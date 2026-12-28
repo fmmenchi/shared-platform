@@ -1,7 +1,9 @@
 import {
   declareTheme,
+  fontDeclarations,
   type Bases,
   type Declarations,
+  type Fonts,
   type Ramp,
 } from '@fmmenchi/theme';
 
@@ -74,10 +76,14 @@ export function buildThemeFile(
   bases: Bases,
   ramp: Ramp,
   tokensVersion: string,
+  fonts: Fonts = {},
 ): ThemeFile {
   return {
     tokensVersion,
-    declarations: declareTheme(declared, bases, ramp),
+    declarations: {
+      ...declareTheme(declared, bases, ramp),
+      ...fontDeclarations(declared, fonts),
+    },
     builder: { bases, ramp },
   };
 }

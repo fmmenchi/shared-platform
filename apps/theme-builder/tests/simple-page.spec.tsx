@@ -105,6 +105,32 @@ describe('the simple page', () => {
     expect(discardButton()).toBeNull();
   });
 
+  it('hands over the fonts by name, and says nothing of one left alone', () => {
+    const font = (scheme: 'light' | 'dark', which: string) =>
+      stores().built.themes?.[scheme].declarations[`--fm-font-${which}`];
+    expect(font('light', 'sans')).toBeUndefined();
+
+    fireEvent.change(screen.getByLabelText('Text font'), {
+      target: { value: 'Inter' },
+    });
+
+    for (const scheme of ['light', 'dark'] as const) {
+      expect(font(scheme, 'sans')).toMatch(/^'Inter', ui-sans-serif/);
+      expect(font(scheme, 'heading')).toBe('var(--fm-font-sans)');
+    }
+  });
+
+  it('hands over nothing while a font is not one name', () => {
+    fireEvent.change(screen.getByLabelText('Heading font'), {
+      target: { value: 'Inter, Arial' },
+    });
+
+    expect(
+      screen.getByText('Write one font name, such as Inter.'),
+    ).toBeTruthy();
+    expect(stores().built.themes).toBeNull();
+  });
+
   it('names what the expert mode changed, and discards only that', () => {
     pick('primary', '#ff5a5f');
     act(() => {

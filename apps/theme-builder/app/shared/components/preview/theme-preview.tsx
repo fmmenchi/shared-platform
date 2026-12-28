@@ -1,4 +1,10 @@
-import { generateTheme, RADIUS_TOKENS, type Theme } from '@fmmenchi/theme';
+import {
+  fontDeclarations,
+  generateTheme,
+  isFontName,
+  RADIUS_TOKENS,
+  type Theme,
+} from '@fmmenchi/theme';
 import { Alert } from '@fmmenchi/ui/alert';
 import { useMemo } from 'react';
 
@@ -6,6 +12,7 @@ import { Stack } from '../layout/stack';
 import { ROLE_GROUPS } from '../../logic/theme/role-groups';
 import { useBases } from '../../state/bases-store';
 import { useEditingScheme } from '../../logic/url/editing-scheme';
+import { useFonts } from '../../state/fonts-store';
 import { useRamp } from '../../state/ramp-store';
 import { useThemedDeclarations } from '../../state/role-overrides';
 import { Demo } from './demos/demos';
@@ -40,6 +47,7 @@ import { ThemeScope } from './theme-scope';
 export function ThemePreview() {
   const { bases, darkBases } = useBases();
   const { ramps } = useRamp();
+  const { fonts } = useFonts();
   const [scheme] = useEditingScheme();
   // THE RE-POINTED ones, so step three's choices show here as they are made.
   const declared = useThemedDeclarations(scheme);
@@ -65,6 +73,14 @@ export function ThemePreview() {
     ]),
   );
 
+  // A name half typed is the field's to refuse; the preview waits for a whole one.
+  const lettering = fontDeclarations(
+    declared,
+    Object.fromEntries(
+      Object.entries(fonts).filter(([, name]) => isFontName(name)),
+    ),
+  );
+
   return (
     // NO PADDING HERE, because the host already has an opinion about it: a page
     // insets its content and `SidePanel` insets itself. Two of them was two of them.
@@ -85,6 +101,9 @@ export function ThemePreview() {
         scheme={scheme}
         style={{
           ...corners,
+          ...lettering,
+          // The page's own is already settled above this, so the scope asks again.
+          fontFamily: 'var(--fm-font-sans)',
           display: 'grid',
           gap: 'var(--fm-space-stack-l)',
           padding: 'var(--fm-space-inset-l)',

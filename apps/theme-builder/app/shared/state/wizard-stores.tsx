@@ -9,6 +9,7 @@ import {
   type SerializedDeclarations,
 } from './declarations';
 import { FittedDeclarationsProvider } from './fitted-declarations';
+import { FontsProvider } from './fonts-store';
 import { RadiusProvider } from './radius-store';
 import { RampProvider } from './ramp-store';
 import { RoleOverridesProvider } from './role-overrides';
@@ -48,7 +49,9 @@ export function WizardStores({
         <RampProvider reference={ramps}>
           <FittedDeclarationsProvider>
             <RadiusProvider>
-              <RoleOverridesProvider>{children}</RoleOverridesProvider>
+              <FontsProvider>
+                <RoleOverridesProvider>{children}</RoleOverridesProvider>
+              </FontsProvider>
             </RadiusProvider>
           </FittedDeclarationsProvider>
         </RampProvider>

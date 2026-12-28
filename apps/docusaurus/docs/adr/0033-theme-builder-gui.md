@@ -120,6 +120,17 @@ double. `--radius` and the wizard ask it the same way.
 - **Pills stay pills, and a native checkbox stays the browser's.** They say what the control is.
 - **No free value**: four numbers can be set by hand in the file.
 
+### 9 · A theme names its fonts, and only the ones somebody chose
+
+`--font` and `--headingFont`, or two fields in the wizard, state `--fm-font-sans` and `--fm-font-heading`.
+
+- **A name, not a file.** The app loads the font. The installed stack stays behind it for when it has not.
+- **Nothing when nobody chose**, unlike the corners: an app often sets its own font at `:root`, and a theme
+  that restated the installed one would undo it.
+- **The page has to use it.** Components inherit the page's font, and only headings name the token. The
+  optional `baseline.css` sets it, and the generator says so. Measured on 296 stories: with it, all text follows.
+- **One name, checked as a name.** Whether the font exists is the app's to know.
+
 ## Alternatives considered
 
 - **A solver that searches for where each role points.** The role map is read from the reference: there
@@ -145,5 +156,3 @@ double. `--radius` and the wizard ask it the same way.
 
 1. Whether the preview's `@fmmenchi/ui` is tied to the person's by a peer range.
 2. Where the standalone wizard lives, and whether it also offers the CSS for download.
-3. Whether a theme carries the font's name. Body text inherits the page's, so a line in the theme is not
-   enough.

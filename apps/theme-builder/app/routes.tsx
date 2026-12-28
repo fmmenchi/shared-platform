@@ -40,7 +40,7 @@ export default [
     route('steps/colours', './routes/steps/colours/route.tsx'),
     route('steps/palette', './routes/steps/palette/route.tsx'),
     route('steps/roles', './routes/steps/roles/route.tsx'),
-    route('steps/shape', './routes/steps/shape/route.tsx'),
+    route('steps/style', './routes/steps/style/route.tsx'),
     route('steps/review', './routes/steps/review/route.tsx'),
   ]),
 ] satisfies RouteConfig;

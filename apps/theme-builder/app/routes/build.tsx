@@ -55,7 +55,7 @@ export default function Build() {
           preview is still steerable from there. */}
       <Cluster gap="m" justify="space-between">
         <Heading level={1}>Build a theme</Heading>
-        {current !== 'shape' && current !== 'review' && <EditingSchemeSwitch />}
+        {current !== 'style' && current !== 'review' && <EditingSchemeSwitch />}
       </Cluster>
 
       {/* `aria-label` rather than a `label` prop: the design system's stepper

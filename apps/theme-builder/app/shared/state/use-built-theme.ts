@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import type { ThemePair } from '../../host/theme-host';
 import { useBases } from './bases-store';
 import { useTokensVersion, type Scheme } from './declarations';
+import { useFonts } from './fonts-store';
 import { useRamp } from './ramp-store';
 import { useThemedDeclarations } from './role-overrides';
 import { buildThemeFile } from '../logic/theme/theme-file';
@@ -36,6 +37,7 @@ export function useBuiltTheme(): BuiltTheme {
   // THE RE-POINTED ones, or the export would quietly ignore step three.
   const light = useThemedDeclarations('light');
   const dark = useThemedDeclarations('dark');
+  const { fonts } = useFonts();
   const version = useTokensVersion();
 
   return useMemo(() => {
@@ -58,12 +60,12 @@ export function useBuiltTheme(): BuiltTheme {
         problems,
         error: null,
         themes: {
-          light: buildThemeFile(light, bases, ramps.light, version),
-          dark: buildThemeFile(dark, darkBases, ramps.dark, version),
+          light: buildThemeFile(light, bases, ramps.light, version, fonts),
+          dark: buildThemeFile(dark, darkBases, ramps.dark, version, fonts),
         },
       };
     } catch (error) {
       return { problems: [], error: (error as Error).message, themes: null };
     }
-  }, [light, dark, bases, darkBases, ramps, version]);
+  }, [light, dark, bases, darkBases, ramps, version, fonts]);
 }

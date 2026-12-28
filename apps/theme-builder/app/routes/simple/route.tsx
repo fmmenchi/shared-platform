@@ -1,5 +1,6 @@
 import { Heading } from '@fmmenchi/ui/heading';
 
+import { FontChoice } from '../../shared/components/choices/font-choice';
 import { RadiusChoice } from '../../shared/components/choices/radius-choice';
 import { HandOver } from '../../shared/components/hand-over/hand-over';
 import { VerdictAlert } from '../../shared/components/hand-over/verdict-alert';
@@ -11,8 +12,8 @@ import { ExpertChanges } from './components/expert-changes';
 import { RenderedColours } from './components/rendered-colours';
 
 /**
- * THE SIMPLE MODE — pick a colour and the corners, take a theme. The same stores and the same ending as
- * the expert steps, so it is `--primary` with a preview rather than a second generator.
+ * THE SIMPLE MODE — pick a colour, the corners and the fonts, take a theme. The same stores and the
+ * same ending as the expert steps, so it is `--primary` with a preview rather than a second generator.
  */
 export default function Simple() {
   const built = useBuiltTheme();
@@ -27,6 +28,7 @@ export default function Simple() {
       <ColourChoices />
       <RenderedColours />
       <RadiusChoice />
+      <FontChoice />
       <ExpertChanges />
       <VerdictAlert {...built} />
       <HandOver themes={built.themes} />

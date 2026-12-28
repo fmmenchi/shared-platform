@@ -51,7 +51,7 @@ theme. **Expert**, in the header, is the five steps below. Your choices carry ov
    them. Every declared pair shows its real sample and its measured contrast ratio beside the floor
    it has to clear.
 
-4. **Shape** — how round the corners are: sharp, medium or soft, once for both themes.
+4. **Style** — how round the corners are, and the fonts by name, once for both themes.
 
 5. **Review and export** — the validator's verdict on the whole theme, then either **Install**, when
    the generator opened it, or the download and the command that installs it:

@@ -27,7 +27,7 @@ export const STEPS: readonly Step[] = [
   { slug: 'colours', label: 'Colours' },
   { slug: 'palette', label: 'Palette' },
   { slug: 'roles', label: 'Semantic roles' },
-  { slug: 'shape', label: 'Shape' },
+  { slug: 'style', label: 'Style' },
   { slug: 'review', label: 'Review and export' },
 ];
 

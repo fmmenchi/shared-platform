@@ -15,6 +15,10 @@ export interface ThemeGeneratorSchema {
   info?: string;
   /** How round the corners are, scaled from the installed tokens. `medium` keeps them. */
   radius?: Radius;
+  /** The font for text, by name. The app loads the file. */
+  font?: string;
+  /** The font for headings, when it is not the text's. */
+  headingFont?: string;
   /** Open the wizard on the installed tokens, and wait for its theme. */
   gui?: boolean;
   /** A theme file to install. Its `declarations` are written as they are. */

@@ -6,7 +6,7 @@ import type { BuiltTheme } from '../../state/use-built-theme';
 export function VerdictAlert({ error, problems }: BuiltTheme) {
   if (error !== null) {
     return (
-      <Alert variant="error">These bases do not make a theme. {error}</Alert>
+      <Alert variant="error">There is no theme to take yet. {error}</Alert>
     );
   }
 
