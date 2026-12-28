@@ -1,6 +1,6 @@
 # ADR 0033 — The theme generator
 
-- **Status:** accepted (2026-12-28)
+- **Status:** accepted (2026-12-28), corners added the same day
 - **Date:** 2026-08-30, last revised 2026-12-28
 - **Deciders:** Fabio Menchicchi
 
@@ -104,6 +104,17 @@ In dark, on 756 colours for each of the four actions: none refused, the fill is 
 lightness 0.70, and below 0.50 it is lightened until it shows on the card.
 `apps/theme-builder/tests/simple-mode.spec.ts` holds them.
 
+### 8 · A theme carries its corners, and they are one choice
+
+Two brands with different colours and the same shape still looked like one product. So a theme also
+states the four `--fm-radius-*`, chosen as `sharp`, `medium` or `soft`: none, the installed values, or
+double. `--radius` and the wizard ask it the same way.
+
+- **A factor on the installed values**, so the engine holds no number and the proportions stay as drawn.
+- **One choice for light and dark.** Both files state it, so each is complete alone.
+- **Pills stay pills, and a native checkbox stays the browser's.** They say what the control is.
+- **No free value**: four numbers can be set by hand in the file.
+
 ## Alternatives considered
 
 - **A solver that searches for where each role points.** The role map is read from the reference: there
@@ -127,4 +138,5 @@ lightness 0.70, and below 0.50 it is lightened until it shows on the card.
 
 1. Whether the preview's `@fmmenchi/ui` is tied to the person's by a peer range.
 2. Where the standalone wizard lives, and whether it also offers the CSS for download.
-3. Whether a theme grows beyond colour: corner radius first, then the font's name.
+3. Whether a theme carries the font's name. Body text inherits the page's, so a line in the theme is not
+   enough.

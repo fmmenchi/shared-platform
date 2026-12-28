@@ -48,6 +48,11 @@
       "type": "string",
       "description": "Optional: the colour for informational messages."
     },
+    "radius": {
+      "type": "string",
+      "enum": ["sharp", "medium", "soft"],
+      "description": "How round the corners are, scaled from the installed tokens: none, as they are (the default), or double. Not with --gui or --from, which carry their own."
+    },
     "gui": {
       "type": "boolean",
       "description": "Open the wizard in a browser, on the tokens installed here, and write the theme it hands back. Needs a terminal; the command waits until you install or press Ctrl+C.",

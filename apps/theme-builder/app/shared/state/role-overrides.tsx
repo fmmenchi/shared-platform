@@ -1,4 +1,9 @@
-import { colorVar, type ColorRole, type Declarations } from '@fmmenchi/theme';
+import {
+  colorVar,
+  withRadius,
+  type ColorRole,
+  type Declarations,
+} from '@fmmenchi/theme';
 import {
   createContext,
   useCallback,
@@ -10,6 +15,7 @@ import {
 
 import type { Scheme } from './declarations';
 import { useStartingDeclarations } from './fitted-declarations';
+import { useRadius } from './radius-store';
 
 /**
  * RE-POINTING A ROLE — and the whole trick is that an override is not a new concept.
@@ -151,7 +157,7 @@ export function repoint(
 }
 
 /**
- * One scheme's declarations with this brand's re-pointings applied — which is what
+ * One scheme's declarations with this brand's re-pointings and corners — which is what
  * every step downstream should read instead of the raw ones.
  *
  * A new Map rather than a mutation, because the loader's declarations are shared by
@@ -161,5 +167,10 @@ export function useThemedDeclarations(scheme: Scheme = 'light'): Declarations {
   const starting = useStartingDeclarations(scheme);
   const { overrides } = useRoleOverrides(scheme);
 
-  return useMemo(() => repoint(starting, overrides), [starting, overrides]);
+  const { radius } = useRadius();
+
+  return useMemo(
+    () => withRadius(repoint(starting, overrides), radius),
+    [starting, overrides, radius],
+  );
 }

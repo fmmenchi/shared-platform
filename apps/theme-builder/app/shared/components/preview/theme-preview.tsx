@@ -1,4 +1,4 @@
-import { generateTheme, type Theme } from '@fmmenchi/theme';
+import { generateTheme, RADIUS_TOKENS, type Theme } from '@fmmenchi/theme';
 import { Alert } from '@fmmenchi/ui/alert';
 import { useMemo } from 'react';
 
@@ -58,6 +58,13 @@ export function ThemePreview() {
     }
   }, [scheme, declared, draft, ramps]);
 
+  const corners = Object.fromEntries(
+    RADIUS_TOKENS.map((token) => `--fm-radius-${token}`).map((name) => [
+      name,
+      declared.get(name),
+    ]),
+  );
+
   return (
     // NO PADDING HERE, because the host already has an opinion about it: a page
     // insets its content and `SidePanel` insets itself. Two of them was two of them.
@@ -77,6 +84,7 @@ export function ThemePreview() {
         theme={theme}
         scheme={scheme}
         style={{
+          ...corners,
           display: 'grid',
           gap: 'var(--fm-space-stack-l)',
           padding: 'var(--fm-space-inset-l)',

@@ -165,3 +165,5 @@ export type {
 export { declareTheme } from './utils/declare-theme.js';
 export { fitFills } from './utils/fit-fills.js';
 export { readRamp } from './utils/read-ramp.js';
+export { RADII, withRadius } from './utils/with-radius.js';
+export type { Radius } from './utils/with-radius.js';

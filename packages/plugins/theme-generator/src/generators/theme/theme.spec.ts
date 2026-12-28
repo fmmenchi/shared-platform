@@ -152,6 +152,43 @@ describe('theme generator — a few colours', () => {
     expect(tree.exists('apps/web/src/themes/acme.css')).toBe(false);
   });
 
+  it('writes the installed corners, and scales them when asked', async () => {
+    const corners = (name: string) =>
+      [...read(name).matchAll(/--fm-radius-(\w+): ([^;]+);/g)].map((m) => [
+        m[1],
+        m[2],
+      ]);
+
+    await themeGenerator(tree, { ...simple, primary: '#635bff' });
+    expect(corners('acme')).toEqual([
+      ['sm', '0.25rem'],
+      ['md', '0.375rem'],
+      ['lg', '0.5rem'],
+      ['xl', '0.75rem'],
+    ]);
+
+    await themeGenerator(tree, {
+      ...simple,
+      primary: '#635bff',
+      radius: 'soft',
+    });
+    expect(corners('acme')).toEqual([
+      ['sm', '0.5rem'],
+      ['md', '0.75rem'],
+      ['lg', '1rem'],
+      ['xl', '1.5rem'],
+    ]);
+    expect(corners('acme-dark')).toEqual(corners('acme'));
+  });
+
+  it('REFUSES corners beside --from and --gui, which carry their own', async () => {
+    for (const other of [{ from: 'a.json' }, { gui: true }]) {
+      await expect(
+        themeGenerator(tree, { ...simple, radius: 'soft', ...other }),
+      ).rejects.toThrow(/cannot be combined with --(radius|gui)/);
+    }
+  });
+
   it('REFUSES colours beside --from, which already states them all', async () => {
     await expect(
       themeGenerator(tree, { ...simple, primary: '#635bff', from: 'a.json' }),

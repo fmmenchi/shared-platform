@@ -1,3 +1,5 @@
+import type { Radius } from '@fmmenchi/theme';
+
 export interface ThemeGeneratorSchema {
   /** Theme name — becomes the `data-theme` attribute value. */
   name: string;
@@ -11,6 +13,8 @@ export interface ThemeGeneratorSchema {
   success?: string;
   warning?: string;
   info?: string;
+  /** How round the corners are, scaled from the installed tokens. `medium` keeps them. */
+  radius?: Radius;
   /** Open the wizard on the installed tokens, and wait for its theme. */
   gui?: boolean;
   /** A theme file to install. Its `declarations` are written as they are. */

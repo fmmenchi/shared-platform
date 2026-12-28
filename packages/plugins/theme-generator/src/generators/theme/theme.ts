@@ -14,15 +14,16 @@ function assertOptions(options: ThemeGeneratorSchema): void {
       `Invalid theme name "${options.name}" — use a lowercase data-theme value (a-z, 0-9, -).`,
     );
   }
-  const colours = Object.keys(pickedFrom(options));
-  if (options.from && colours.length > 0) {
+  const choices = Object.keys(pickedFrom(options));
+  if (options.radius) choices.push('radius');
+  if (options.from && choices.length > 0) {
     throw new Error(
-      `--from already states every colour, so it cannot be combined with --${colours.join(', --')}.`,
+      `--from already states the whole theme, so it cannot be combined with --${choices.join(', --')}.`,
     );
   }
-  if (options.gui && (options.from || colours.length > 0)) {
+  if (options.gui && (options.from || choices.length > 0)) {
     throw new Error(
-      `--gui asks for everything itself, so it cannot be combined with --${options.from ? 'from' : colours.join(', --')}.`,
+      `--gui asks for everything itself, so it cannot be combined with --${options.from ? 'from' : choices.join(', --')}.`,
     );
   }
 }

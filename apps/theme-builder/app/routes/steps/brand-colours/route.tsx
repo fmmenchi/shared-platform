@@ -14,6 +14,7 @@ import { DarkColourFields } from './components/dark-colour-fields';
 import { LightColourFields } from './components/light-colour-fields';
 import { SyncColoursToStore } from './logic/sync-colours-to-store';
 import { ShowLightOnError } from './logic/show-light-on-error';
+import { RadiusChoice } from '../../../shared/components/choices/radius-choice';
 import { Cluster } from '../../../shared/components/layout/cluster';
 import { Prose } from '../../../shared/components/layout/prose';
 import { Stack } from '../../../shared/components/layout/stack';
@@ -94,6 +95,10 @@ export default function BrandColours() {
         <SyncColoursToStore />
 
         {scheme === 'light' ? <LightColourFields /> : <DarkColourFields />}
+
+        {/* Not a field of this form: it goes straight to its store, and no set of
+            colours can make it wrong. */}
+        <RadiusChoice />
 
         <Separator />
 
