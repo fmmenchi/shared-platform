@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { cn } from '../../util/cn.js';
 import { mergeRefs } from '../../primitives/merge-refs.js';
 import { useMessages } from '../../i18n/provider.js';
@@ -54,6 +54,30 @@ function FormErrorSummary(props: FormErrorSummaryProps) {
     .map(([name, messages]) => [name, toMessages(messages)] as const)
     .filter(([, messages]) => messages.length > 0);
   const count = entries.length;
+
+  // IN THE ORDER OF THE FIELDS, which only the DOM knows: the errors arrive as an
+  // object, and the order of its keys is the library's business —
+  // `@hookform/resolvers` sorts them by the length of the name. Read after every
+  // commit, because fields move without the errors changing, and in a LAYOUT
+  // effect, so neither a reader nor the focus below meets the unsorted list.
+  const [fieldOrder, setFieldOrder] = useState<readonly string[]>([]);
+  useLayoutEffect(() => {
+    const named = el.current?.closest('form')?.querySelectorAll('[name]') ?? [];
+    const next = [
+      ...new Set(Array.from(named, (node) => node.getAttribute('name') ?? '')),
+    ].filter((name) => name in errors);
+    // Compared BEFORE setting, not in an updater: an update that changes nothing still
+    // re-renders, and with a library whose store answers every render (TanStack Form) that
+    // never ends.
+    if (next.join('\n') !== fieldOrder.join('\n')) setFieldOrder(next);
+  });
+  // An error no field carries (a form-level one) goes last: it has no place among
+  // them, and its entry leads nowhere.
+  const position = (name: string) => {
+    const index = fieldOrder.indexOf(name);
+    return index === -1 ? fieldOrder.length : index;
+  };
+  const ordered = [...entries].sort(([a], [b]) => position(a) - position(b));
 
   // Every failed submission counts the form's own `submit` event, in the
   // CAPTURE phase, so it is seen before the handler that will reject it — and
@@ -137,7 +161,7 @@ function FormErrorSummary(props: FormErrorSummaryProps) {
         {headingText}
       </h2>
       <ul className={styles.list}>
-        {entries.map(([name, messages]) =>
+        {ordered.map(([name, messages]) =>
           messages.map((message) => (
             <li key={`${name}-${message}`}>
               <a

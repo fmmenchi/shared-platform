@@ -15,7 +15,7 @@
     "@fmmenchi/tokens": "workspace:*",
     "@fmmenchi/ui": "workspace:*",
     "@fmmenchi/ui-form-ports": "workspace:*",
-    "@hookform/resolvers": "7.0.26",
+    "@hookform/resolvers": "^7.0.34",
     "@react-router/node": "^8.5.3",
     "isbot": "^5.2.8",
     "react": "^19.0.0",

@@ -174,6 +174,50 @@ describe('the form level of the adapter', () => {
     error.mockRestore();
   });
 
+  describe('the order of the entries', () => {
+    const formWith = (errorNames: string[], fields: string[]) => {
+      const errors = Object.fromEntries(errorNames.map((n) => [n, ['x']]));
+      const field: UseFormField = (name) => ({ control: { name } });
+      return (
+        <UiProvider
+          adapters={{
+            i18n: { locale: 'en' },
+            form: { field, errors: () => errors },
+          }}
+        >
+          <form>
+            <FormErrorSummary labelFor={(name) => name} />
+            {fields.map((name) => (
+              <FormInput key={name} name={name} label={name} />
+            ))}
+          </form>
+        </UiProvider>
+      );
+    };
+    const entries = () =>
+      screen.getAllByRole('listitem').map((n) => n.textContent?.split(':')[0]);
+
+    // Libraries sort their keys for reasons of their own: `@hookform/resolvers`
+    // does it by the LENGTH of the name.
+    it('is the order of the fields, whatever order the library reports', () => {
+      const fields = ['email', 'password', 'tos'];
+      render(formWith(['tos', 'email', 'password'], fields));
+      expect(entries()).toEqual(fields);
+    });
+
+    it('puts an error that belongs to no field after the ones that do', () => {
+      render(formWith(['root', 'password', 'email'], ['email', 'password']));
+      expect(entries()).toEqual(['email', 'password', 'root']);
+    });
+
+    it('follows the fields when they are reordered', () => {
+      const { rerender } = render(formWith(['a', 'b'], ['a', 'b']));
+      expect(entries()).toEqual(['a', 'b']);
+      rerender(formWith(['a', 'b'], ['b', 'a']));
+      expect(entries()).toEqual(['b', 'a']);
+    });
+  });
+
   describe('accessibility (axe)', () => {
     for (const { name, theme } of [
       { name: 'light', theme: undefined },
