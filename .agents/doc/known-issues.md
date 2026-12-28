@@ -11,7 +11,8 @@ it before upgrading a dependency or diagnosing an odd build/CI failure, and **ad
 - **`@babel/*`** — `@nx/js` hard-pins `@babel/core@7`, so Babel-8 presets break the Storybook build;
 - **`eslint`** — moves with `nx migrate`; on 10 the React and a11y plugins run through `eslint.react.mjs`, which React projects spread instead of Nx's preset;
 
-are blocked and **ignored in Dependabot** (`.github/dependabot.yml`). The ledger also tracks the
+are blocked. Dependabot ignores **every** version of what nx manages (`.github/dependabot.yml`):
+those move with `nx migrate`. The ledger also tracks the
 **Baseline exceptions in flight** (ADR-0010 — currently `@starting-style` approved for the Dialog,
 and the Popover API under a maintainer waiver): check it before using a Newly-available feature.
 Related: [[releases]].
