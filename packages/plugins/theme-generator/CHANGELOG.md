@@ -1,3 +1,13 @@
+## 0.0.29 (2026-12-28)
+
+### 🩹 Fixes
+
+- **nx-theme-generator:** require the tokens that have the mark roles ([a2ef2a67](https://github.com/fmmenchi/shared-platform/commit/a2ef2a67))
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.28 (2026-12-28)
 
 ### 🚀 Features
