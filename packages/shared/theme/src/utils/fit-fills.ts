@@ -89,6 +89,21 @@ function* rungs(
 }
 
 /**
+ * A link on each rung, nearest to the brand first, its hover one rung further from the
+ * page. A button's label sits on the brand and a link sits on the page, so the link is
+ * where a brand is read as text (ADR-0033 §7).
+ */
+function* links(nearest: Iterable<Candidate>, ramp: Ramp, dark: boolean) {
+  const rung = (step: number) => `var(--fm-palette-primary-${step})`;
+  for (const candidate of nearest) {
+    const at = ramp.findIndex(({ step }) => rung(step) === candidate[0]?.[1]);
+    const further = ramp[at + (dark ? -1 : 1)];
+    if (!further) continue;
+    yield [...candidate, ['link-hover', rung(further.step)]] as Candidate;
+  }
+}
+
+/**
  * The picked colour as a button, then ever further from it, its states moving away from
  * the text (ADR-0033 §7).
  *
@@ -260,6 +275,11 @@ export function fitFills(
 
   for (const family of MARK_FAMILIES) {
     if (picked.includes(family)) settleRung(family, `${family}-mark`);
+  }
+  if (picked.includes('primary')) {
+    const dark = (toOklch(parse(theme['background'] as string))?.l ?? 1) < 0.5;
+    const candidates = () => links(nearest('primary', 'link'), ramp, dark);
+    if (!settle(candidates(), true)) settle(candidates());
   }
   for (const [family, role] of ACTIONS) {
     if (!picked.includes(family)) continue;

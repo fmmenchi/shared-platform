@@ -100,7 +100,9 @@ the same brand read as two.
 6. **Dark follows the same rule.** The fill is the colour picked for light, not the lighter base dark derives
    for its marks and links. It owes 3:1 to the card as well, because a navy on a dark page has no hue to
    be seen by: `#1e3a8a` is lightened until it does.
-7. **There is no fallback.** A theme without the marks is refused like any incomplete one.
+7. **A link takes the rung closest to the brand** among those that read on every surface, and its hover the
+   next one. It used to take the button's fixed rung, at 8:1, where a coral came out burgundy.
+8. **There is no fallback.** A theme without the marks is refused like any incomplete one.
 
 Measured on 360 colours, changing only `primary` and validating the whole light theme: none refused, and
 the fill is the picked colour below lightness 0.60 and above 0.65. In between, neither white nor dark text

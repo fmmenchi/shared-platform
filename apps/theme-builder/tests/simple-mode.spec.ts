@@ -96,6 +96,20 @@ describe('the simple mode', () => {
     },
   );
 
+  // The rung the brand is closest to, among those that read on every surface.
+  it.each([
+    ['#ff5a5f', 600, 700],
+    ['#ffd400', 600, 700],
+    ['#1e3a8a', 700, 800],
+  ])('writes the links of %s on rung %i', (primary, link, hover) => {
+    const { light } = completeTheme(reference, { primary });
+    const rung = (step: number) => `var(--fm-palette-primary-${step})`;
+
+    expect(light.declarations['--fm-color-link']).toBe(rung(link));
+    expect(light.declarations['--fm-color-link-hover']).toBe(rung(hover));
+    expect(problems(light.declarations)).toEqual([]);
+  });
+
   it('leaves the dark marks and links lighter than the button', () => {
     const { dark } = completeTheme(reference, { primary: '#635bff' });
 
