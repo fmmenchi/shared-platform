@@ -24,7 +24,7 @@ import {
  *
  * `/` IS A REDIRECT INTO THE SEQUENCE, not a step. It used to be step one's own
  * route, which made `/` and any unknown URL the same thing to the stepper and gave
- * the sidebar's "Build" link the same target as "Brand colours" — two nav items on
+ * the sidebar's "Build" link the same target as "Colours" — two nav items on
  * one page, both claiming `aria-current`. Every step has a name in the URL now.
  *
  * The children are built by hand rather than from `STEPS`, and that is the one
@@ -37,9 +37,10 @@ export default [
   index('./routes/index.tsx'),
   route('simple', './routes/simple/route.tsx'),
   layout('./routes/build.tsx', [
-    route('steps/brand-colours', './routes/steps/brand-colours/route.tsx'),
+    route('steps/colours', './routes/steps/colours/route.tsx'),
     route('steps/palette', './routes/steps/palette/route.tsx'),
     route('steps/roles', './routes/steps/roles/route.tsx'),
+    route('steps/shape', './routes/steps/shape/route.tsx'),
     route('steps/review', './routes/steps/review/route.tsx'),
   ]),
 ] satisfies RouteConfig;

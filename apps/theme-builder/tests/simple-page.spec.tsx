@@ -157,7 +157,7 @@ describe('the mode', () => {
     );
     expect(seen).toEqual([
       '/simple?preview=1&scheme=dark',
-      '/steps/brand-colours?preview=1&scheme=dark',
+      '/steps/colours?preview=1&scheme=dark',
     ]);
   });
 });

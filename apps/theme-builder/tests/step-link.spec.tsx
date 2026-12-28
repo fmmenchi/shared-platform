@@ -41,26 +41,26 @@ describe('useStepLink', () => {
   }
 
   it('carries an open preview across a step change', () => {
-    expect(linkFrom('/steps/brand-colours?preview=1', 'palette')).toBe(
+    expect(linkFrom('/steps/colours?preview=1', 'palette')).toBe(
       '/steps/palette?preview=1',
     );
   });
 
   it('does not invent one when the rail is closed', () => {
-    expect(linkFrom('/steps/brand-colours', 'palette')).toBe('/steps/palette');
+    expect(linkFrom('/steps/colours', 'palette')).toBe('/steps/palette');
   });
 
   it('leaves a closed rail closed even with other query in play', () => {
     // `withPreview` keeps the rest of the query, and that must not be read as the
     // rail being open: `preview` is the only param today, and the day it is not,
     // an unrelated one must not drag the panel open.
-    expect(linkFrom('/steps/brand-colours?other=x', 'roles')).toBe(
+    expect(linkFrom('/steps/colours?other=x', 'roles')).toBe(
       '/steps/roles?other=x',
     );
   });
 
   it('throws on a slug that is not a step, as `stepPath` does', () => {
-    expect(() => linkFrom('/steps/brand-colours', 'nope')).toThrow(/nope/);
+    expect(() => linkFrom('/steps/colours', 'nope')).toThrow(/nope/);
   });
 });
 

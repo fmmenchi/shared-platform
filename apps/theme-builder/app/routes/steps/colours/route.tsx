@@ -14,7 +14,6 @@ import { DarkColourFields } from './components/dark-colour-fields';
 import { LightColourFields } from './components/light-colour-fields';
 import { SyncColoursToStore } from './logic/sync-colours-to-store';
 import { ShowLightOnError } from './logic/show-light-on-error';
-import { RadiusChoice } from '../../../shared/components/choices/radius-choice';
 import { Cluster } from '../../../shared/components/layout/cluster';
 import { Prose } from '../../../shared/components/layout/prose';
 import { Stack } from '../../../shared/components/layout/stack';
@@ -47,7 +46,7 @@ import { useStepLink } from '../../../shared/logic/url/use-step-link';
  * the set check above still decides whether you may LEAVE. See `sync-colours-to-store.tsx` for
  * why the objection to a live store was about the check that stayed.
  */
-export default function BrandColours() {
+export default function Colours() {
   const stepLink = useStepLink();
   const navigate = useNavigate();
   const { bases, darkBases } = useBases();
@@ -65,7 +64,7 @@ export default function BrandColours() {
 
   return (
     <Stack as="section">
-      <Heading level={2}>Brand colours</Heading>
+      <Heading level={2}>Colours</Heading>
 
       <Prose>
         Seven per theme, one per family. Each one becomes a whole ramp on the
@@ -95,10 +94,6 @@ export default function BrandColours() {
         <SyncColoursToStore />
 
         {scheme === 'light' ? <LightColourFields /> : <DarkColourFields />}
-
-        {/* Not a field of this form: it goes straight to its store, and no set of
-            colours can make it wrong. */}
-        <RadiusChoice />
 
         <Separator />
 

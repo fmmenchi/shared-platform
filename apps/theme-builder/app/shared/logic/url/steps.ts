@@ -16,8 +16,7 @@ export interface Step {
   /**
    * The path segment under `/steps`. A short handle rather than the label
    * kebab-cased: `review-and-export` reads worse in a URL than `review` and says
-   * nothing more. `brand-colours` is the exception because `colours` alone does not
-   * say WHOSE.
+   * nothing more.
    */
   readonly slug: string;
   /** What the stepper shows, and what the page is titled. */
@@ -25,9 +24,10 @@ export interface Step {
 }
 
 export const STEPS: readonly Step[] = [
-  { slug: 'brand-colours', label: 'Brand colours' },
+  { slug: 'colours', label: 'Colours' },
   { slug: 'palette', label: 'Palette' },
   { slug: 'roles', label: 'Semantic roles' },
+  { slug: 'shape', label: 'Shape' },
   { slug: 'review', label: 'Review and export' },
 ];
 
@@ -37,7 +37,7 @@ export const FIRST_STEP = STEPS[0] as Step;
 export const STEPS_PREFIX = 'steps';
 
 /**
- * Where a step lives — `/steps/<slug>`, for all four.
+ * Where a step lives — `/steps/<slug>`, for all of them.
  *
  * THE FIRST STEP USED TO BE THE INDEX, at `/` rather than a path of its own, and the
  * argument was that a person landing on the app is already on step one so a redirect

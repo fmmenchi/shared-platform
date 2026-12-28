@@ -22,19 +22,20 @@ pnpm nx build @fmmenchi/theme-builder      # static: build/client, no server
 ## Two modes, one theme
 
 **Simple** (`/simple`, where `/` goes) asks for one to three colours on one page. **Expert** is the
-four steps below. Both read the same stores and end in the same `shared/components/hand-over/`, so
+five steps below. Both read the same stores and end in the same `shared/components/hand-over/`, so
 changing mode loses nothing and simple gives what the generator's `--primary` gives
 (`tests/fitted-declarations.spec.tsx`). What expert changed and simple does not show is named there,
 with a button that discards it: a theme never holds something its page kept quiet about.
 
-## The four steps, and what each owns
+## The five steps, and what each owns
 
-| step                            | owns                                                                          |
-| :------------------------------ | :---------------------------------------------------------------------------- |
-| 1 `routes/steps/brand-colours/` | the fourteen bases — light and dark, one at a time — light validated as a SET |
-| 2 `routes/steps/palette/`       | the ramp's ends and the palette they produce, per theme                       |
-| 3 `routes/steps/roles/`         | every role re-pointable, per theme, with each declared pair measured          |
-| 4 `routes/steps/review/`        | the validator's verdict, and the download                                     |
+| step                      | owns                                                                          |
+| :------------------------ | :---------------------------------------------------------------------------- |
+| 1 `routes/steps/colours/` | the fourteen bases — light and dark, one at a time — light validated as a SET |
+| 2 `routes/steps/palette/` | the ramp's ends and the palette they produce, per theme                       |
+| 3 `routes/steps/roles/`   | every role re-pointable, per theme, with each declared pair measured          |
+| 4 `routes/steps/shape/`   | the corners, one choice for both themes                                       |
+| 5 `routes/steps/review/`  | the validator's verdict, and the download                                     |
 
 ## Where things are
 
@@ -175,13 +176,13 @@ reads it there — steps one, two and three, and the preview rail.
   tabs and was making step three render 168 comboboxes to show 90. A radio group has no such
   obligation. Measured: that page went from 385KB to 215KB.
 - **THE CONTROL APPEARS TWICE and that is not a second answer** — on the step and in the rail, both
-  over the URL. The rail keeps one because step four has none of its own and the rail must still be
+  over the URL. The rail keeps one because review has none of its own and the rail must still be
   steerable from there. Its `name` comes from `useId`: radios sharing a `name` are ONE group to the
   browser, so a fixed name would have the two pairs uncheck each other.
 - **The rail no longer previews a theme you are not editing.** It could, and nobody used it; a
   comparison is a feature (two themes side by side), not a fourth answer to one question.
 
-**THE CHROME SAYS WHAT IT DOES.** The sidebar holds the four STEPS and nothing else, and is not
+**THE CHROME SAYS WHAT IT DOES.** The sidebar holds the STEPS and nothing else, and is not
 there in the simple mode; the header holds what is not a step: the mode (`mode-nav.tsx`, links),
 the theme switcher (`theme-switcher.tsx`, an icon `Button`) and the preview toggle.
 
