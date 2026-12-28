@@ -1,3 +1,18 @@
+## 0.7.27 (2026-12-28)
+
+### 🚀 Features
+
+- **tokens:** give states their own colour, apart from the button's ([3971d508](https://github.com/fmmenchi/shared-platform/commit/3971d508))
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/tokens to 0.0.46
+- Updated @fmmenchi/theme to 0.0.10
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.7.26 (2026-12-28)
 
 ### 🩹 Fixes

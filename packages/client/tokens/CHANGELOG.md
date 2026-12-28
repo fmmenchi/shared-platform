@@ -1,3 +1,18 @@
+## 0.0.46 (2026-12-28)
+
+### 🚀 Features
+
+- **tokens:** keep the brand's colour on buttons in the dark theme ([91cd6df2](https://github.com/fmmenchi/shared-platform/commit/91cd6df2))
+- **tokens:** give states their own colour, apart from the button's ([3971d508](https://github.com/fmmenchi/shared-platform/commit/3971d508))
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/theme to 0.0.10
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.45 (2026-12-27)
 
 ### 🧱 Updated Dependencies

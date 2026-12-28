@@ -1,3 +1,19 @@
+## 0.0.10 (2026-12-28)
+
+### 🚀 Features
+
+- **tokens:** keep the brand's colour on buttons in the dark theme ([91cd6df2](https://github.com/fmmenchi/shared-platform/commit/91cd6df2))
+- **nx-theme-generator:** put the picked colour on buttons, light ones included ([7dd52172](https://github.com/fmmenchi/shared-platform/commit/7dd52172))
+- **tokens:** give states their own colour, apart from the button's ([3971d508](https://github.com/fmmenchi/shared-platform/commit/3971d508))
+
+### 🩹 Fixes
+
+- **theme:** keep a generated colour inside the screen's gamut ([2de276b8](https://github.com/fmmenchi/shared-platform/commit/2de276b8))
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.9 (2026-12-27)
 
 ### 🚀 Features
