@@ -54,6 +54,7 @@ Decided on paper, awaiting review — not yet in force.
 | [0028](./0028-combobox.md)                             | Combobox: the first control we draw ourselves, and its cost              |
 | [0036](./0036-transactional-email-is-its-own-layer.md) | Transactional email is its own layer, not a notify transport             |
 | [0037](./0037-shared-lint-and-format-configs.md)       | Lint and format policy is shared; project architecture is not (proposed) |
+| [0038](./0038-the-release-is-an-nx-plugin.md)          | The release is an Nx plugin, and releases what changed (proposed)        |
 
 ## Superseded
 
