@@ -352,8 +352,8 @@ describe('APCA (advisory + floor)', () => {
    * It used to compute |Lc| here, which meant the pipeline enforced a floor the
    * public verdict did not — so a theme could pass a builder calling
    * `validateTheme()` and fail this file. One implementation, asked in one
-   * place; the policy is unchanged (hard floor |Lc| 45, the 60 body-text
-   * guideline advisory).
+   * place; the policy is a hard floor of |Lc| 45 for any theme, and the 60
+   * body-text guideline for the ones shipped here.
    */
   for (const [name, vars] of [
     ['light', light],
@@ -365,11 +365,9 @@ describe('APCA (advisory + floor)', () => {
         .filter((v) => v.kind === 'apca')
         .map((v) => v.message);
 
-      const advisories = adviseContrast(theme).map((a) => a.message);
-      if (advisories.length > 0) {
-        console.warn(`APCA advisory (${name}):\n  ${advisories.join('\n  ')}`);
-      }
       expect(failures, failures.join('\n')).toEqual([]);
+      // A brand may sit under the guideline; the themes shipped here may not.
+      expect(adviseContrast(theme).map((a) => a.message)).toEqual([]);
     });
   }
 });

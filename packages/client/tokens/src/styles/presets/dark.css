@@ -472,7 +472,7 @@
   --fm-color-primary-subtle-foreground: var(--fm-palette-primary-100);
   --fm-color-primary-disabled: var(--fm-palette-primary-1100);
   --fm-color-primary-disabled-foreground: var(--fm-palette-primary-1300);
-  --fm-color-primary-mark: var(--fm-palette-primary-500);
+  --fm-color-primary-mark: var(--fm-palette-primary-400);
   --fm-color-primary-mark-foreground: var(--fm-palette-neutral-760);
 
   --fm-color-secondary: oklch(
@@ -489,7 +489,7 @@
   --fm-color-secondary-subtle-foreground: var(--fm-palette-secondary-100);
   --fm-color-secondary-disabled: var(--fm-palette-secondary-1100);
   --fm-color-secondary-disabled-foreground: var(--fm-palette-secondary-1300);
-  --fm-color-secondary-mark: var(--fm-palette-secondary-500);
+  --fm-color-secondary-mark: var(--fm-palette-secondary-400);
   --fm-color-secondary-mark-foreground: var(--fm-palette-neutral-760);
 
   --fm-color-accent: oklch(
@@ -506,7 +506,7 @@
   --fm-color-accent-subtle-foreground: var(--fm-palette-accent-100);
   --fm-color-accent-disabled: var(--fm-palette-accent-1100);
   --fm-color-accent-disabled-foreground: var(--fm-palette-accent-1300);
-  --fm-color-accent-mark: var(--fm-palette-accent-500);
+  --fm-color-accent-mark: var(--fm-palette-accent-400);
   --fm-color-accent-mark-foreground: var(--fm-palette-neutral-760);
 
   --fm-color-destructive: oklch(
@@ -531,29 +531,29 @@
   --fm-color-success-subtle-foreground: var(--fm-palette-success-100);
   --fm-color-success-border: var(--fm-palette-success-500);
 
-  --fm-color-warning: var(--fm-palette-warning-500);
+  --fm-color-warning: var(--fm-palette-warning-400);
   --fm-color-warning-foreground: var(--fm-palette-neutral-760);
   --fm-color-warning-subtle: var(--fm-palette-warning-1400);
   --fm-color-warning-subtle-foreground: var(--fm-palette-warning-100);
-  --fm-color-warning-border: var(--fm-palette-warning-500);
+  --fm-color-warning-border: var(--fm-palette-warning-400);
 
-  --fm-color-info: var(--fm-palette-info-500);
+  --fm-color-info: var(--fm-palette-info-400);
   --fm-color-info-foreground: var(--fm-palette-neutral-760);
   --fm-color-info-subtle: var(--fm-palette-info-1400);
   --fm-color-info-subtle-foreground: var(--fm-palette-info-100);
-  --fm-color-info-border: var(--fm-palette-info-500);
+  --fm-color-info-border: var(--fm-palette-info-400);
 
-  --fm-color-error: var(--fm-palette-negative-500);
+  --fm-color-error: var(--fm-palette-negative-400);
   --fm-color-error-foreground: var(--fm-palette-neutral-760);
   --fm-color-error-subtle: var(--fm-palette-negative-1400);
   --fm-color-error-subtle-foreground: var(--fm-palette-negative-100);
-  --fm-color-error-border: var(--fm-palette-negative-500);
+  --fm-color-error-border: var(--fm-palette-negative-400);
 
-  --fm-color-neutral: var(--fm-palette-neutral-260);
+  --fm-color-neutral: var(--fm-palette-neutral-200);
   --fm-color-neutral-foreground: var(--fm-palette-neutral-760);
   --fm-color-neutral-subtle: var(--fm-palette-neutral-690);
   --fm-color-neutral-subtle-foreground: var(--fm-palette-neutral-180);
-  --fm-color-neutral-border: var(--fm-palette-neutral-260);
+  --fm-color-neutral-border: var(--fm-palette-neutral-200);
 
   --fm-color-disabled: var(--fm-palette-neutral-690);
   --fm-color-disabled-foreground: var(--fm-palette-neutral-400);
@@ -566,7 +566,7 @@
   --fm-color-popover: var(--fm-palette-neutral-740);
   --fm-color-popover-foreground: var(--fm-palette-neutral-50);
   --fm-color-muted: var(--fm-palette-neutral-690);
-  --fm-color-muted-foreground: var(--fm-palette-neutral-260);
+  --fm-color-muted-foreground: var(--fm-palette-neutral-200);
   --fm-color-border: var(--fm-palette-neutral-660);
   --fm-color-ring: var(--fm-palette-primary-500);
   /* AN ALIAS, and it was a hand-written copy of `neutral-900` — `oklch(10% 0.02
@@ -576,8 +576,8 @@
      and not the other, and the theme builder could offer a rung for one and not
      the other (84 selects in light, 83 in dark — which is how this was found). */
   --fm-color-scrim: oklch(from var(--fm-palette-neutral-900) l c h / 0.94);
-  --fm-color-link: var(--fm-palette-primary-500);
-  --fm-color-link-hover: var(--fm-palette-primary-400);
+  --fm-color-link: var(--fm-palette-primary-400);
+  --fm-color-link-hover: var(--fm-palette-primary-300);
   --fm-color-selection: var(--fm-palette-primary-1200);
   --fm-color-selection-foreground: var(--fm-palette-neutral-35);
   --fm-color-tooltip: var(--fm-palette-neutral-50);
@@ -590,7 +590,7 @@
   --fm-color-input-active: var(--fm-palette-neutral-620);
   --fm-color-input-invalid: var(--fm-palette-negative-600);
   --fm-color-input-disabled: var(--fm-palette-neutral-740);
-  --fm-color-input-placeholder: var(--fm-palette-neutral-260);
+  --fm-color-input-placeholder: var(--fm-palette-neutral-200);
   --fm-color-input-border: var(--fm-palette-neutral-440);
 
   /* Elevation is THEME-DEPENDENT: the light shadows (4-12% black) vanish on a
