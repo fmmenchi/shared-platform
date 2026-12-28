@@ -54,9 +54,14 @@
     outline-offset: var(--fm-border-width-default);
   }
 
-  a.currentPage {
-    background: var(--fm-color-secondary);
-    color: var(--fm-color-secondary-foreground);
+  /* The MARK, not the `secondary` button it used to borrow: which page this is is a
+     state, and a light brand's button colour would not show on the page (ADR-0033 §7).
+     `[aria-current]` puts it over the hover of a ghost button and of a link, which
+     left this text on a pale fill. */
+  a.currentPage[aria-current],
+  button.currentPage[aria-current] {
+    background: var(--fm-color-secondary-mark);
+    color: var(--fm-color-secondary-mark-foreground);
   }
 
   /* NOT COLOUR ALONE, and not only for the criterion's sake: a heavier number

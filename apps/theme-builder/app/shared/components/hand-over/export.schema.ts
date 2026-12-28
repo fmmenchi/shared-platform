@@ -14,7 +14,7 @@ import { z } from 'zod';
  *
  * It is not politeness, either. The name lands inside `[data-theme='…']`, a CSS
  * attribute selector — so a capital letter or a space does not error, it writes a
- * stylesheet that silently matches nothing and applies not one of its 84 roles. A
+ * stylesheet that silently matches nothing and applies not one of its 90 roles. A
  * validation whose absence produces a working file that does nothing is worth having.
  *
  * THE SCHEME IS THE OTHER, and it is not cosmetic: `color-scheme` is what the

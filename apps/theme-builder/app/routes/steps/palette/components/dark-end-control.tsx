@@ -37,7 +37,7 @@ export function DarkEndControl({
   // produce a theme the contract refuses is disabled with the reason — the control
   // cannot hand a person a theme that fails on step four, and it does not guess.
   //
-  // Not cheap: three themes per panel, eighty-four roles each, every palette
+  // Not cheap: three themes per panel, ninety roles each, every palette
   // bisected into sRGB. Paid once per change of bases rather than once per click.
   const options = useMemo(
     () =>

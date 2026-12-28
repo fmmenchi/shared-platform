@@ -173,7 +173,7 @@ function Pagination({
                 </a>
               ) : (
                 <Button
-                  variant={item.page === clamped ? 'secondary' : 'ghost'}
+                  variant="ghost"
                   size="sm"
                   className={cn(
                     styles.page,

@@ -116,6 +116,8 @@ const SLOT_ORDER: readonly string[] = [
   '-subtle',
   '-subtle-foreground',
   '-border',
+  '-mark',
+  '-mark-foreground',
   '-disabled',
   '-disabled-foreground',
 ];
@@ -128,6 +130,8 @@ const SLOT_LABELS: Record<string, string> = {
   '-subtle': 'subtle',
   '-subtle-foreground': 'on subtle',
   '-border': 'border',
+  '-mark': 'mark',
+  '-mark-foreground': 'on mark',
   '-disabled': 'disabled',
   '-disabled-foreground': 'on disabled',
 };

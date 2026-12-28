@@ -9,10 +9,8 @@ import { validateRoles } from '@fmmenchi/theme';
 import { validateStates } from '@fmmenchi/theme';
 
 /**
- * Polarity is MEASURED from the background, not declared, so the same delta is
- * right in one theme and wrong in the other. The dark half had no test: every
- * broken fixture in `styles.test.ts` starts from the light theme, so `darkens` was
- * never false when a violation was due.
+ * Which way the states move is the fill's to choose (ADR-0033 §7), but both have to
+ * move the same way. The shipped themes both darken, so the other way is made here.
  */
 
 const styles = join(dirname(fileURLToPath(import.meta.url)), 'styles');
@@ -22,23 +20,24 @@ const light = toTheme(parseTheme(read('vars.css')));
 const dark = toTheme(parseTheme(read('vars.css'), read('presets/dark.css')));
 
 describe('validateStates', () => {
-  /**
-   * Polarity is MEASURED from the background, not declared, so the same delta is
-   * right in one theme and wrong in the other. This is the half that had no test:
-   * a dark theme whose hover DARKENS is going the wrong way.
-   */
-  it('catches a state ramping the wrong way for a DARK theme', () => {
-    const broken = { ...dark, 'primary-hover': dark['primary-active'] ?? '' };
-    const darker = { ...broken, 'primary-hover': 'oklch(30% 0.13 256)' };
+  it('catches hover and active moving opposite ways', () => {
+    const apart = { ...dark, 'primary-hover': 'oklch(70% 0.13 256)' };
 
-    const messages = validateStates(validateRoles(darker).parsable).map(
+    const messages = validateStates(validateRoles(apart).parsable).map(
       (v) => v.message,
     );
-    expect(messages.join('\n')).toMatch(/wrong way for a dark theme/);
+    expect(messages.join('\n')).toMatch(
+      /"primary-active" moves away from "primary" the other way/,
+    );
   });
 
-  it('accepts the same direction in the theme it belongs to', () => {
-    // The shipped dark preset lightens, and is allowed; the light one darkens.
+  it('accepts either direction when both states share it', () => {
+    const lightens = {
+      ...dark,
+      'primary-hover': 'oklch(70% 0.13 256)',
+      'primary-active': 'oklch(75% 0.13 256)',
+    };
+    expect(validateStates(validateRoles(lightens).parsable)).toEqual([]);
     expect(validateStates(validateRoles(dark).parsable)).toEqual([]);
     expect(validateStates(validateRoles(light).parsable)).toEqual([]);
   });

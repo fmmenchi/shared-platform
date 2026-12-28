@@ -59,7 +59,7 @@
   /* THE SELECTED SEGMENT. Read from `:checked`, so it cannot disagree with the
      value the form submits — which a class written from React state could. */
   .item:has(:checked) {
-    @apply bg-primary text-primary-foreground;
+    @apply bg-primary-mark text-primary-mark-foreground;
   }
 
   /* The ring goes on the label because the input is not where the eye is. The

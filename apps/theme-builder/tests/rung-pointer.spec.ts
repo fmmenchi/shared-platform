@@ -2,6 +2,7 @@ import { COLOR_ROLES, colorVar } from '@fmmenchi/theme';
 import { describe, expect, it } from 'vitest';
 
 import {
+  drawnFromBase,
   readPointer,
   writePointer,
   type RungPointer,
@@ -16,6 +17,8 @@ describe('a role’s pointer', () => {
         const flat = (declared.get(colorVar(role)) as string)
           .replace(/\s+/g, ' ')
           .trim();
+        // A dark action is drawn from its base, and the menu names that instead.
+        if (drawnFromBase(flat)) continue;
         const pointer = readPointer(flat);
 
         expect(pointer, `${role}: ${flat}`).toBeDefined();
@@ -28,5 +31,18 @@ describe('a role’s pointer', () => {
 
   it('leaves a colour stated outright alone', () => {
     expect(readPointer('#ff0000')).toBeUndefined();
+  });
+
+  it('names a colour drawn from a base, which no rung is', () => {
+    expect(drawnFromBase('var(--fm-palette-primary-base)')).toBe(
+      'your primary',
+    );
+    expect(
+      drawnFromBase(
+        'oklch(from var(--fm-palette-accent-base) calc(l + 0.03) c h)',
+      ),
+    ).toBe('from your accent');
+    expect(drawnFromBase('var(--fm-palette-primary-700)')).toBeUndefined();
+    expect(drawnFromBase('#ff0000')).toBeUndefined();
   });
 });

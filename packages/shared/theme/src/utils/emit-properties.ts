@@ -39,6 +39,8 @@ import {
   ACTION_FAMILIES,
   ACTION_SUFFIXES,
   INPUT_ROLES,
+  MARK_FAMILIES,
+  MARK_SUFFIXES,
   NEUTRAL_ROLES,
   RADIUS_TOKENS,
   STATUS_FAMILIES,
@@ -69,6 +71,11 @@ export const REGISTERED_SECTIONS: readonly RegisteredSection[] = [
     title: `Action families (${ACTION_FAMILIES.join(' · ')})`,
     syntax: '<color>',
     vars: colorVars(family(ACTION_FAMILIES, ACTION_SUFFIXES)),
+  },
+  {
+    title: `Marks (${MARK_FAMILIES.join(' · ')})`,
+    syntax: '<color>',
+    vars: colorVars(family(MARK_FAMILIES, MARK_SUFFIXES)),
   },
   {
     title: `Status roles (${STATUS_FAMILIES.join(' · ')})`,

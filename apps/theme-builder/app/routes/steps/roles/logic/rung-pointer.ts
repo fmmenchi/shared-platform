@@ -24,6 +24,18 @@ export function readPointer(declaration: string): RungPointer | undefined {
     : undefined;
 }
 
+/**
+ * A name for a colour drawn from a BASE rather than a rung: the base itself, or a colour
+ * written off it, as a dark theme writes the picked one. `undefined` for anything else.
+ */
+export function drawnFromBase(declaration: string): string | undefined {
+  const family = /--fm-palette-([a-z]+)-base\b/.exec(declaration)?.[1];
+  if (family === undefined) return undefined;
+  return declaration === `var(--fm-palette-${family}-base)`
+    ? `your ${family}`
+    : `from your ${family}`;
+}
+
 export function writePointer({ token, alpha }: RungPointer): string {
   return alpha === undefined
     ? `var(${token})`

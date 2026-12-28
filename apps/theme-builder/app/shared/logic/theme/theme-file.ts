@@ -18,7 +18,7 @@ import {
  * the same bytes would be two renderings of one decision, and the theme a person
  * downloaded could then differ from the theme installed in their repo.
  *
- * DECLARATIONS AT EVERY LAYER, NOT THE 84 FINISHED COLOURS, which is the generator's
+ * DECLARATIONS AT EVERY LAYER, NOT THE 90 FINISHED COLOURS, which is the generator's
  * documented contract and the reason a consumer's theme behaves like ours rather
  * than merely looking like it. A file carrying only the resolved roles is a
  * photograph: same pixels, nothing left to recompute. Three layers ship:
@@ -44,7 +44,7 @@ import {
  * `[data-theme]` block that overrides only the bases is inert: the rungs already
  * settled at `:root`. Measured, and recorded in `theme-scope.tsx`. The stated greys
  * (ADR-0032) are copied verbatim from the design system's own declarations, because
- * no brand supplies them and 34 of the 84 roles point at them.
+ * no brand supplies them and 37 of the 90 roles point at them.
  */
 
 /** What `--from` reads. Everything else in the file is ignored by the generator. */

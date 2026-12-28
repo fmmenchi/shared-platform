@@ -241,7 +241,7 @@
     }
 
     .select option:checked {
-      @apply bg-primary text-primary-foreground;
+      @apply bg-primary-mark text-primary-mark-foreground;
     }
 
     /* The engine puts its checkmark BEFORE the label, which indents every row
@@ -265,7 +265,7 @@
      Firefox emulation. */
   @media (forced-colors: active) {
     /* The list we draw only exists in the `base-select` branch, and there the
-       selected row is carried by `bg-primary` — a token, so forced colors drop
+       selected row is carried by `bg-primary-mark` — a token, so forced colors drop
        it. `Highlight` is the OS's own word for the same thing. */
     .select option:checked {
       background-color: Highlight;

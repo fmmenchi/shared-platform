@@ -13,6 +13,8 @@ type Palette = ReturnType<typeof generatePalette>;
 export interface RoleVerdict {
   /** Every role's colour, or nothing when these bases do not make a theme. */
   readonly theme: Readonly<Record<string, string>>;
+  /** The same before anybody re-pointed a role, for the way back in the menu. */
+  readonly startingTheme: Readonly<Record<string, string>>;
   /**
    * EVERY RUNG'S COLOUR, so the menu can show them and not just name them.
    *
@@ -34,6 +36,7 @@ export interface RoleVerdict {
 /** What one theme measures, computed with the functions CI runs. */
 export function useRoleVerdict(
   declared: Declarations,
+  starting: Declarations,
   bases: Bases,
   ramp: Ramp,
 ): RoleVerdict {
@@ -43,6 +46,8 @@ export function useRoleVerdict(
       const violations = validateTheme(theme);
       return {
         theme,
+        startingTheme:
+          starting === declared ? theme : generateTheme(starting, bases, ramp),
         palette: generatePalette(bases, ramp),
         failing: new Set(
           violations.flatMap(({ pair }) => (pair ? [pair.join(' × ')] : [])),
@@ -52,7 +57,13 @@ export function useRoleVerdict(
     } catch {
       // A hole the earlier steps report in detail. The groups still render, because
       // this is where a person would fix it.
-      return { theme: {}, palette: {}, failing: new Set(), violations: 0 };
+      return {
+        theme: {},
+        startingTheme: {},
+        palette: {},
+        failing: new Set(),
+        violations: 0,
+      };
     }
-  }, [declared, bases, ramp]);
+  }, [declared, starting, bases, ramp]);
 }

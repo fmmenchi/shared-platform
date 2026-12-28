@@ -28,6 +28,17 @@ export const ACTION_SUFFIXES = [
   '-disabled-foreground',
 ] as const;
 
+/**
+ * The families that also paint a STATE: selected, on, current, how far (ADR-0033 §7).
+ *
+ * Apart from the fill because the two owe different things. A button carries its label;
+ * a checked box is told from the page by its colour alone. One role for both meant a
+ * brand's yellow could not be a button, since it cannot be a mark.
+ */
+export const MARK_FAMILIES = ['primary', 'secondary', 'accent'] as const;
+
+export const MARK_SUFFIXES = ['-mark', '-mark-foreground'] as const;
+
 // `error` is a status/feedback family (Alerts, inline errors), DISTINCT from the
 // `destructive` action family (destructive buttons): same red hue, but status
 // treatment (subtle + border, no hover/active). Keeping them separate mirrors
@@ -87,6 +98,9 @@ export const INPUT_ROLES = [
 export const COLOR_ROLES: readonly ColorRole[] = [
   ...ACTION_FAMILIES.flatMap((f) =>
     ACTION_SUFFIXES.map((s) => `${f}${s}` as ColorRole),
+  ),
+  ...MARK_FAMILIES.flatMap((f) =>
+    MARK_SUFFIXES.map((s) => `${f}${s}` as ColorRole),
   ),
   ...STATUS_FAMILIES.flatMap((f) =>
     STATUS_SUFFIXES.map((s) => `${f}${s}` as ColorRole),
@@ -246,11 +260,15 @@ export const PALETTE_FAMILIES = [
 type ActionFamily = (typeof ACTION_FAMILIES)[number];
 type ActionSuffix = (typeof ACTION_SUFFIXES)[number];
 
+type MarkFamily = (typeof MARK_FAMILIES)[number];
+type MarkSuffix = (typeof MARK_SUFFIXES)[number];
+
 type StatusFamily = (typeof STATUS_FAMILIES)[number];
 type StatusSuffix = (typeof STATUS_SUFFIXES)[number];
 
 export type ColorRole =
   | `${ActionFamily}${ActionSuffix}`
+  | `${MarkFamily}${MarkSuffix}`
   | `${StatusFamily}${StatusSuffix}`
   | (typeof NEUTRAL_ROLES)[number]
   | (typeof SURFACE_ROLES)[number]

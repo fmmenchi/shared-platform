@@ -363,3 +363,47 @@ describe('usePagination', () => {
     expect(read()).toMatchObject({ page: 1, pageCount: 1 });
   });
 });
+
+describe('the current page', () => {
+  it.each([
+    ['a button', undefined],
+    ['a link', (page: number) => `#p${page}`],
+  ])(
+    'keeps the mark’s colours under the pointer, as %s',
+    async (_, getHref) => {
+      // A light brand's secondary FILL would not show on the page (ADR-0033 §7).
+      render(
+        <div
+          style={
+            {
+              '--fm-color-secondary': 'rgb(1, 2, 3)',
+              '--fm-color-secondary-mark': 'rgb(4, 5, 6)',
+              '--fm-color-secondary-mark-foreground': 'rgb(7, 8, 9)',
+            } as React.CSSProperties
+          }
+        >
+          {getHref ? (
+            <Pagination page={1} pageCount={5} getHref={getHref} />
+          ) : (
+            <Pagination page={1} pageCount={5} onPageChange={vi.fn()} />
+          )}
+        </div>,
+      );
+      const current = document.querySelector(
+        '[aria-current="page"]',
+      ) as Element;
+      const painted = {
+        backgroundColor: 'rgb(4, 5, 6)',
+        color: 'rgb(7, 8, 9)',
+      };
+
+      await waitFor(() =>
+        expect(getComputedStyle(current)).toMatchObject(painted),
+      );
+      await browser.hover(current);
+      // Settled: the ghost button's hover fades in over a transition.
+      await Promise.all(current.getAnimations().map((a) => a.finished));
+      expect(getComputedStyle(current)).toMatchObject(painted);
+    },
+  );
+});

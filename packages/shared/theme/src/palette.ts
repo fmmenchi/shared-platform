@@ -194,7 +194,9 @@ export function generatePalette(bases: Bases, ramp: Ramp): Palette {
 
     const { c, h } = toOklch(parsed);
     // A grey has no hue, and none is needed: its rungs are achromatic anyway.
-    const hue = h === undefined || Number.isNaN(h) ? 0 : h;
+    // Rounded BEFORE the chroma is fitted: the gamut boundary moves with the hue, so one
+    // fitted first can be outside at the hue that is emitted.
+    const hue = h === undefined || Number.isNaN(h) ? 0 : round(h, 2);
 
     const rungs: Record<number, string> = {};
     for (const rung of ramp) {
@@ -204,11 +206,12 @@ export function generatePalette(bases: Bases, ramp: Ramp): Palette {
         rung.chroma === undefined
           ? c * rung.chromaFactor
           : Math.min(rung.chroma, c);
+      const lightness = round(rung.lightness, 4);
       rungs[rung.step] = formatCss({
         mode: 'oklch',
-        l: round(rung.lightness, 4),
-        c: floorTo(fitChroma(rung.lightness, wanted, hue), 4),
-        h: round(hue, 2),
+        l: lightness,
+        c: floorTo(fitChroma(lightness, wanted, hue), 4),
+        h: hue,
       });
     }
     palette[family] = rungs;
@@ -260,7 +263,8 @@ export function deriveDarkBases(bases: Bases, lightness = 0.75): Bases {
     }
 
     const { l, c, h } = toOklch(parsed);
-    const hue = h === undefined || Number.isNaN(h) ? 0 : h;
+    const hue = h === undefined || Number.isNaN(h) ? 0 : round(h, 2);
+    const target = round(lightness, 4);
 
     // The share the light base takes of its OWN ceiling, carried to the new
     // lightness. `fitChroma` is the same gamut fit the rungs use, so a base and the
@@ -270,14 +274,11 @@ export function deriveDarkBases(bases: Bases, lightness = 0.75): Bases {
 
     derived[family] = formatCss({
       mode: 'oklch',
-      l: round(lightness, 4),
+      l: target,
       // Fitted again after scaling, because the share is a ratio and a ratio of a
       // boundary value can land a hair outside it.
-      c: floorTo(
-        fitChroma(lightness, share * ceilingChroma(lightness, hue), hue),
-        4,
-      ),
-      h: round(hue, 2),
+      c: floorTo(fitChroma(target, share * ceilingChroma(target, hue), hue), 4),
+      h: hue,
     });
   }
 
@@ -290,7 +291,7 @@ export function deriveDarkBases(bases: Bases, lightness = 0.75): Bases {
  * The other way to get one, and the reason it exists is `neutral`. The greys are
  * stated rather than derived (ADR-0032) — no single base can span 1.00 to 0.05 and
  * still resolve the pale end — so `PALETTE_FAMILIES` is the seven CHROMATIC
- * families and `generatePalette` cannot produce the eighth. Yet 34 of the 84 roles
+ * families and `generatePalette` cannot produce the eighth. Yet 37 of the 90 roles
  * point at it: every surface, every input, the greys.
  *
  * So a complete palette is two halves, and a caller says so:

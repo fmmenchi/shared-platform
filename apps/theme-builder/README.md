@@ -47,7 +47,7 @@ theme. **Expert**, in the header, is the four steps below. Your choices carry ov
    survive brands it has never seen; your seven colours usually allow more, and this is where you
    find out.
 
-3. **Semantic roles** — all 84, each re-pointable at any rung, grouped the way the contract groups
+3. **Semantic roles** — all 90, each re-pointable at any rung, grouped the way the contract groups
    them. Every declared pair shows its real sample and its measured contrast ratio beside the floor
    it has to clear.
 
@@ -68,7 +68,7 @@ Declarations at **every layer**, which is what keeps a rebrand seven numbers:
 | every **rung**      | relative colour off its base — change the base, the rung follows |
 | every **role**      | `var(--fm-palette-…)`, so re-pointing one afterwards still works |
 
-A file carrying only the 84 finished colours would be a photograph of a theme: same pixels, nothing
+A file carrying only the 90 finished colours would be a photograph of a theme: same pixels, nothing
 left to recompute.
 
 ## Both themes

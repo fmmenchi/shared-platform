@@ -10,7 +10,7 @@ Colour is built in **three levels**, and they are the order of this page:
 
 1. **Bases** — one colour per hue. Seven numbers.
 2. **The palette** — a ramp derived from each base, `100…900`.
-3. **Roles** — the 84 semantic tokens, each pointing at a step.
+3. **Roles** — the 90 semantic tokens, each pointing at a step.
 
 A component only ever touches level 3. It asks for
 `--fm-color-primary-subtle-foreground` — "the ink that goes on the soft primary
@@ -109,6 +109,12 @@ pointer arrives and a finger lands.
 | `secondary`   | The alternative, deliberately quieter. Brand hue, almost no chroma. | Cancel, back, "not now". Anything that sits beside a `primary`.            |
 | `accent`      | Emphasis that is **not** an invitation to act.                      | The bar on the active nav item, a category badge, a highlighted cell.      |
 | `destructive` | The action that takes something away.                               | Delete, revoke, remove. Never for "an error happened" — that is a message. |
+
+**Marks.** `primary`, `secondary` and `accent` also have a `-mark`: the colour of a
+state rather than of an action. Selected, on, current, how far. A button carries its
+label, so its fill may be any colour the brand picks, yellow included. A checked box
+or the current page is told from the page by its colour alone, so its mark owes 3:1.
+A component that shows a state uses the mark, never the fill.
 
 **Statuses.** Things you read. They carry `border` instead of hover/active,
 because an outline is how a region announces itself when nothing will be pressed.

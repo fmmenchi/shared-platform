@@ -7,13 +7,14 @@ import {
 } from '@fmmenchi/theme';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
+import { darkBasesOf } from '../logic/theme/bases';
 import { useBases } from './bases-store';
 import { useDeclarations, type Scheme } from './declarations';
 import { useRamp } from './ramp-store';
 
 /**
- * WHERE THE ROLES START FOR THIS BRAND: the design system's own map, with the fills of
- * the colours somebody CHANGED moved to the legal rungs closest to them.
+ * WHERE THE ROLES START FOR THIS BRAND: the design system's own map, with the fills
+ * and marks of the colours somebody CHANGED moved to the closest legal ones.
  *
  * Without it a coral came out burgundy here and coral from `--primary` (ADR-0033 §2),
  * so the same colour gave two themes. `fitFills` is the engine's, and the generator
@@ -26,14 +27,16 @@ export function fitToBrand(
   bases: Bases,
   reference: Bases,
   ramp: Ramp,
+  /** What was picked, where the theme derives its own bases from it: dark. */
+  colours: Bases = bases,
 ): Declarations {
   const changed = PALETTE_FAMILIES.filter(
-    (family) => bases[family] !== reference[family],
+    (family) => colours[family] !== reference[family],
   );
   if (changed.length === 0) return declared;
 
   try {
-    return fitFills(declared, bases, ramp, changed);
+    return fitFills(declared, bases, ramp, changed, colours);
   } catch {
     // These bases make no theme at all. Every step reports that where it can be
     // fixed; a throw here would take down the page it is fixed on.
@@ -41,11 +44,27 @@ export function fitToBrand(
   }
 }
 
-const FittedContext = createContext<Declarations | null>(null);
+/**
+ * The colours a dark theme's buttons are painted with: the light ones, unless somebody
+ * typed a dark one, which is then what they asked for.
+ */
+export function darkColours(bases: Bases, darkBases: Bases): Bases {
+  const derived = darkBasesOf(bases);
+  return Object.fromEntries(
+    PALETTE_FAMILIES.map((family) => [
+      family,
+      darkBases[family] === derived[family] ? bases[family] : darkBases[family],
+    ]),
+  ) as Bases;
+}
+
+const FittedContext = createContext<Readonly<
+  Record<Scheme, Declarations>
+> | null>(null);
 
 /**
- * COMPUTED ONCE, ABOVE EVERY READER. It tries a handful of rungs per changed colour and
- * validates each: 3 ms for one colour and 21 ms for all seven, measured, on every edit.
+ * COMPUTED ONCE, ABOVE EVERY READER. It tries the closest candidates per changed colour and
+ * validates each, on every edit: 4 to 13 ms for one colour, measured.
  */
 export function FittedDeclarationsProvider({
   children,
@@ -53,32 +72,39 @@ export function FittedDeclarationsProvider({
   readonly children: ReactNode;
 }) {
   const declared = useDeclarations('light');
-  const { bases, reference } = useBases();
-  const ramp = useRamp().ramps.light;
+  const declaredDark = useDeclarations('dark');
+  const { bases, darkBases, reference } = useBases();
+  const { ramps } = useRamp();
 
-  const fitted = useMemo(
-    () => fitToBrand(declared, bases, reference, ramp),
-    [declared, bases, reference, ramp],
+  const light = useMemo(
+    () => fitToBrand(declared, bases, reference, ramps.light),
+    [declared, bases, reference, ramps.light],
   );
+  const dark = useMemo(
+    () =>
+      fitToBrand(
+        declaredDark,
+        darkBases,
+        reference,
+        ramps.dark,
+        darkColours(bases, darkBases),
+      ),
+    [declaredDark, darkBases, reference, ramps.dark, bases],
+  );
+  const fitted = useMemo(() => ({ light, dark }), [light, dark]);
 
   return (
     <FittedContext.Provider value={fitted}>{children}</FittedContext.Provider>
   );
 }
 
-/**
- * One scheme's declarations before any re-pointing by hand.
- *
- * DARK IS THE STYLESHEET'S OWN: a dark theme derives a base for its own lightness, so
- * the reference's rung already is that base.
- */
+/** One scheme's declarations before any re-pointing by hand. */
 export function useStartingDeclarations(scheme: Scheme): Declarations {
-  const dark = useDeclarations('dark');
-  const light = useContext(FittedContext);
-  if (light === null) {
+  const fitted = useContext(FittedContext);
+  if (fitted === null) {
     throw new Error(
       'useStartingDeclarations must be used inside a FittedDeclarationsProvider.',
     );
   }
-  return scheme === 'dark' ? dark : light;
+  return fitted[scheme];
 }

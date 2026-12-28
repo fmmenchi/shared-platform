@@ -167,8 +167,8 @@ should be written as though it had happened.
   differently per browser and falsifies contrast math — clamp chroma at constant lightness and
   verify the FORMATTED string (rounding can push a boundary value back out).
 - **Contrast policy:** hard gate = WCAG AA + an APCA floor (|Lc| ≥ 45) on text pairs; |Lc| < 60
-  (body-text guideline) is logged as advisory, not failed. Dark hover/active are GRADED from the
-  fill (+5/+10 lightness pp, chroma ×0.94/×0.88) — never let a state ramp clamp to white.
+  (body-text guideline) is logged as advisory, not failed. Hover/active move AWAY from the
+  text on the fill, in both themes (ADR-0033 §7) — never let a state ramp clamp to white.
 - **The contract ships in TWO shapes of the same names, and neither is a port.** CSS custom
   properties are the universal surface — every styling library on the web reads `var(--fm-*)`, so
   there is nothing to adapt and nothing to inject. `tokenVars` (`@fmmenchi/theme`, re-exported here) is the same names as

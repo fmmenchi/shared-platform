@@ -27,6 +27,8 @@
 export {
   ACTION_FAMILIES,
   ACTION_SUFFIXES,
+  MARK_FAMILIES,
+  MARK_SUFFIXES,
   STATUS_FAMILIES,
   STATUS_SUFFIXES,
   NEUTRAL_ROLES,
@@ -67,7 +69,7 @@ export type {
  * `generateTheme` TAKES EVERYTHING: the stylesheet's declarations, the brand's seven
  * bases, and the ramp. It used to take an assembled palette and an alias map, which
  * left four steps to the caller and got misused on its first day — the wizard
- * omitted the stated greys, and since 34 of the 84 roles point at them the function
+ * omitted the stated greys, and since 37 of the 90 roles point at them the function
  * threw for every possible input. Nothing outside needs to hold the alias concept
  * now, so `toPlacements`, `Placement` and `Placements` are gone from this surface;
  * the reader is `utils/read-aliases.ts`, and the alias as something a PERSON edits

@@ -211,7 +211,7 @@
   }
 
   .option[aria-selected='true'] {
-    @apply bg-primary text-primary-foreground;
+    @apply bg-primary-mark text-primary-mark-foreground;
   }
 
   /* Not an option and not selectable: it is what the list says when the query

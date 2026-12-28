@@ -45,8 +45,10 @@ project's `validate-themes` target. Say what you want in **one of three ways**:
 - **`--gui`** — the wizard: one colour on one page, or in its expert mode every base, the ramp's ends, and where each role points;
 - **`--from=<file>`** — a theme the wizard exported when run on its own. One file, one theme.
 
-**You may not get exactly the colour you gave.** The contrast contract refuses some — a light yellow
-cannot be a button on a white page — so the generator uses the closest one allowed and prints both.
+**You may not get exactly the colour you gave.** On a few mid-tones neither
+white nor dark text is readable, so the generator uses the closest one allowed and prints both. A light
+brand keeps its colour on buttons, and gets a darker one for checkboxes, tabs and other marks. In the dark
+theme the buttons keep it too, and a dark brand is lightened until they show on the page.
 
 ```bash
 pnpm nx g @fmmenchi/nx-theme-generator:theme <name> --project=<project> [options]

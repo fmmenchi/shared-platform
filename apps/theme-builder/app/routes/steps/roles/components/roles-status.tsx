@@ -31,7 +31,7 @@ export function RolesStatus({
         <span style={{ color: 'var(--fm-color-muted-foreground)' }}>
           {count === 0
             ? fitted
-              ? 'The fills are on the closest rungs to your colours that the contract allows; every other role is on the design system’s default.'
+              ? 'Your colours are on the buttons, or the closest the contract allows, and their marks on the closest rung that shows on the page. Every other role is on the design system’s default.'
               : 'Every role is on the design system’s default rung.'
             : `${count} role${count === 1 ? '' : 's'} re-pointed.`}
         </span>

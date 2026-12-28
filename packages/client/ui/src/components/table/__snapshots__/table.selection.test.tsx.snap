@@ -18,7 +18,7 @@ exports[`a selectable table > matches its markup 1`] = `
         >
           <input
             aria-label="Select all rows"
-            class="_checkbox_z9lnp_4"
+            class="_checkbox_16twe_4"
             type="checkbox"
           />
         </th>
@@ -42,7 +42,7 @@ exports[`a selectable table > matches its markup 1`] = `
         >
           <input
             aria-label="Select Zurigo"
-            class="_checkbox_z9lnp_4"
+            class="_checkbox_16twe_4"
             type="checkbox"
           />
         </td>
@@ -63,7 +63,7 @@ exports[`a selectable table > matches its markup 1`] = `
         >
           <input
             aria-label="Select Àosta"
-            class="_checkbox_z9lnp_4"
+            class="_checkbox_16twe_4"
             type="checkbox"
           />
         </td>
@@ -84,7 +84,7 @@ exports[`a selectable table > matches its markup 1`] = `
         >
           <input
             aria-label="Select Milano"
-            class="_checkbox_z9lnp_4"
+            class="_checkbox_16twe_4"
             type="checkbox"
           />
         </td>

@@ -59,9 +59,9 @@ function complete(
   const theme = generateTheme(declared, bases, ramp);
   return {
     declarations: declareTheme(declared, bases, ramp),
-    fills: FILLS.flatMap(([family, [role]]) => {
+    fills: FILLS.flatMap(([family, role]) => {
       const colour = picked[family];
-      if (colour === undefined || role === undefined) return [];
+      if (colour === undefined) return [];
       const rendered = formatHex(theme[role]) ?? theme[role];
       return [{ family, role, picked: colour, rendered }];
     }),
@@ -87,8 +87,17 @@ export function completeTheme(
     ...Object.fromEntries(families.map((family) => [family, derived[family]])),
   } as Bases;
 
+  const darkRamp = readRamp(reference.dark);
+  const fittedDark = fitFills(
+    reference.dark,
+    darkBases,
+    darkRamp,
+    families,
+    bases,
+  );
+
   return {
     light: complete(fitted, bases, ramp, picked),
-    dark: complete(reference.dark, darkBases, readRamp(reference.dark), picked),
+    dark: complete(fittedDark, darkBases, darkRamp, picked),
   };
 }

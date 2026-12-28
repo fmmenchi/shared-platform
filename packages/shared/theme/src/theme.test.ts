@@ -114,7 +114,7 @@ describe('generateTheme', () => {
 
   it('takes the GREYS from the declarations, because no brand supplies them', () => {
     // THE DEFECT THE OLD SIGNATURE MADE EASY. `generateTheme(palette, aliases)` left
-    // assembling the palette to the caller, and 34 of the 84 roles point at
+    // assembling the palette to the caller, and 37 of the 90 roles point at
     // `neutral` — which `generatePalette` cannot produce, since the greys are STATED
     // (ADR-0032). The wizard duly omitted that half and the function threw for every
     // possible set of bases, the shipped ones included. Taking the declarations

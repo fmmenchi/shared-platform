@@ -17,7 +17,7 @@
   .radio {
     /* The checked mark, and the only colour we own. The UA derives the contrasting
        inner dot from it, and repaints both with system colours in forced colors. */
-    accent-color: var(--fm-color-primary);
+    accent-color: var(--fm-color-primary-mark);
 
     /* 18px: bigger than the ~13px UA default, which is small for a pointer
        target. The row around it — a <label> wrapping control + text — is what

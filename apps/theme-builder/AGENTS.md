@@ -172,7 +172,7 @@ reads it there — steps one, two and three, and the preview rail.
 - **REPLACE, NOT PUSH.** Looking at the other theme is not somewhere you went, and a history stacked
   with it would make Back mean "the other theme" instead of "the previous step".
 - **ONE PANEL RENDERS, NOT BOTH.** `TabPanel` stays mounted and goes `hidden`, which is right for
-  tabs and was making step three render 168 comboboxes to show 84. A radio group has no such
+  tabs and was making step three render 168 comboboxes to show 90. A radio group has no such
   obligation. Measured: that page went from 385KB to 215KB.
 - **THE CONTROL APPEARS TWICE and that is not a second answer** — on the step and in the rail, both
   over the URL. The rail keeps one because step four has none of its own and the rail must still be
@@ -239,7 +239,7 @@ reachable at any time).
 - **Step 3's overrides ARE declarations.** `useThemedDeclarations()` merges them into the map, so
   every later step sees what the person actually has. Anything downstream that reads
   `useDeclarations()` instead is quietly ignoring step three.
-- **The export writes DECLARATIONS AT EVERY LAYER, not the 84 finished colours.** Bases, then rungs
+- **The export writes DECLARATIONS AT EVERY LAYER, not the 90 finished colours.** Bases, then rungs
   as relative colour off their base, then roles as `var(--fm-palette-…)`. A file carrying only the
   resolved roles is a photograph: same pixels, nothing left to recompute. The rung layer was
   literals once, and that made a wizard-built theme WORSE than the design system's own — change a

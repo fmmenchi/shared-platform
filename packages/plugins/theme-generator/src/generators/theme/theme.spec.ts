@@ -22,7 +22,7 @@ const contractRoles = [
   ...readFileSync(varsPath, 'utf8').matchAll(/--fm-color-[a-z0-9-]+/g),
 ].map((m) => m[0]);
 
-/** The 84 roles a written stylesheet declares. */
+/** The 90 roles a written stylesheet declares. */
 const rolesIn = (css: string) =>
   [...css.matchAll(/--fm-color-[a-z0-9-]+(?=:)/g)].map((m) => m[0]);
 
@@ -55,9 +55,8 @@ describe('theme generator — a few colours', () => {
     }
   });
 
-  it('paints the closest colour the contract allows, not a fixed rung', async () => {
-    // At the reference's 700 this violet came out #3e2db8. The 500 is legal and is,
-    // to the eye, the colour that was asked for.
+  it('paints the picked colour itself where the contract allows it', async () => {
+    // At the reference's 700 this violet came out #3e2db8.
     await themeGenerator(tree, { ...simple, primary: '#635bff' });
 
     const declared = parseCssVars(read('acme'));
@@ -65,17 +64,29 @@ describe('theme generator — a few colours', () => {
       declared.get('--fm-color-primary') as string,
       declared,
     );
-    expect(formatHex(fill)).toBe('#635cff');
+    expect(formatHex(fill)).toBe('#635bff');
+  });
+
+  it('gives a light brand its colour on actions, and a dark mark on states', async () => {
+    await themeGenerator(tree, { ...simple, primary: '#40e0d0' });
+
+    const declared = parseCssVars(read('acme'));
+    const hex = (role: string) =>
+      formatHex(resolveCssVar(declared.get(`--fm-color-${role}`)!, declared));
+    expect(hex('primary')).toBe('#40e0d0');
+    expect(hex('primary-foreground')).toBe(hex('foreground'));
+    expect(hex('primary-mark')).toBe('#00736a');
+    expect(hex('primary-mark-foreground')).toBe('#ffffff');
   });
 
   it('SAYS what each colour became', async () => {
     const info = vi.spyOn(logger, 'info').mockImplementation(() => undefined);
-    await themeGenerator(tree, { ...simple, primary: '#ffd400' });
+    await themeGenerator(tree, { ...simple, primary: '#808080' });
 
     const said = info.mock.calls.flat().join('\n');
     info.mockRestore();
-    expect(said).toContain('light primary: #ffd400 → #776100');
-    expect(said).toContain('dark  primary: #ffd400 →');
+    expect(said).toContain('light primary: #808080 → #747474');
+    expect(said).toContain('dark  primary: #808080 →');
   });
 
   it('takes the colours nobody picked from the installed reference', async () => {

@@ -17,13 +17,29 @@
 /* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0011) so a
    consumer's unlayered css overrides them without a specificity war. */
 @layer fmmenchi {
-  /* ON is a filled chip: `secondary` is the action family whose foreground,
-     hover, active and disabled roles are all contracted, so the state survives
-     re-theming instead of being a tint that happens to work in one preset. */
+  /* ON is a filled chip in `secondary`'s MARK, not its fill: pressed is a state, told
+     from the page by its colour alone, and a light brand's fill would not be
+     (ADR-0033 §7). A mark has no hover role, so pointer feedback mixes in the page's
+     ink. That is always the opposite of the mark's text, so contrast only grows. */
   .toggle[aria-pressed='true'] {
-    @apply bg-secondary text-secondary-foreground;
-    @apply hover:bg-secondary-hover active:bg-secondary-active;
+    @apply bg-secondary-mark text-secondary-mark-foreground;
     @apply disabled:bg-secondary-disabled disabled:text-secondary-disabled-foreground;
+  }
+
+  .toggle[aria-pressed='true']:hover:not(:disabled) {
+    background-color: color-mix(
+      in oklab,
+      var(--fm-color-secondary-mark),
+      var(--fm-color-foreground) 20%
+    );
+  }
+
+  .toggle[aria-pressed='true']:active:not(:disabled) {
+    background-color: color-mix(
+      in oklab,
+      var(--fm-color-secondary-mark),
+      var(--fm-color-foreground) 40%
+    );
   }
 
   /* Windows High Contrast replaces every token fill with a system colour, so

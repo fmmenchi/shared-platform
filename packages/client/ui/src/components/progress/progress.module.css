@@ -45,7 +45,7 @@
 
   /* stylelint-disable-next-line selector-pseudo-element-no-unknown -- vendor pseudo: the fill in Blink/WebKit */
   .progress::-webkit-progress-value {
-    background-color: var(--fm-color-primary);
+    background-color: var(--fm-color-primary-mark);
     border-radius: inherit;
     /* The fill MOVES when the value changes, and by surface size: a bar is a
        small panel, so `s`. Ease by direction — a value arriving decelerates. */
@@ -54,7 +54,7 @@
 
   /* stylelint-disable-next-line selector-pseudo-element-no-unknown -- vendor pseudo: the fill in Gecko */
   .progress::-moz-progress-bar {
-    background-color: var(--fm-color-primary);
+    background-color: var(--fm-color-primary-mark);
     border-radius: inherit;
   }
 
@@ -72,7 +72,7 @@
     background-image: linear-gradient(
       90deg,
       transparent 0%,
-      var(--fm-color-primary) 50%,
+      var(--fm-color-primary-mark) 50%,
       transparent 100%
     );
     background-size: 40% 100%;

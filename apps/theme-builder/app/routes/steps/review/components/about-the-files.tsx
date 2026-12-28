@@ -18,7 +18,7 @@ export function AboutTheFiles() {
       <Prose>
         Each file carries <strong>declarations at every layer</strong> — the
         bases, every rung the ramp places under them, and every role still
-        pointing at a rung — rather than the 84 finished colours. A file of
+        pointing at a rung — rather than the 90 finished colours. A file of
         finished colours is a photograph of a theme: the same pixels, with
         nothing left to recompute when somebody changes one base or re-points
         one role.

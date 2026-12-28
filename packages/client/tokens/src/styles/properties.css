@@ -191,6 +191,38 @@
   initial-value: oklch(0 0 0);
 }
 
+/* --- Marks (primary · secondary · accent) --- */
+@property --fm-color-primary-mark {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0 0 0);
+}
+@property --fm-color-primary-mark-foreground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0 0 0);
+}
+@property --fm-color-secondary-mark {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0 0 0);
+}
+@property --fm-color-secondary-mark-foreground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0 0 0);
+}
+@property --fm-color-accent-mark {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0 0 0);
+}
+@property --fm-color-accent-mark-foreground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0 0 0);
+}
+
 /* --- Status roles (success · warning · info · error) --- */
 @property --fm-color-success {
   syntax: '<color>';

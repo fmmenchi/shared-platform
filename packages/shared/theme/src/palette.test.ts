@@ -1,7 +1,7 @@
 import { converter, displayable, parse as parseColor } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import { generatePalette } from './palette.js';
+import { deriveDarkBases, generatePalette } from './palette.js';
 import type { Bases, Ramp } from './palette.js';
 import { PALETTE_FAMILIES } from './tokens.types.js';
 
@@ -109,4 +109,32 @@ describe('generatePalette', () => {
       generatePalette({ ...BASES, primary: 'not-a-colour' }, RAMP),
     ).toThrow(/base for "primary" is not a colour/);
   });
+});
+
+describe('the emitted colour', () => {
+  // The hue is rounded on the way out, and the gamut boundary moves with it: a chroma
+  // fitted at the unrounded hue can sit outside at the rounded one. `#3ecf8e` did, and
+  // the generator refused to write a theme for it.
+  it.each(['#3ecf8e', '#3aa85b', '#cb3bff', '#fc8e00', '#00cc95'])(
+    'stays inside sRGB for %s, in every rung and in the dark base',
+    (colour) => {
+      const bases = Object.fromEntries(
+        PALETTE_FAMILIES.map((family) => [family, colour]),
+      ) as Bases;
+      const ramp = Array.from({ length: 19 }, (_, index) => ({
+        step: (index + 1) * 50,
+        lightness: 0.94 - index * 0.04,
+        chromaFactor: 1,
+      }));
+
+      const dark = deriveDarkBases(bases);
+      const emitted = [
+        ...Object.values(generatePalette(bases, ramp).primary),
+        ...Object.values(generatePalette(dark, ramp).primary),
+        dark.primary,
+      ];
+
+      expect(emitted.filter((value) => !displayable(value))).toEqual([]);
+    },
+  );
 });

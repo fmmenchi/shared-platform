@@ -1,7 +1,7 @@
 /**
  * WHICH RUNG EACH ROLE POINTS AT — read from a stylesheet, never written.
  *
- * A theme is 84 semantic roles, and every one of them names a rung:
+ * A theme is 90 semantic roles, and every one of them names a rung:
  * `--fm-color-primary: var(--fm-palette-primary-700)`. In design-token terms that
  * is an ALIAS — a token holding no value of its own, only a reference to another —
  * which is also how DTCG expresses it, and it is why the word is worth using over
@@ -36,11 +36,11 @@ export interface Alias {
 /** Every role that named a rung, and where it pointed. */
 export type Aliases = ReadonlyMap<ColorRole, Alias>;
 
-/** `var(--fm-palette-<family>-<step>)` — how 83 of the 84 roles are written. */
+/** `var(--fm-palette-<family>-<step>)` — how 89 of the 90 roles are written. */
 const RUNG = /^var\(\s*--fm-palette-([a-z]+)-(\d+)\s*\)$/;
 
 /**
- * `oklch(from var(--fm-palette-<family>-<step>) l c h / <alpha>)` — how the 84th
+ * `oklch(from var(--fm-palette-<family>-<step>) l c h / <alpha>)` — how the 90th
  * is. `scrim` is a rung seen through something, and the relative-colour form is how
  * `vars.css` says so: take that rung, keep its channels, change its alpha.
  *

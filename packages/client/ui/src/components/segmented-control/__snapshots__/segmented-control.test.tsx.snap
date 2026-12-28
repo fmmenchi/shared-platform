@@ -7,11 +7,11 @@ exports[`SegmentedControl > matches the rendered snapshot 1`] = `
   role="radiogroup"
 >
   <label
-    class="_item_g8m1s_4"
+    class="_item_6yfaf_4"
   >
     <input
       checked=""
-      class="_input_g8m1s_30"
+      class="_input_6yfaf_30"
       name="align"
       type="radio"
       value="left"
@@ -19,10 +19,10 @@ exports[`SegmentedControl > matches the rendered snapshot 1`] = `
     Left
   </label>
   <label
-    class="_item_g8m1s_4"
+    class="_item_6yfaf_4"
   >
     <input
-      class="_input_g8m1s_30"
+      class="_input_6yfaf_30"
       name="align"
       type="radio"
       value="center"
@@ -30,10 +30,10 @@ exports[`SegmentedControl > matches the rendered snapshot 1`] = `
     Center
   </label>
   <label
-    class="_item_g8m1s_4"
+    class="_item_6yfaf_4"
   >
     <input
-      class="_input_g8m1s_30"
+      class="_input_6yfaf_30"
       name="align"
       type="radio"
       value="right"

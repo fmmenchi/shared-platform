@@ -34,7 +34,7 @@ import type { Scheme } from '../shared/state/declarations';
  * `resolveScheme` is that line, written once and used twice: by the hook after
  * hydration, and by `BOOT_SCRIPT` before the first paint.
  *
- * THE PREVIEW IS UNAFFECTED. `ThemeScope` sets the 84 roles as inline custom
+ * THE PREVIEW IS UNAFFECTED. `ThemeScope` sets the 90 roles as inline custom
  * properties on its subtree, and inline wins over any stylesheet rule, so the theme
  * being built stays the theme being built whichever preset the shell wears around it.
  * `tests/scheme-choice.spec.tsx` asserts the boot script and the hook agree with

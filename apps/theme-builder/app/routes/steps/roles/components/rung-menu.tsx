@@ -49,7 +49,7 @@ export function RungMenu({
         if (next !== null) onChange(next);
       }}
       style={
-        overridden ? { borderColor: 'var(--fm-color-primary)' } : undefined
+        overridden ? { borderColor: 'var(--fm-color-primary-mark)' } : undefined
       }
     />
   );

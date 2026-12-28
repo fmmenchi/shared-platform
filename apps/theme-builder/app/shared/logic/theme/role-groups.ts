@@ -4,6 +4,8 @@ import {
   COLOR_ROLES,
   CONTRAST_PAIRS,
   INPUT_ROLES,
+  MARK_FAMILIES,
+  MARK_SUFFIXES,
   NEUTRAL_ROLES,
   STATUS_FAMILIES,
   STATUS_SUFFIXES,
@@ -12,16 +14,16 @@ import {
 } from '@fmmenchi/theme';
 
 /**
- * THE 84 ROLES, IN THE CONTRACT'S OWN GROUPS — not in categories invented here.
+ * THE 90 ROLES, IN THE CONTRACT'S OWN GROUPS — not in categories invented here.
  *
  * `COLOR_ROLES` is assembled from exactly these pieces: four action families times
- * eight suffixes, four status families times five, then the neutral, surface and
- * input sets. 32 + 20 + 7 + 17 + 8 = 84. So grouping by that construction cannot
+ * eight suffixes, three of them with a mark and its text, four status families times
+ * five, then the neutral, surface and input sets. 32 + 6 + 20 + 7 + 17 + 8 = 90. So grouping by that construction cannot
  * overlap, cannot orphan a role, and cannot drift: a family or a suffix added to the
  * contract lands in the right group with no edit here. `role-groups.spec.ts` asserts
  * exactly that, because "cannot" is worth checking.
  *
- * ONE FLAT TABLE OF 84 ROWS WAS THE FIRST VERSION, and it was the wrong shape twice
+ * ONE FLAT TABLE OF EVERY ROLE WAS THE FIRST VERSION, and it was the wrong shape twice
  * over: nothing said which roles belonged together, and nothing said what a role is
  * FOR. A role's purpose is the pairing it appears in — `primary` exists to be a fill
  * that `primary-foreground` sits on — so the pairs are the subject and the roles are
@@ -37,6 +39,8 @@ export interface RoleGroup {
     readonly [bg: ColorRole, fg: ColorRole, minimum: number]
   >;
 }
+
+const marked = new Set<string>(MARK_FAMILIES);
 
 const familyRoles = (
   family: string,
@@ -62,8 +66,13 @@ export const ROLE_GROUPS: readonly RoleGroup[] = [
       family,
       // The action families carry hover and active, which the status ones do not —
       // that is the difference between something you press and something you read.
-      `A thing you press. The fill, the text on it, its hover and active, and the quiet wash for a low-emphasis version.`,
-      familyRoles(family, ACTION_SUFFIXES),
+      `A thing you press. The fill, the text on it, its hover and active, the quiet wash for a low-emphasis version${marked.has(family) ? ', and the mark that says selected, on or current' : ''}.`,
+      familyRoles(
+        family,
+        marked.has(family)
+          ? [...ACTION_SUFFIXES, ...MARK_SUFFIXES]
+          : ACTION_SUFFIXES,
+      ),
     ),
   ),
   ...STATUS_FAMILIES.map((family) =>

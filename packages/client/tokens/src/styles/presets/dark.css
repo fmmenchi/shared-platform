@@ -1,8 +1,8 @@
 /**
  * `dark` reference preset — a complete assignment of every COLOR role under
- * `[data-theme='dark']` (non-color tokens inherit): bright fills on dark ink
- * (foreground = near-black), hover/active LIGHTEN, and `-subtle` flipped to a dark
- * wash carrying light text.
+ * `[data-theme='dark']` (non-color tokens inherit): actions in the brand's own colours,
+ * marks, links and statuses in lighter ones that show on a dark page, and `-subtle`
+ * flipped to a dark wash carrying light text.
  *
  * IT STATES ITS OWN BASES AND ITS OWN RAMP, which is the thing to understand before
  * changing anything here. A custom property resolves WHERE IT IS DECLARED, so a
@@ -454,37 +454,71 @@
   color-scheme: dark;
 
   /* Action families */
-  --fm-color-primary: var(--fm-palette-primary-500);
-  --fm-color-primary-foreground: var(--fm-palette-neutral-760);
-  --fm-color-primary-hover: var(--fm-palette-primary-400);
-  --fm-color-primary-active: var(--fm-palette-primary-300);
+  /* THE FILLS OF ACTIONS ARE THE BRAND'S OWN COLOURS (ADR-0033 §7), the light bases, and
+   * not the lighter ones this theme derives for marks and links. Written off this theme's
+   * base, so a rebrand still moves them; `fitFills` computes the numbers, and
+   * `apps/theme-builder/tests/dark.spec.ts` holds these to what it computes. */
+  --fm-color-primary: oklch(
+    from var(--fm-palette-primary-base) calc(l - 0.2) calc(c * 1.3879) h
+  );
+  --fm-color-primary-foreground: var(--fm-palette-neutral-0);
+  --fm-color-primary-hover: oklch(
+    from var(--fm-palette-primary-base) calc(l - 0.235) calc(c * 1.381) h
+  );
+  --fm-color-primary-active: oklch(
+    from var(--fm-palette-primary-base) calc(l - 0.27) calc(c * 1.381) h
+  );
   --fm-color-primary-subtle: var(--fm-palette-primary-1400);
   --fm-color-primary-subtle-foreground: var(--fm-palette-primary-100);
   --fm-color-primary-disabled: var(--fm-palette-primary-1100);
   --fm-color-primary-disabled-foreground: var(--fm-palette-primary-1300);
+  --fm-color-primary-mark: var(--fm-palette-primary-500);
+  --fm-color-primary-mark-foreground: var(--fm-palette-neutral-760);
 
-  --fm-color-secondary: var(--fm-palette-secondary-500);
-  --fm-color-secondary-foreground: var(--fm-palette-neutral-760);
-  --fm-color-secondary-hover: var(--fm-palette-secondary-400);
-  --fm-color-secondary-active: var(--fm-palette-secondary-300);
+  --fm-color-secondary: oklch(
+    from var(--fm-palette-secondary-base) calc(l - 0.19) calc(c * 1.4885) h
+  );
+  --fm-color-secondary-foreground: var(--fm-palette-neutral-0);
+  --fm-color-secondary-hover: oklch(
+    from var(--fm-palette-secondary-base) calc(l - 0.225) calc(c * 1.4885) h
+  );
+  --fm-color-secondary-active: oklch(
+    from var(--fm-palette-secondary-base) calc(l - 0.26) calc(c * 1.4885) h
+  );
   --fm-color-secondary-subtle: var(--fm-palette-secondary-1400);
   --fm-color-secondary-subtle-foreground: var(--fm-palette-secondary-100);
   --fm-color-secondary-disabled: var(--fm-palette-secondary-1100);
   --fm-color-secondary-disabled-foreground: var(--fm-palette-secondary-1300);
+  --fm-color-secondary-mark: var(--fm-palette-secondary-500);
+  --fm-color-secondary-mark-foreground: var(--fm-palette-neutral-760);
 
-  --fm-color-accent: var(--fm-palette-accent-500);
-  --fm-color-accent-foreground: var(--fm-palette-neutral-760);
-  --fm-color-accent-hover: var(--fm-palette-accent-400);
-  --fm-color-accent-active: var(--fm-palette-accent-300);
+  --fm-color-accent: oklch(
+    from var(--fm-palette-accent-base) calc(l - 0.21) calc(c * 0.7202) h
+  );
+  --fm-color-accent-foreground: var(--fm-palette-neutral-0);
+  --fm-color-accent-hover: oklch(
+    from var(--fm-palette-accent-base) calc(l - 0.245) calc(c * 0.7161) h
+  );
+  --fm-color-accent-active: oklch(
+    from var(--fm-palette-accent-base) calc(l - 0.28) calc(c * 0.7161) h
+  );
   --fm-color-accent-subtle: var(--fm-palette-accent-1400);
   --fm-color-accent-subtle-foreground: var(--fm-palette-accent-100);
   --fm-color-accent-disabled: var(--fm-palette-accent-1100);
   --fm-color-accent-disabled-foreground: var(--fm-palette-accent-1300);
+  --fm-color-accent-mark: var(--fm-palette-accent-500);
+  --fm-color-accent-mark-foreground: var(--fm-palette-neutral-760);
 
-  --fm-color-destructive: var(--fm-palette-negative-500);
-  --fm-color-destructive-foreground: var(--fm-palette-neutral-760);
-  --fm-color-destructive-hover: var(--fm-palette-negative-400);
-  --fm-color-destructive-active: var(--fm-palette-negative-300);
+  --fm-color-destructive: oklch(
+    from var(--fm-palette-negative-base) calc(l - 0.18) calc(c * 1.5423) h
+  );
+  --fm-color-destructive-foreground: var(--fm-palette-neutral-0);
+  --fm-color-destructive-hover: oklch(
+    from var(--fm-palette-negative-base) calc(l - 0.215) calc(c * 1.5346) h
+  );
+  --fm-color-destructive-active: oklch(
+    from var(--fm-palette-negative-base) calc(l - 0.25) calc(c * 1.5346) h
+  );
   --fm-color-destructive-subtle: var(--fm-palette-negative-1400);
   --fm-color-destructive-subtle-foreground: var(--fm-palette-negative-100);
   --fm-color-destructive-disabled: var(--fm-palette-negative-1100);

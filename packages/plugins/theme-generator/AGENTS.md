@@ -25,7 +25,7 @@ Three pieces sharing one target name, `validate-themes`. Full arguments/options/
   COMPLETE `[data-theme]` assignments. **Three ways to say what you want, one way to write it**
   (ADR-0033); `theme.ts` only chooses between them:
   - `simple.ts` — a few colours, completed by `completeTheme` from the installed reference, with the
-    fill moved to the closest legal rung and reported;
+    fill on the picked colour or the closest legal one, and reported (ADR-0033 §7);
   - `from-wizard.ts` + `lib/gui/` — `--gui`: serves the wizard and waits;
   - `from-file.ts` — `--from=<file.json>`, reading **only `declarations` and `tokensVersion`**;
   - `write-theme.ts` — the ONE write path: judge everything, then `emitTheme`, then the `validation`
@@ -33,7 +33,7 @@ Three pieces sharing one target name, `validate-themes`. Full arguments/options/
   - **`--from` reads DECLARATIONS, not colours** — a flat map of `--fm-*` property to value, at
     whatever layer. That is what keeps a consumer's theme the same KIND of thing as the reference
     one: three layers (a base, a ramp derived from it, a role pointing at a rung), so a base change
-    recomputes what is under it. A handoff of the eighty-four finished colours would be a photograph
+    recomputes what is under it. A handoff of the ninety finished colours would be a photograph
     of that — same pixels, nothing left to recompute from. It also lets a builder ship a theme with
     a rung nudged by hand or a role re-pointed, since those are declarations too and nothing here
     has to recognise them. The generator does not know what a base, a ramp or a role IS: to it they
