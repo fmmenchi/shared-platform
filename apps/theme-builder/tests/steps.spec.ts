@@ -79,7 +79,7 @@ describe('the wizard steps', () => {
     // while the nav went through `pathOf` — two sources of truth for where a step
     // lives, and the literals were the half that would not move when the routes did.
     expect(stepPath(FIRST_STEP.slug)).toBe(pathOf(FIRST_STEP));
-    expect(() => stepPath('colours')).toThrow(/No wizard step named "colours"/);
+    expect(() => stepPath('brand')).toThrow(/No wizard step named "brand"/);
   });
 });
 
@@ -87,7 +87,7 @@ describe('slugOf', () => {
   it('reads the step out of a pathname, with or without the prefix', () => {
     expect(slugOf(`/${STEPS_PREFIX}/palette`)).toBe('palette');
     expect(slugOf(`/${STEPS_PREFIX}/palette/`)).toBe('palette');
-    expect(slugOf(`/${STEPS_PREFIX}/brand-colours`)).toBe('brand-colours');
+    expect(slugOf(`/${STEPS_PREFIX}/colours`)).toBe('colours');
   });
 
   it('answers with the FIRST step for anything unknown', () => {

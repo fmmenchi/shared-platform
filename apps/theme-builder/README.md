@@ -27,11 +27,11 @@ A theme built here is therefore the same KIND of object as the reference one, no
 ## Simple or expert
 
 It opens on **Simple**: pick your brand colour, see what it becomes in light and dark, take the
-theme. **Expert**, in the header, is the four steps below. Your choices carry over both ways.
+theme. **Expert**, in the header, is the five steps below. Your choices carry over both ways.
 
-## The four steps
+## The five steps
 
-1. **Brand colours** — the seven a brand hands over, as one form, with the dark seven in a tab
+1. **Colours** — the seven a brand hands over, as one form, with the dark seven in a tab
    beside them. Every edit is live: the dark seven follow the light ones as you change them (until
    you edit a dark one by hand), and the preview rail shows the change as you make it. The set is
    checked when you continue, because half of what can be wrong with seven colours is a fact about
@@ -51,7 +51,9 @@ theme. **Expert**, in the header, is the four steps below. Your choices carry ov
    them. Every declared pair shows its real sample and its measured contrast ratio beside the floor
    it has to clear.
 
-4. **Review and export** — the validator's verdict on the whole theme, then either **Install**, when
+4. **Shape** — how round the corners are: sharp, medium or soft, once for both themes.
+
+5. **Review and export** — the validator's verdict on the whole theme, then either **Install**, when
    the generator opened it, or the download and the command that installs it:
 
    ```bash

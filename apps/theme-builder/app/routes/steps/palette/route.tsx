@@ -68,7 +68,7 @@ export default function Palette() {
       <PaletteTable bases={bases} ramp={ramps[scheme]} shipped={shipped} />
 
       <Cluster>
-        <Button as={Link} to={stepLink('brand-colours')}>
+        <Button as={Link} to={stepLink('colours')}>
           Back to the colours
         </Button>
         <Button as={Link} to={stepLink('roles')}>

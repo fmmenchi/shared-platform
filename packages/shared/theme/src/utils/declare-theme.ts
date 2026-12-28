@@ -90,7 +90,7 @@ export function relativeRung(
 }
 
 /**
- * A brand as complete declarations: seven bases, every rung, every role.
+ * A brand as complete declarations: seven bases, every rung, every role, the corners.
  *
  * NOT THE 90 FINISHED COLOURS. Those are a photograph of a theme, with nothing left to
  * recompute when somebody changes one base. The roles stay aliases, and the greys no
@@ -129,6 +129,10 @@ export function declareTheme(
 
   for (const [name, value] of declared) {
     if (name.startsWith('--fm-color-')) declarations[name] = value;
+  }
+
+  for (const [name, value] of declared) {
+    if (name.startsWith('--fm-radius-')) declarations[name] = value;
   }
 
   return declarations;

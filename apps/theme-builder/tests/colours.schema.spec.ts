@@ -2,7 +2,7 @@ import { PALETTE_FAMILIES } from '@fmmenchi/theme';
 import { describe, expect, it } from 'vitest';
 
 import { REFERENCE_BASES, REFERENCE_DARK_BASES } from './reference';
-import { makeBasesSchema } from '../app/routes/steps/brand-colours/logic/colours.schema';
+import { makeBasesSchema } from '../app/routes/steps/colours/logic/colours.schema';
 import { hydrateDeclarations } from '../app/shared/state/declarations';
 import { readDeclarations } from '../app/shared/logic/theme/declarations.server';
 

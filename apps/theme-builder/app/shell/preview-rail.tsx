@@ -50,7 +50,7 @@ export function PreviewRail() {
             Your theme
           </Heading>
           {/* THE SAME CONTROL THE WIZARD'S TITLE CARRIES, over the same URL. It is here
-              as well because step four has none — review answers for both themes — and
+              as well because review has none — review answers for both themes — and
               the rail must still be steerable from that step. */}
           <EditingSchemeSwitch />
         </Cluster>

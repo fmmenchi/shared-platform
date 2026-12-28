@@ -9,6 +9,7 @@ import { modeOf, useModeLink } from '../app/shared/logic/url/mode';
 import { readDeclarations } from '../app/shared/logic/theme/declarations.server';
 import { useBases } from '../app/shared/state/bases-store';
 import { hydrateDeclarations } from '../app/shared/state/declarations';
+import { useBuiltTheme } from '../app/shared/state/use-built-theme';
 import { useRamp } from '../app/shared/state/ramp-store';
 import { useRoleOverrides } from '../app/shared/state/role-overrides';
 import { WizardStores } from '../app/shared/state/wizard-stores';
@@ -25,6 +26,7 @@ interface Stores {
   bases: ReturnType<typeof useBases>;
   ramp: ReturnType<typeof useRamp>;
   dark: ReturnType<typeof useRoleOverrides>;
+  built: ReturnType<typeof useBuiltTheme>;
 }
 
 /** The page over the wizard's own stores, which a test may change as the steps do. */
@@ -36,6 +38,7 @@ function openPage(): () => Stores {
       bases: useBases(),
       ramp: useRamp(),
       dark: useRoleOverrides('dark'),
+      built: useBuiltTheme(),
     };
     return null;
   }
@@ -91,6 +94,17 @@ describe('the simple page', () => {
     expect(cells).toEqual(['#ff5a5f', rendered('light'), rendered('dark')]);
   });
 
+  it('hands over the corners somebody chose, the same in both themes', () => {
+    const corner = (scheme: 'light' | 'dark') =>
+      stores().built.themes?.[scheme].declarations['--fm-radius-md'];
+    expect([corner('light'), corner('dark')]).toEqual(['0.375rem', '0.375rem']);
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Soft' }));
+
+    expect([corner('light'), corner('dark')]).toEqual(['0.75rem', '0.75rem']);
+    expect(discardButton()).toBeNull();
+  });
+
   it('names what the expert mode changed, and discards only that', () => {
     pick('primary', '#ff5a5f');
     act(() => {
@@ -143,7 +157,7 @@ describe('the mode', () => {
     );
     expect(seen).toEqual([
       '/simple?preview=1&scheme=dark',
-      '/steps/brand-colours?preview=1&scheme=dark',
+      '/steps/colours?preview=1&scheme=dark',
     ]);
   });
 });

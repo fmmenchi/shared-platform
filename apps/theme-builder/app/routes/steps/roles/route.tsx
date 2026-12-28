@@ -95,8 +95,8 @@ export default function Roles() {
           <Button as={Link} to={stepLink('palette')} variant="secondary">
             Back to the palette
           </Button>
-          <Button as={Link} to={stepLink('review')}>
-            Review and export
+          <Button as={Link} to={stepLink('shape')}>
+            Continue to the shape
           </Button>
         </Cluster>
       </Stack>

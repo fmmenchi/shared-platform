@@ -14,7 +14,7 @@ import { Wordmark } from './wordmark';
  *
  * THE MODE, AND THE CONTROL FOR IT, IN ONE PLACE. This was a `Badge` saying "Building"
  * or "Preview" while the thing that changed it was a fifth item in the sidebar, under a
- * hairline rule and the same shape as the four steps — so the header stated a mode it
+ * hairline rule and the same shape as the steps — so the header stated a mode it
  * could not change, the sidebar changed it without saying so, and the preview read as a
  * step. It is not one: nothing is decided there, and it is reachable at any time.
  *

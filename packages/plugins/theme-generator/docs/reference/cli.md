@@ -15,7 +15,7 @@ defaults.
 
 ### `theme`
 
-Writes complete `[data-theme]` presets — every color role — to
+Writes complete `[data-theme]` presets — every color role, and the corner radii — to
 `<projectRoot>/<directory>/<name>.css` and `<name>-dark.css`, then (unless `--skipValidation`) calls
 the `validation` generator to wire the `validate-themes` target.
 
@@ -68,18 +68,19 @@ pnpm nx g @fmmenchi/nx-theme-generator:theme <name> --project=<project> [options
 
 #### Options
 
-| Option                                                                      | Type      | Default       | Description                                                                                                        |
-| --------------------------------------------------------------------------- | --------- | ------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `name`                                                                      | `string`  | _(required)_  | Theme name — becomes the `data-theme` value (`^[a-z][a-z0-9-]*$`).                                                 |
-| `--project`                                                                 | `string`  | _(required)_  | Existing project that owns the theme (gets the `validate-themes` target).                                          |
-| `--primary`                                                                 | `string`  | _(asked)_     | Your brand colour, any CSS colour. Enough for a whole theme.                                                       |
-| `--secondary`, `--accent`, `--negative`, `--success`, `--warning`, `--info` | `string`  | _(installed)_ | The other colours, each optional.                                                                                  |
-| `--gui`                                                                     | `boolean` | `false`       | Open the wizard and write the theme it hands back. Needs a terminal.                                               |
-| `--from`                                                                    | `string`  | _(none)_      | Install a theme file the wizard exported.                                                                          |
-| `--scheme`                                                                  | `string`  | _(both)_      | `light` or `dark`: write only that one, as `<name>`. With `--from`, which scheme the file is (`light` by default). |
-| `--directory`                                                               | `string`  | `src/themes`  | Directory for the files, relative to the project root.                                                             |
-| `--skipValidation`                                                          | `boolean` | `false`       | Do not gate this theme: skips the check before writing and the `validate-themes` target.                           |
-| `--tokensPath`                                                              | `string`  | _(auto)_      | Advanced: explicit path to the tokens' `vars.css` (see Troubleshooting).                                           |
+| Option                                                                      | Type      | Default       | Description                                                                                                             |
+| --------------------------------------------------------------------------- | --------- | ------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                      | `string`  | _(required)_  | Theme name — becomes the `data-theme` value (`^[a-z][a-z0-9-]*$`).                                                      |
+| `--project`                                                                 | `string`  | _(required)_  | Existing project that owns the theme (gets the `validate-themes` target).                                               |
+| `--primary`                                                                 | `string`  | _(asked)_     | Your brand colour, any CSS colour. Enough for a whole theme.                                                            |
+| `--secondary`, `--accent`, `--negative`, `--success`, `--warning`, `--info` | `string`  | _(installed)_ | The other colours, each optional.                                                                                       |
+| `--radius`                                                                  | `string`  | `medium`      | How round the corners are, scaled from the installed tokens: `sharp` (none), `medium` (as they are) or `soft` (double). |
+| `--gui`                                                                     | `boolean` | `false`       | Open the wizard and write the theme it hands back. Needs a terminal.                                                    |
+| `--from`                                                                    | `string`  | _(none)_      | Install a theme file the wizard exported.                                                                               |
+| `--scheme`                                                                  | `string`  | _(both)_      | `light` or `dark`: write only that one, as `<name>`. With `--from`, which scheme the file is (`light` by default).      |
+| `--directory`                                                               | `string`  | `src/themes`  | Directory for the files, relative to the project root.                                                                  |
+| `--skipValidation`                                                          | `boolean` | `false`       | Do not gate this theme: skips the check before writing and the `validate-themes` target.                                |
+| `--tokensPath`                                                              | `string`  | _(auto)_      | Advanced: explicit path to the tokens' `vars.css` (see Troubleshooting).                                                |
 
 :::tip[Interactive prompts]
 

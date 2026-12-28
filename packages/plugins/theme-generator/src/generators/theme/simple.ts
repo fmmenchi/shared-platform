@@ -1,4 +1,9 @@
-import { completeTheme, type Bases, type RenderedFill } from '@fmmenchi/theme';
+import {
+  completeTheme,
+  withRadius,
+  type Bases,
+  type RenderedFill,
+} from '@fmmenchi/theme';
 import { logger } from '@nx/devkit';
 import type { InstalledReference } from '../../lib/reference';
 import type { ThemeGeneratorSchema } from './schema';
@@ -15,13 +20,20 @@ function report(scheme: string, fills: readonly RenderedFill[]): void {
   }
 }
 
-/** A few colours → complete themes. */
+/** A few colours, and how round the corners are → complete themes. */
 export function simpleThemes(
   options: ThemeGeneratorSchema,
   picked: Partial<Bases>,
   { reference }: InstalledReference,
 ): ThemeToWrite[] {
-  const completed = completeTheme(reference, picked);
+  const radius = options.radius ?? 'medium';
+  const completed = completeTheme(
+    {
+      light: withRadius(reference.light, radius),
+      dark: withRadius(reference.dark, radius),
+    },
+    picked,
+  );
 
   logger.info('Your colours, and the closest the contract allows:');
   return schemesOf(options).map(({ scheme, name }) => {

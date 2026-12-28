@@ -35,7 +35,7 @@ export function DarkEndControl({
   // ONE PROBE PER OPTION, memoised on the bases. Each option is built and then put
   // through the real validator for THIS theme's alias map, so an option that would
   // produce a theme the contract refuses is disabled with the reason — the control
-  // cannot hand a person a theme that fails on step four, and it does not guess.
+  // cannot hand a person a theme that fails on review, and it does not guess.
   //
   // Not cheap: three themes per panel, ninety roles each, every palette
   // bisected into sRGB. Paid once per change of bases rather than once per click.

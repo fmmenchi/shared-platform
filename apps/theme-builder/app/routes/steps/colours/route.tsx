@@ -46,7 +46,7 @@ import { useStepLink } from '../../../shared/logic/url/use-step-link';
  * the set check above still decides whether you may LEAVE. See `sync-colours-to-store.tsx` for
  * why the objection to a live store was about the check that stayed.
  */
-export default function BrandColours() {
+export default function Colours() {
   const stepLink = useStepLink();
   const navigate = useNavigate();
   const { bases, darkBases } = useBases();
@@ -64,7 +64,7 @@ export default function BrandColours() {
 
   return (
     <Stack as="section">
-      <Heading level={2}>Brand colours</Heading>
+      <Heading level={2}>Colours</Heading>
 
       <Prose>
         Seven per theme, one per family. Each one becomes a whole ramp on the

@@ -3,12 +3,12 @@ import { Heading } from '@fmmenchi/ui/heading';
 import { Stack } from '../../../shared/components/layout/stack';
 import { HandOver } from '../../../shared/components/hand-over/hand-over';
 import { AboutTheFiles } from './components/about-the-files';
-import { BackToRoles } from './components/back-to-roles';
+import { BackToShape } from './components/back-to-shape';
 import { useBuiltTheme } from '../../../shared/state/use-built-theme';
 import { VerdictAlert } from '../../../shared/components/hand-over/verdict-alert';
 
 /**
- * STEP FOUR — read what the theme measures, then hand it over.
+ * STEP FIVE — read what the theme measures, then hand it over.
  *
  * THE WIZARD'S JOB ENDS AT THE DECLARATIONS. Writing a theme is the GENERATOR's job,
  * whether it is waiting for this page or run later on the file. So there is no CSS
@@ -28,7 +28,7 @@ export default function Review() {
       <VerdictAlert {...built} />
       <AboutTheFiles />
       <HandOver themes={built.themes}>
-        <BackToRoles />
+        <BackToShape />
       </HandOver>
     </Stack>
   );

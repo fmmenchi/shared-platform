@@ -49,13 +49,13 @@ export default function Build() {
           was three drawings of one control — the same mistake, one level up, that
           `editing-scheme.tsx` records about the four states it replaced.
 
-          NOT ON STEP FOUR. Review validates BOTH themes and reports which scheme each
-          violation came from, so "the theme you are editing" has no answer there and a
+          NOT ON THE LAST TWO. The shape is one answer for both themes, and review validates BOTH themes and reports which scheme each
+          violation came from, so "the theme you are editing" has no answer on either and a
           two-state control would be a false statement. The rail keeps its own, so the
-          preview is still steerable from that step. */}
+          preview is still steerable from there. */}
       <Cluster gap="m" justify="space-between">
         <Heading level={1}>Build a theme</Heading>
-        {current !== 'review' && <EditingSchemeSwitch />}
+        {current !== 'shape' && current !== 'review' && <EditingSchemeSwitch />}
       </Cluster>
 
       {/* `aria-label` rather than a `label` prop: the design system's stepper
