@@ -58,5 +58,3 @@ pnpm nx test @fmmenchi/ui-ports-validation   # THE suite — same assertions, bo
 - **Remix is React Router.** It uses `./react-router` unchanged; do not add a subpath for it.
 - **Adding a router:** a subpath, an OPTIONAL peer + `peerDependenciesMeta`, an entry in the build, a
   row in the reference table in `docs/reference/subpaths.md`, and a row in the shared suite.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

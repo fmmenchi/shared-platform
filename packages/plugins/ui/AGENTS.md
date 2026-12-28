@@ -47,5 +47,3 @@ that already exist, not scaffolding.
   argTypes, axe matrix. Never put raw colours/motion in a template.
 - Generate via the wired surface only — the generator updates barrel/exports/vite so tree-shaking
   and subpath docs never drift; don't hand-add components.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

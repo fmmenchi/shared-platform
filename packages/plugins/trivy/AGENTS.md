@@ -102,5 +102,3 @@ Ask the graph (`nx show projects --with-target scan-docker --json`) and fail on 
 (`.github/workflows/security.yml`) on **dep changes and a weekly schedule**; the weekly run's findings
 alert Slack via the `notify` brick. See [scan in CI](./docs/guides/scan-in-ci.md) for DB caching
 and cadence. Local CLI: `brew install trivy`.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

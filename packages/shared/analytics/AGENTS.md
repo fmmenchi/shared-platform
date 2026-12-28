@@ -32,5 +32,3 @@ pnpm nx test @fmmenchi/analytics
 - **Open/closed providers.** Add a provider by extending `AnalyticsProvider` **and** adding a
   `client.ts` adapter + `script.ts` attributes — never a call-site branch.
 - **Isomorphic.** `createAnalytics`/`analytics` no-op on the server; safe to import anywhere.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

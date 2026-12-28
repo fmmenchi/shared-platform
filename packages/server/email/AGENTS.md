@@ -48,5 +48,3 @@ pnpm nx test @fmmenchi/email    # node vitest; fetch stubbed via vi.stubGlobal, 
 - **The fake is an implementation, not a mode.** No `if (test)` inside a real transport.
 - **Types in `*.types.ts`**, except a type that is derived from, or inseparable from, the code
   beside it (`EmailSendErrorCode` with `EmailSendError`).
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

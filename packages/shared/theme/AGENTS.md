@@ -183,5 +183,3 @@ place that will call it.**
   guessing. The shipped ramp is `oklch(from var(--base) calc(l - 0.14) calc(c * 0.96) h)`; a
   validator that cannot follow that reference reports nothing wrong, which is worse than no
   validator.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

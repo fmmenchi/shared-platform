@@ -123,5 +123,3 @@ releaseGraph }` and nothing else: it computes the tags and the rendered notes in
 - **A local tag is not the remote tag.** `git fetch` does not update a tag that already exists
   locally, so a stale local one looks exactly like a broken script. Diagnose with
   `git ls-remote --tags origin` before reading any code here.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

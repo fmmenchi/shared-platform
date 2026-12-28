@@ -33,5 +33,3 @@ pnpm nx test @fmmenchi/signing
   `@fmmenchi/csp`), a framework binding is an adapter package — never folded in here (ADR-0008).
 - Token format: `base64url(JSON{ v, exp? }).hmacSha256(payload, secret)` — the value is encoded
   internally, so callers pass any string. `verify` checks signature **and** expiry together.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

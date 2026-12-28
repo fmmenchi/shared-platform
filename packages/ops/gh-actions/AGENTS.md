@@ -87,5 +87,3 @@ long-form [concepts](./docs/concepts/index.md) / [guides](./docs/index.md) /
   pin exact tags and Dependabot bumps them. Never tag by hand, never re-point a tag.
 - **Dogfood via local path.** This repo's own `security.yml` / `ci.yml` consume the actions via
   `./packages/ops/gh-actions/actions/…` — what's exported is what's run.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.
