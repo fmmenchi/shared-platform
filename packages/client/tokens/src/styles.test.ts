@@ -229,7 +229,7 @@ describe('tailwind bridge', () => {
  * and different assumptions, so a generator that renders something plausible and
  * wrong still has to get past a reader that never saw it.
  */
-describe('@property registrations (typed tokens — ADR-0012)', () => {
+describe('@property registrations (typed tokens — ADR-0018)', () => {
   const properties = read('properties.css').replace(/\s+/g, '');
   const registered = (name: string, syntax: string) =>
     properties.includes(

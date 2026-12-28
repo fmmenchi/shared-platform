@@ -5,7 +5,7 @@ import styles from './accordion-content.module.css';
 /**
  * The panel. A plain element that earns its place by carrying the padding: put
  * that on `<details>` itself and the closed row inherits it, so the collapsed
- * accordion sits on a band of empty space it is not using (ADR-0016 — an
+ * accordion sits on a band of empty space it is not using (ADR-0002 — an
  * element earns its place or it goes).
  *
  * It takes no `region` role. A disclosure's panel is not a landmark, and a page

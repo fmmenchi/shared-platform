@@ -31,14 +31,14 @@ import styles from './tag.module.css';
  * suggestion — and three of them already exist here: an assist or suggestion
  * chip is a `Button`, a filter you switch on and off is a `Toggle` (a pressed
  * state), and one-of-many is a `ChoiceField` or a `SegmentedControl`
- * (ADR-0025). What was missing is only the fourth: a value that is IN the set
+ * (ADR-0013). What was missing is only the fourth: a value that is IN the set
  * until you take it out. The name says that, and refuses the other three.
  *
  * THE REMOVE CONTROL IS OUR `Button`, not a hand-rolled one. The package's own
  * rule, and the reason for it is on the record: `NavGroup` hand-rolled a button
  * with `border: 0; background: none` — the first two lines of what
  * `button.module.css` does — and shipped with no focus ring at all, invisible
- * to every test because the test page has no Preflight (ADR-0022). Composing it
+ * to every test because the test page has no Preflight (ADR-0018). Composing it
  * also buys the 44px target under a coarse pointer, which the package holds in
  * one cross-cutting test rather than in each control.
  *

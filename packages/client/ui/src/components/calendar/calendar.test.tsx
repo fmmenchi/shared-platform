@@ -692,7 +692,7 @@ describe('Calendar picking a RANGE', () => {
           onMonthChange={setMonth}
           onValueChange={(next) => {
             setValue(next);
-            // ADR-0027's own recipe step 3: whoever moves the value moves the
+            // ADR-0027's step 3: whoever moves the value moves the
             // month with it.
             if (next.start !== null) setMonth(next.end ?? next.start);
           }}

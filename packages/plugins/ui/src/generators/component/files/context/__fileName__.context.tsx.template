@@ -24,7 +24,7 @@ export const use<%= className %>Context = (): <%= className %>ContextValue | nul
  * part is worth a loud warning, not a crashed page.
  *
  * A part reachable from ANOTHER family imports this file — a family's
- * `*.context.js` is what it exposes to siblings (ADR-0014).
+ * `*.context.js` is what it exposes to siblings (ADR-0019).
  */
 export function use<%= className %>Part(
   part: string,

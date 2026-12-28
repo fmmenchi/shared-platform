@@ -223,7 +223,7 @@ describe('Skeleton', () => {
     });
 
     it('keeps a consumer padding inside the box it was given', () => {
-      // dist ships no Preflight and this suite loads none either (ADR-0022),
+      // dist ships no Preflight and this suite loads none either (ADR-0018),
       // so `box-sizing` is the UA's `content-box` unless the component says
       // otherwise — and without it padding grows the box instead of fitting.
       const { container } = render(

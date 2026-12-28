@@ -35,7 +35,7 @@ describe('SidePanel', () => {
     expect(screen.queryByRole('complementary', { name: 'ignored' })).toBeNull();
   });
 
-  describe('the boundary with a drawer — ADR-0034', () => {
+  describe('the boundary with a drawer — ADR-0021', () => {
     it('is not a dialog and never becomes modal', () => {
       // The whole reason this component exists rather than a `side` on
       // `DialogContent`. If it ever grew a `<dialog>` underneath, this is what

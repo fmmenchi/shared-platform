@@ -48,7 +48,7 @@ describe('Tooltip', () => {
   });
 
   it('adds no element of its own around the trigger', () => {
-    // ADR-0016: the trigger is cloned, not wrapped. A wrapper would break the
+    // ADR-0002: the trigger is cloned, not wrapped. A wrapper would break the
     // grid or flex layout the trigger sits in.
     const { container } = render(
       <Tooltip content="Hi">

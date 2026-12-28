@@ -16,7 +16,7 @@ import { useScheme } from './use-scheme';
  * toggle, and carries `aria-pressed` to say which way. Doing both is the trap: an
  * icon-as-action on a `Toggle` would show a sun while a screen reader announced
  * "Dark theme, pressed", which is two accounts of one control disagreeing — the
- * ADR-0024 class of defect that is invisible until someone listens to it.
+ * ADR-0013 class of defect that is invisible until someone listens to it.
  *
  * So it is a plain `Button`, and the ACCESSIBLE NAME SAYS THE SAME THING THE ICON
  * DOES: "Switch to light theme" over the sun. The name changes with the state

@@ -50,5 +50,5 @@ component that compiles and means nothing.
 
 **It does not add a per-component stylesheet subpath.** 16 of 32 entries render other components, so
 a per-component stylesheet cannot carry what its component needs — and the consumer has no way to
-know what is missing (ADR-0023). One `style.css` for the package, and the generator does not offer
+know what is missing (ADR-0018). One `style.css` for the package, and the generator does not offer
 the alternative.

@@ -89,7 +89,7 @@ Nx's answer is to drop them: its eslint-v10 migration removes both packages, and
 `@nx/eslint-plugin`'s `flat/react` stops applying their rules on 10 (and all but two `react-hooks`
 rules). A design system cannot give up those a11y and React rules.
 
-**What we do today.** [`@fmmenchi/eslint-config/react`](./adr/0037-shared-lint-and-format-configs.md)
+**What we do today.** [`@fmmenchi/eslint-config/react`](./adr/0029-infer-facts-generate-policy.md)
 wraps both plugins in `fixupPluginRules` from [`@eslint/compat`](https://github.com/eslint/rewrite),
 which gives them the removed methods back, with the same rules Nx applies below 10, plus the React
 Compiler rules. The root `eslint.react.mjs` composes it after Nx's `flat/react`, and every project
@@ -146,10 +146,10 @@ it was one under vitest 4 too, so nothing regressed, but do not read a passing c
 vitest's built-ins (strict `toHaveTextContent`, every partial check moved to `toMatchTextContent`), or
 keeping jest-dom deliberately. That is ADR-0002's call, not a dependency bump's.
 
-## Baseline exceptions in flight (ADR-0010)
+## Baseline exceptions in flight (ADR-0017)
 
 **Status:** living section · Newly-available features used as **graceful progressive enhancement**
-([ADR-0010](./adr/0010-progressive-enhancement-beyond-widely.md)). Every entry is also marked
+([ADR-0017](./adr/0017-browser-platform-target.md)). Every entry is also marked
 in-code by a justified `use-baseline` disable comment; when a feature goes Widely, code comment
 **and** ledger entry are removed.
 
@@ -161,7 +161,7 @@ in-code by a justified `use-baseline` disable comment; when a feature goes Widel
 | `<details name>` (exclusive accordion)                                                        | Baseline **newly** (2024-09), widely ~2027-03                                                                                                                                                                                       | The attribute is inert where unsupported: an `exclusive` Accordion stays usable and stops being exclusive. A capability lost quietly, so it is stated in the component docs too.                                                         | Drop the row when it crosses Widely.                                        |
 | `closedby="any"`                                                                              | `DialogContent` — dismiss on a backdrop click                                                                                                                                                                                       | `Escape` and the close button, which work everywhere; only the convenience is lost                                                                                                                                                       | ~2027-05                                                                    |
 | Popover API (**maintainer waiver, 2026-07**)                                                  | approved for the upcoming Popover/Tooltip anchoring (no code usage yet)                                                                                                                                                             | NOT graceful — content inline or hidden; waived because Widely lands before any consumer ships                                                                                                                                           | ~2026-10                                                                    |
-| `@property` typed token roles                                                                 | `tokens/styles/properties.css` — colours + radius registered for interpolation (ADR-0012)                                                                                                                                           | plain untyped custom properties; values hold, only interpolation (theme crossfade) is lost                                                                                                                                               | ~2027-01                                                                    |
+| `@property` typed token roles                                                                 | `tokens/styles/properties.css` — colours + radius registered for interpolation (ADR-0018)                                                                                                                                           | plain untyped custom properties; values hold, only interpolation (theme crossfade) is lost                                                                                                                                               | ~2027-01                                                                    |
 | `Intl.Segmenter` (grapheme granularity)                                                       | Avatar — the initials fallback (`avatar.initials.ts`, marked in place)                                                                                                                                                              | iteration by CODE POINT: surrogate pairs stay whole (the failure the module exists to prevent), and only a ZWJ sequence or a combining mark may split — a rarer, milder wrong initial                                                    | ~2026-10 (Firefox 125, 2024-04)                                             |
 | `content` alternative text (`content: '/' / ''`)                                              | Breadcrumb — the CSS-drawn separator (`breadcrumb-link.module.css`, marked in place)                                                                                                                                                | the plain `content: '/'` declaration before it: every engine draws the slash, older ones may also announce it — the trade every aria-hidden-separator library makes                                                                      | ~2027-01 (Firefox 128, 2024-07)                                             |
 

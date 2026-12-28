@@ -9,7 +9,7 @@ const MODES: ReadonlyArray<readonly [Mode, string]> = [
   ['expert', 'Expert'],
 ];
 
-/** Links and not a `SegmentedControl`: they go to another page (ADR-0025). */
+/** Links and not a `SegmentedControl`: they go to another page (ADR-0013). */
 export function ModeNav() {
   const current = modeOf(useLocation().pathname);
   const modeLink = useModeLink();

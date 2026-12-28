@@ -9,7 +9,7 @@ import { defineMessages } from '../../i18n/messages.js';
  * nothing at all. It goes to a live region beside the field.
  *
  * NO PLURAL, and that is a decision rather than an oversight: this package
- * defers plural rules (ADR-0026), and a message written "{count} results" is
+ * defers plural rules (ADR-0008), and a message written "{count} results" is
  * wrong at one in English, wrong differently in Italian, and wrong six ways in
  * Arabic. Label-then-number inflects in none of them, says the same thing, and
  * needs no rule — so the deferral costs nothing here instead of being worked

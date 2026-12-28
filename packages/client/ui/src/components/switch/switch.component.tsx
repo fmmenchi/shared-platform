@@ -9,7 +9,7 @@ import styles from './switch.module.css';
  * `role="switch"`, so it is announced as a switch and still carries a value, a
  * `name` and a place in `form.reset()`.
  *
- * NOT A TOGGLE, and the boundary is ADR-0024. A `Toggle` is a button that stays
+ * NOT A TOGGLE, and the boundary is ADR-0013. A `Toggle` is a button that stays
  * pressed and acts on the current selection: no value, never submits, state in
  * React. A switch is the opposite of that on every line — which is why it keeps
  * the native input, and why it is transparent (ADR-0013) rather than clever.

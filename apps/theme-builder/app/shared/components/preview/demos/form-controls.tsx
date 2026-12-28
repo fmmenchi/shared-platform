@@ -45,7 +45,7 @@ export function FormControlsDemo() {
           <Checkbox defaultChecked />
         </ChoiceField>
         {/* `Switch` has no own props at all — its state IS `checked` and its name IS
-            `name` (ADR-0024) — so `ChoiceField` supplies the words, which is what the
+            `name` (ADR-0013) — so `ChoiceField` supplies the words, which is what the
             switch's own docs send you to when a bare `<label>` will not do. Without a
             label of its own it sat next to the checkbox's, reading as its toggle. */}
         <ChoiceField label="A switch">

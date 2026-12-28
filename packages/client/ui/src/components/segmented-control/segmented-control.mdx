@@ -76,7 +76,7 @@ The options pair by their shared `name`, and that is the platform's rule rather 
 | "**any of** these, independently" — bold, italic, underline | `Toolbar` + `Toggle` |
 | "one of these" as a **list**, not a row of buttons          | `Fieldset` + `Radio` |
 
-The first two differ in the accessibility tree and not in the CSS: a `Toggle` says a button is on, and nothing about it says its neighbours are therefore off. That is why "one of many drawn as buttons" is a radio group here and not a group of toggles — the decision is recorded in [ADR-0025](../../../../../apps/docusaurus/docs/adr/0025-one-of-many-is-a-radio-group.md), which closes the question [ADR-0024](../../../../../apps/docusaurus/docs/adr/0024-toggle-switch-checkbox-boundary.md) deliberately left open.
+The first two differ in the accessibility tree and not in the CSS: a `Toggle` says a button is on, and nothing about it says its neighbours are therefore off. That is why "one of many drawn as buttons" is a radio group here and not a group of toggles — the decision is recorded in [ADR-0013](../../../../../apps/docusaurus/docs/adr/0013-form-controls-contract.md).
 
 The third is the same semantics with a different shape. Use `SegmentedControl` when the options are few, short and mutually comparable — three alignments, four ranges. Once they need a sentence each, or there are more than about five, a list of radios reads better and wraps properly.
 

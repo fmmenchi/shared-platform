@@ -18,7 +18,7 @@ import type { FormSwitchProps } from './form-switch.types.js';
  *     <FormSwitch name="notify" label="Email me about replies" />
  *
  * THE FORM IS THE STATE, NOT THE SUBMIT, and that is worth saying because it
- * is where this component could be misread. ADR-0024 says a switch applies the
+ * is where this component could be misread. ADR-0013 says a switch applies the
  * moment it is flipped, and a switch waiting beside a Save button is a checkbox
  * that has been given the wrong shape. Binding one to a form library does not
  * change that: it is for a settings surface whose library holds the state and

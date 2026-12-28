@@ -31,7 +31,7 @@ interface SegmentedControlOwnProps {
  * Public SegmentedControl props.
  *
  * `role` is omitted: this is a radio group in the accessibility tree and in the
- * form, drawn as buttons (ADR-0025). Changing the role would leave the
+ * form, drawn as buttons (ADR-0013). Changing the role would leave the
  * platform's own arrow-key behaviour describing a widget that no longer claims
  * it.
  */

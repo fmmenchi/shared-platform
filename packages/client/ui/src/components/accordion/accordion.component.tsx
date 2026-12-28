@@ -26,7 +26,7 @@ function Accordion(props: AccordionProps) {
   // where it is missing the attribute is inert — the accordion stays usable and
   // simply stops being exclusive. Recorded in the ledger (known-issues) and
   // stated in the docs, because a consumer who asked for one-at-a-time deserves
-  // to know it can silently not happen (ADR-0010, ADR-0017).
+  // to know it can silently not happen (ADR-0017).
   //
   // Generated, never taken from the consumer: the name IS the exclusivity, and
   // two accordions sharing one would close each other's items across the page.

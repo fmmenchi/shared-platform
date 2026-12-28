@@ -19,7 +19,7 @@ import { ThemeScope } from './theme-scope';
  * question it answers is "what does this colour do", and whoever is asking is
  * mid-choice, looking at the control they just moved. A page took that control away
  * at the moment the answer arrived. So it is a `SidePanel` beside the step, and
- * ADR-0034 is the boundary that made that possible: a non-modal surface, so the
+ * ADR-0021 is the boundary that made that possible: a non-modal surface, so the
  * step's controls keep working behind it.
  *
  * IT WAS ALSO A `/preview` ROUTE at full width, for reading all eleven sections, and

@@ -14,7 +14,7 @@
 @reference '@fmmenchi/tokens/styles/tailwind.css';
 @reference '../../styles/utilities.css';
 
-/* Every DS rule ships inside the `fmmenchi` cascade layer (ADR-0011): a
+/* Every DS rule ships inside the `fmmenchi` cascade layer (ADR-0018): a
    consumer's own UNLAYERED css always wins over it — overriding is a plain
    rule, never a specificity war. Tokens (`:root` in vars.css) stay UNLAYERED
    on purpose: they are the substrate every layer resolves against. `@import`

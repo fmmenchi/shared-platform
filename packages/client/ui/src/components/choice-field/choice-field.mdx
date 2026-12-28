@@ -24,7 +24,7 @@ A single choice and the words next to it — a consent checkbox, a lone radio. T
 </label>
 ```
 
-What `ChoiceField` adds is the wiring a bare label cannot do: a shared `id`, `aria-describedby` pointing at the hint and the error, and `aria-invalid` on the control. Reach for it when the choice can fail validation or needs explaining; otherwise the label is the better answer (ADR-0016).
+What `ChoiceField` adds is the wiring a bare label cannot do: a shared `id`, `aria-describedby` pointing at the hint and the error, and `aria-invalid` on the control. Reach for it when the choice can fail validation or needs explaining; otherwise the label is the better answer (ADR-0002).
 
 For **several related choices** the field is the group, not the option — use a `Fieldset` with a `FieldsetLegend` and give each option its own `<label>`. See [Fieldset](?path=/docs/components-inputs-fieldset--docs).
 

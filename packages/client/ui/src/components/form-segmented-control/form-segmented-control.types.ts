@@ -19,7 +19,7 @@ interface FormSegmentedControlOwnProps {
  * `checked`, `onChange` and the value props are the binding's, not the call
  * site's: see `BindingOwned`. `label` here is the LEGEND and not
  * `SegmentedControl`'s own `label`, which is left unset so the set is named once
- * (ADR-0025).
+ * (ADR-0013).
  *
  * `ref` is absent from the GROUP because a radio group has no single input for
  * it to point at — but it is no longer a limitation of the binding. Bound

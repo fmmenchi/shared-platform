@@ -34,7 +34,7 @@ describe('Switch', () => {
   it('is neither a checkbox nor a button, whatever it is built on', () => {
     render(<Labelled defaultChecked />);
 
-    // The boundary (ADR-0024) as an assertion. `role="switch"` REPLACES the
+    // The boundary (ADR-0013) as an assertion. `role="switch"` REPLACES the
     // implicit checkbox role, so a screen reader says "switch, on" — and if
     // either of the other two roles ever shows up here, the wrong one of the
     // three shipped.

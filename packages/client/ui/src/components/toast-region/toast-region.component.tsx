@@ -182,7 +182,7 @@ function ToastRegion(props: ToastRegionProps) {
 
   // THE TOP LAYER, once. `popover="manual"` never light-dismisses, so this is
   // the only call it needs — GUARDED twice. Feature-detected (`'showPopover'
-  // in node`), because the Popover API rides an ADR-0010 waiver and a browser
+  // in node`), because the Popover API rides an ADR-0017 waiver and a browser
   // inside the target may lack it: unguarded, the TypeError fired in the
   // effect of the component that WRAPS THE APP, taking the whole page down —
   // while the CSS fallback (`position: fixed` + z-index) sat right there,

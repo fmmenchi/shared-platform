@@ -1,69 +1,85 @@
-# ADR 0013 — Form controls are transparent native controls; validation and form-state stay in the consumer
+# ADR 0013 — Controls: what they own, and where one ends and the next begins
 
-- **Status:** accepted (2026-07-28)
-- **Date:** 2026-07-28
+- **Status:** accepted (2026-07-28), consolidated 2026-12-28
+- **Includes:** 0024 (Toggle, Switch, Checkbox), 0025 (SegmentedControl), 0035 (Tag)
 - **Deciders:** Fabio Menchicchi
 
-## Context and problem statement
+## Context
 
-Form controls look like the hardest cluster in the design system, and for the wrong reasons. The fear
-comes from conflating three concerns the DS should never own:
-
-- **rendering modes** — the DS must work under **SSR and CSR** alike (a consumer may hydrate or render
-  purely client-side);
-- **validation libraries** — consumers use react-hook-form, Formik, TanStack Form, or the native
-  Constraint Validation API, and the DS cannot pick one (framework-agnostic, ADR-0008);
-- **rich inputs** — number, date, and especially a calendar date-picker feel like they belong here.
-
-Try to make the DS "handle forms" and it drowns in that thicket. The way out is a hard boundary.
+Consumers use different validation libraries, and render on a server or only in the browser. Several
+controls also look alike and mean different things. The person who picks the wrong one does not notice: a
+screen reader or a form submission does, in production.
 
 ## Decision
 
-**The DS ships transparent, native, uncontrolled-first form controls that own ZERO validation and ZERO
-form-state. The consumer's library drives them; the DS only styles, wires a11y, and presents state.**
+### 1. A form control is transparent, native and uncontrolled first
 
-The boundary, drawn explicitly:
+**It owns no validation and no form state.** The consumer's library drives it.
 
-| DS owns (this side)                                                                         | Consumer owns (that side)                       |
-| ------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| the look, via the `input-*` token family                                                    | validation rules (zod, yup, native constraints) |
-| a11y wiring: `label` association, `aria-describedby`, `aria-invalid`, `useId`               | form state (react-hook-form, Formik, TanStack…) |
-| **state PRESENTATION**: `invalid` is a prop; an error-message slot                          | **computing** state — what is valid             |
-| **transparency**: forwards `ref`, spreads arbitrary props, never hijacks `value`/`onChange` | submission, focus-on-error, the error summary   |
-| atomic controls + a composable `Field`                                                      | the calendar date-picker                        |
+| We own                                                      | The consumer owns                          |
+| ----------------------------------------------------------- | ------------------------------------------ |
+| the look, from the `input-*` roles                          | validation rules                           |
+| label, `aria-describedby`, `aria-invalid`, ids from `useId` | form state                                 |
+| **showing** state: `invalid` is a prop                      | **deciding** what is valid                 |
+| forwarding the ref and every other prop                     | submission and what happens after an error |
 
-Why this dissolves each fear:
+It works with every library because it integrates with none: it never takes over `value` or `onChange`.
 
-- **SSR + CSR** — controls are **uncontrolled by default** (no controlled `value` → no hydration
-  mismatch, SSR-safe by construction); a11y ids come from React `useId` (stable server↔client); no
-  `window`/`document` at module scope or in render. Controlled mode is still supported via the existing
-  `useControlled` primitive.
-- **Any validation library** — the common denominator every library needs is a control that **forwards
-  its ref and spreads unknown props without sequestering `value`/`onChange`**. A transparent native
-  control satisfies react-hook-form's `{...register()}`, Formik's `name`/`onChange`, TanStack's ref, and
-  the native Constraint API simultaneously — because it integrates with none of them; it just doesn't get
-  in the way.
-- **Rich inputs split in two:** `type="number"`, `type="date"`, `inputmode="numeric"` are the **same
-  Input with a different `type`** — trivial, native, library-friendly. The **calendar date-picker**
-  (grid + popover + keyboard) is a _different, much harder_ component, deferred, and when it lands it
-  leans on the platform (Popover API + anchor positioning, ADR-0010). It is not "an input".
+**Two exceptions to transparency, both on `Input`:** it refuses `type="date"` and `type="time"`, which
+are wrong on the page rather than redundant, and have replacements
+([ADR-0027](./0027-dates-and-calendar.md)). `Combobox` is the one control that is not native
+([ADR-0028](./0028-combobox.md)).
 
-  > **Amended by [ADR-0027](./0027-dates-and-calendar.md): `type="date"` is the one exception to
-  > transparency.** `Input` refuses it, and `FormInput` inherits the refusal. Measured there: the
-  > native field's segment order comes from the browser and cannot be told to follow the locale this
-  > design system was given, so on a page whose language the app declares it contradicts the `Time`,
-  > `Numeric` and formatted `Table` cells beside it — silently, and without any test going red.
-  > `DateInput` is the replacement, and the refusal ships with it. The exception is narrow and stays
-  > narrow: `type="checkbox"`, `type="range"` and `type="radio"` remain accepted though `Checkbox`,
-  > `Slider` and `Radio` exist, because those are duplicative rather than wrong.
+### 2. Toggle, Switch, Checkbox: ask what the user intends
+
+| You are asking                                | Component  | Announced as      | Form value |
+| --------------------------------------------- | ---------- | ----------------- | ---------- |
+| apply this to **what is selected right now**  | `Toggle`   | button, pressed   | no         |
+| **this setting** is on, from now on           | `Switch`   | switch, on        | yes        |
+| include this in **what I am about to submit** | `Checkbox` | checkbox, checked | yes        |
+
+Shape, size and position do not enter into it.
+
+- `Toggle` composes `Button`, writes `aria-pressed` and never submits. Its test asserts that it is a
+  button and not a checkbox or a switch.
+- `Switch` is `<input type="checkbox" role="switch">`, so it keeps `name` and `form.reset()`. **A switch
+  that needs a Save button is the wrong component.**
+
+**Where the state lives:** the DOM holds it for controls the browser paints, React for those we draw. So
+`Checkbox` and `Switch` leave it to the DOM, and `Toggle` uses `useControlled`.
+
+### 3. One of many, drawn as buttons, is a radio group
+
+| You are asking                                       | Component            |
+| ---------------------------------------------------- | -------------------- |
+| exactly one of these: alignment, a range, a view     | `SegmentedControl`   |
+| any of these, independently: bold, italic, underline | `Toolbar` + `Toggle` |
+| one of these, as a list rather than a row of buttons | `Fieldset` + `Radio` |
+
+A row of toggles with one pressed never says that the buttons are alternatives, or how many there are. So
+each segment is a native radio, hidden from sight only, with the button drawn on its `<label>`. Arrows,
+the single tab stop, "2 of 3" and the form value come from the browser.
+
+- The group owns `name`, `checked` and `defaultChecked`; an item owns nothing. `name` is required,
+  because without it the field submits nothing.
+- It is not called `ToggleGroup`, because it contains no toggle.
+- Many-of-many gets no component: `Toolbar` with `Toggle` already is it.
+
+### 4. A tag is a value you can take back
+
+"Chip" names a shape and gathers four things. Three exist here: `Button`, `Toggle`, `SegmentedControl`.
+The missing one is a value the reader put there and can remove, and that is `Tag`.
+
+- `onRemove` is required. Without it a tag is a `Badge`.
+- `TagList` is a `<ul>`, and **it recovers the focus a removal destroys**: to the tag that took its
+  place, or to the list when none is left. It watches the DOM rather than its own render, because the
+  state may live below it. It moves focus only if the reader was on the control they pressed and has not
+  gone elsewhere since.
+- Every remove button is a tab stop. A set of hundreds would need another decision.
+- No variants: in a `Badge` the colour is the meaning, in a tag it is not.
 
 ## Consequences
 
-- The DS gains a full form-control cluster (Input, Textarea, Checkbox, Radio, Switch, Select) as
-  variations of one transparent archetype, and cashes in the `input-*` tokens that exist but are unused.
-- It works with every validation library and rendering mode precisely because it commits to none.
-- The genuinely hard parts (validation logic, form orchestration, the calendar picker) are **out of
-  scope by design**, not by omission.
-- First realization: **Input** (text), which establishes the field-wiring primitive (`label` +
-  `aria-describedby` + `aria-invalid`, id via `useId`) that every other control reuses. `Field` (the
-  label + control + help + error composition) is decided once a second control exists, not before.
+- Validation, form orchestration and submission are out of scope by design.
+- A masked field can hold text that names nothing and post an empty string. That is the app's to catch.
+- Styling a segment is limited to what a `<label>` can draw around a hidden input.

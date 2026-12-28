@@ -56,7 +56,7 @@ This is the half that is easy to forget and impossible to notice:
 
 There is no `./<name>/style.css` and there must not be: 16 of 32 entries render other components, so
 a per-component stylesheet cannot carry what its component needs and the consumer has no way to know
-what is missing (ADR-0023).
+what is missing (ADR-0018).
 
 ---
 

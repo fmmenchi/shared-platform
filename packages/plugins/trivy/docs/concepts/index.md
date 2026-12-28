@@ -47,8 +47,7 @@ choice:
 
 Two earlier designs put that policy in the target's existence — first a `name && !private` heuristic,
 then a per-project generator — and both excluded the case that motivated them, the app that actually
-ships. See [ADR-0029](../../../adr/0029-infer-facts-generate-policy.md) for the rule and
-[ADR-0031](../../../adr/0031-being-describable-is-a-fact.md) for what it took to apply it correctly.
+ships. See [ADR-0029](../../../adr/0029-infer-facts-generate-policy.md) for the rule.
 
 ### 4. Trivy's own vocabulary
 

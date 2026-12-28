@@ -9,8 +9,7 @@ sidebar_position: 0
 Locale-aware formatting of **dates, numbers and money** — one answer per value, shared by the client
 and the server. Framework-agnostic, isomorphic, **no dependencies** beyond `Intl`.
 
-Decided in [ADR-0026](../../adr/0026-formatting-is-a-shared-layer.md), under
-[ADR-0008](../../adr/0008-cross-app-framework-agnostic-layers.md)'s bar — the same pure, isomorphic
+Decided in [ADR-0008](../../adr/0008-cross-app-framework-agnostic-layers.md) — the same pure, isomorphic
 shape as [`@fmmenchi/analytics`](../analytics/index.md), for values instead of events.
 
 ## The problem

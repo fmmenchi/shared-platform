@@ -20,7 +20,7 @@ commands, and re-run them before trusting a figure older than the build it descr
 ## The stylesheet is the entry cost
 
 There is one `@fmmenchi/ui/style.css` and it cannot be split —
-[ADR-0023](../../adr/0023-one-stylesheet.md) settled that,
+[ADR-0018](../../adr/0018-how-the-ds-ships-css.md) settled that,
 because 16 of the entries render other components and a per-component sheet could not carry what its
 component needs. The consequence for size is the thing to internalise:
 

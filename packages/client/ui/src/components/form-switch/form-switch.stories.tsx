@@ -11,7 +11,7 @@ import type { UseFormField } from '../../form/form-adapter.types.js';
  * It PERSISTS ON CHANGE, because that is what a bound switch is for: the
  * library holds the state and the setting applies as it is flipped. A switch
  * parked in a form that submits later is a checkbox in the wrong clothes
- * (ADR-0024).
+ * (ADR-0013).
  */
 function DemoSettings({ children }: { children: ReactNode }) {
   const [values, setValues] = useState<Record<string, boolean>>({

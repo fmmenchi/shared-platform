@@ -10,7 +10,7 @@ import { Button } from '../button/button.component.js';
  * There is deliberately NO live anti-pattern story. Demonstrating "do not hide
  * something focusable" with a real hidden control would put an invisible tab
  * stop on the published docs page and inflict the WCAG 2.4.7 failure on the
- * reader — ADR-0016's own evidence counts a shipped example that commits its
+ * reader — ADR-0002's own evidence counts a shipped example that commits its
  * violation among the findings that motivated it. The guard is demonstrated in
  * `visually-hidden.test.tsx`, where it costs nobody their focus ring.
  */

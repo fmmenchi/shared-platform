@@ -6,7 +6,7 @@
 @reference '@fmmenchi/tokens/styles/tailwind.css';
 @reference '../../styles/utilities.css';
 
-/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0011) so a
+/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0018) so a
    consumer's unlayered css overrides them without a specificity war. */
 @layer fmmenchi {
   .calendar {
@@ -43,14 +43,14 @@
    * The day IS the cell — a focusable `<td>`, the shape the APG's date grid
    * uses. A `<button>` inside it took the focus while the selected state stayed
    * on the cell around it, and it also arrived with the UA's own border, fill
-   * and font in any page without Preflight (ADR-0022). Both went with it.
+   * and font in any page without Preflight (ADR-0018). Both went with it.
    *
    * A table cell centres with `text-align`/`vertical-align`; it must NOT be
    * given `display: flex`, which would take it out of the table layout its row
    * and its column headers depend on.
    */
   .day {
-    /* DECLARED, not inherited. This package ships without Preflight (ADR-0022),
+    /* DECLARED, not inherited. This package ships without Preflight (ADR-0018),
        so a consumer's page leaves a `<td>` at `content-box` — and every border
        this file draws then ADDS to the cell. Measured with the forced-colors
        span border: a week row holding spanned days stood 40px against its

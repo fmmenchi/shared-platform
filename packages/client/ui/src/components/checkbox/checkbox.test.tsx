@@ -463,7 +463,7 @@ describe('Checkbox', () => {
     it('zeroes the UA margin, and the page can finally see it', () => {
       // This assertion was refused for as long as the test page loaded
       // Preflight, which zeroed the margin anyway — the comment refusing it
-      // outlived the fact by two ADRs. Since ADR-0022 the suite loads
+      // outlived the fact by two ADRs. Since ADR-0018 the suite loads
       // `vars.css` and no reset, which is exactly a consumer's page: deleting
       // `margin: 0` from the stylesheet turns this red instead of shipping
       // Chromium's asymmetric `3px 3px 0 5px` to every consumer without one.

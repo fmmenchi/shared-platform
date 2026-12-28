@@ -27,7 +27,7 @@ pnpm nx test @fmmenchi/nx-ui   # Tree-based generator specs
   exists.
 
 **A generator generates a component, not a family.** A compound part is a component in its own right
-(ADR-0014), so it is scaffolded by running the generator again — there is no compound mode, and adding
+(ADR-0019), so it is scaffolded by running the generator again — there is no compound mode, and adding
 one would contradict the ADR:
 
 ```bash

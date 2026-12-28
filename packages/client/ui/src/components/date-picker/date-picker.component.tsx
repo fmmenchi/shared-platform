@@ -46,7 +46,7 @@ function today(): CivilDate {
  *
  * WHY IT EXISTS, given that its three parts are all exported and could be
  * assembled by hand: because they were, and the assembly has five steps that
- * each fail silently when missed (ADR-0027's amendment lists them). Three of the
+ * each fail silently when missed (ADR-0027 lists them). Three of the
  * five were got wrong by the people who wrote the parts, on first assembly, in
  * one afternoon. This component performs the first four and ABOLISHES the
  * fifth: `FormDatePicker` renders the field itself, so it holds the carrier

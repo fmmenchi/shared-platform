@@ -25,7 +25,7 @@
 @import '@fmmenchi/ui/style.css';
 
 /*
- * THE RAIL'S PLACEMENT — the one thing ADR-0034 leaves to the app — and the shell's
+ * THE RAIL'S PLACEMENT — the one thing ADR-0021 leaves to the app — and the shell's
  * shape while the rail is docked.
  *
  * THE PAGE HAD TWO SCROLLBARS. `AppLayout`'s model is "the page scrolls, the columns

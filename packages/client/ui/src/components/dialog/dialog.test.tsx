@@ -82,7 +82,7 @@ describe('Dialog', () => {
 
   it('adds no element of its own', () => {
     const { container } = render(example());
-    // The root is wiring, not markup (ADR-0016).
+    // The root is wiring, not markup (ADR-0002).
     expect(container.firstElementChild?.tagName).toBe('BUTTON');
   });
 

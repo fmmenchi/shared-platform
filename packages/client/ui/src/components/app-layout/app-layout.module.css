@@ -33,7 +33,7 @@
        consumer's to set — ON `:root`, and the mdx says why: the DOCUMENT is
        what scrolls, so the scroll half of the fix is `html {
        scroll-padding-block-start: var(--app-layout-header-offset) }`, a rule
-       only the consumer may write (ADR-0022 — the shell has no authority over
+       only the consumer may write (ADR-0018 — the shell has no authority over
        the page). A `scroll-padding` used to be declared HERE, on a grid that
        is not a scroll container, where the property is inert by definition —
        a promise the suite itself disproves (the root overflows, `main` does
@@ -102,7 +102,7 @@
        makes the column scroll away, which is what an earlier version did. */
     align-self: start;
     max-block-size: 100dvh;
-    /* BORDER-BOX, because the shipped CSS runs with no Preflight (ADR-0022).
+    /* BORDER-BOX, because the shipped CSS runs with no Preflight (ADR-0018).
        With the default `content-box` the cap sized the CONTENT and the region's
        padding added 48px on top, so the rail's box ended below the fold and its
        last item could not be reached at ANY scroll position — measured, 848px

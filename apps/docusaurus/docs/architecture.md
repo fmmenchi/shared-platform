@@ -35,7 +35,7 @@ packages/
     config/          # configuration/env loading
     …                # data access, security, MCP, …
   plugins/           # Nx plugins (generators/executors), consumed as devDeps by other repos
-  tools/             # shared lint and format configs (ADR-0037)
+  tools/             # shared lint and format configs (ADR-0029)
 ```
 
 The first level is the **scope** — where the code may run — and it is also the dependency rule:

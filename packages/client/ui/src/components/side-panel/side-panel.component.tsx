@@ -11,7 +11,7 @@ import styles from './side-panel.module.css';
  *       {showing ? <SidePanel label="Preview">…</SidePanel> : null}
  *     </div>
  *
- * NOT A DRAWER, and that is the whole reason it exists (ADR-0034). `Dialog`
+ * NOT A DRAWER, and that is the whole reason it exists (ADR-0021). `Dialog`
  * with `side` is a drawer: `showModal()` traps the focus, makes the page inert,
  * draws the backdrop and locks the scroll — and that is right for a
  * confirmation, a form that must be finished or abandoned, a navigation drawer

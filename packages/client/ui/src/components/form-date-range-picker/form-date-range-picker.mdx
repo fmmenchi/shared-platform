@@ -28,9 +28,8 @@ legend, the two fields, the calendar, the hint and the errors in one tag.
 The port is `(name) => BoundField` — a hook called once per field — so two
 fields are two calls of it, both unconditional and in a fixed order, exactly as
 the rules of hooks require and as the port's contract already asked for. **No
-new port shape was needed**, which was worth checking before this was written:
-an earlier draft of ADR-0027 claimed the opposite, and the amendment records the
-correction.
+new port shape was needed**, which was worth checking before this was written
+(ADR-0027).
 
 Everything in
 [FormDatePicker](?path=/docs/components-form-adapters-formdatepicker--docs)

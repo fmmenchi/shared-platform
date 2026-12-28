@@ -75,7 +75,7 @@ The list is longer than the component. Measured in Chromium, Firefox and WebKit 
 
 That last pair is everything this component adds. The backdrop-click handler that compares click coordinates to the dialog's box — the one every library writes — is replaced by `closedby` outright.
 
-The scroll lock is written **inline on `:root`**, not as a stylesheet rule, and that is a correction rather than a preference: as a rule inside `@layer fmmenchi` it was beaten by an ordinary unlayered `html { overflow-y: auto }` on the consumer's page, so the modal opened over a page that still scrolled — ADR-0022 had already rejected that shape for exactly this reason. It also keys on `:modal`, not on the `open` attribute: a non-modal `<dialog open>` leaves the page interactive, and freezing its scroll would trap the user with nothing to dismiss.
+The scroll lock is written **inline on `:root`**, not as a stylesheet rule, and that is a correction rather than a preference: as a rule inside `@layer fmmenchi` it was beaten by an ordinary unlayered `html { overflow-y: auto }` on the consumer's page, so the modal opened over a page that still scrolled — ADR-0018 had already rejected that shape for exactly this reason. It also keys on `:modal`, not on the `open` attribute: a non-modal `<dialog open>` leaves the page interactive, and freezing its scroll would trap the user with nothing to dismiss.
 
 <Canvas of={DialogStories.WithAForm} />
 
@@ -123,7 +123,7 @@ Measured with a classic scrollbar, the shift is 15px in WebKit, and `scrollbar-g
 
 ## Accessibility
 
-- **A native `<dialog>`, named by its heading.** The role comes from the element (ADR-0016); `DialogHeading` registers its id as `aria-labelledby`. A dialog with no name is announced as "dialog" and nothing else.
+- **A native `<dialog>`, named by its heading.** The role comes from the element (ADR-0002); `DialogHeading` registers its id as `aria-labelledby`. A dialog with no name is announced as "dialog" and nothing else.
 - **The trigger says what will appear** — `aria-haspopup="dialog"` — and deliberately **not** `aria-expanded`: unlike a popover's trigger, this one is inert while the dialog is open, so "expanded" would describe a state nobody can observe from it.
 - **The focus is trapped by the platform**, and the ring is not identical in every engine — Chromium passes through the document on its way round, WebKit lands on the dialog itself. What holds everywhere is the thing that matters: nothing outside is reachable.
 - **The focus comes back.** Chromium and Firefox return it to the trigger; WebKit drops it on `<body>`, so the component puts it back — only ever a repair, never a second guess when the engine already did the right thing.

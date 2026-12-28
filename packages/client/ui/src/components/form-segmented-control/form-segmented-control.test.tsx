@@ -83,7 +83,7 @@ describe('FormSegmentedControl', () => {
       </Bound>,
     );
 
-    // The decision this component exists to keep (ADR-0025): the legend names
+    // The decision this component exists to keep (ADR-0013): the legend names
     // the group, so the inner wrapper is not a second, nameless `radiogroup`.
     // Two names here would be announced twice.
     expect(screen.getByRole('group', { name: 'Text alignment' })).toBeTruthy();

@@ -38,7 +38,7 @@ interface Gesture {
  * discovering. The nearest is Window Splitter, which divides two panes; every
  * accessible column-resize implementation in the wild is a `grid`, where the
  * arrow keys belong to the component and a handle costs nothing. This table is
- * not a grid on purpose (ADR-0016), so the handle costs a tab stop, and the
+ * not a grid on purpose (ADR-0002), so the handle costs a tab stop, and the
  * splitter is the pattern its keyboard borrows: a focusable `separator` with a
  * value, moved by arrows.
  *

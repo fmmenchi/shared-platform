@@ -19,7 +19,7 @@ import { withPreview } from '../shared/logic/url/preview-open';
  * `SidePanel` renders an `<aside>`, so it does not sit in the region — it IS the
  * region, and it brings the four things the region has no opinion about: the surface,
  * its own scroll, the required name, and the tab stop a scroll container needs
- * (ADR-0034).
+ * (ADR-0021).
  *
  * THE RADIUS AND THREE BORDERS COME OFF, because a rail flush to the window has no
  * outside: rounded corners against the viewport edge are what "docked" is not. What

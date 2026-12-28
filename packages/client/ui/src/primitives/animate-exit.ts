@@ -6,7 +6,7 @@ import type { AnimateExitOptions, ExitPreset } from './animate-exit.types.js';
  * closing `<dialog>`/popover goes to `display: none`, which kills CSS
  * transitions, and the CSS fix (`@starting-style` +
  * `transition-behavior: allow-discrete`) is not Baseline Widely available
- * until ~2027 (ADR-0009). When it is, this helper retires. No motion runtime:
+ * until ~2027 (ADR-0018). When it is, this helper retires. No motion runtime:
  * WAAPI *is* the platform.
  *
  * Reads the motion tokens from the element (so it stays themable), honours

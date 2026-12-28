@@ -13,7 +13,7 @@ it before upgrading a dependency or diagnosing an odd build/CI failure, and **ad
 
 are blocked. Dependabot ignores **every** version of what nx manages (`.github/dependabot.yml`):
 those move with `nx migrate`. The ledger also tracks the
-**Baseline exceptions in flight** (ADR-0010 — currently `@starting-style` approved for the Dialog,
+**Baseline exceptions in flight** (ADR-0017 — currently `@starting-style` approved for the Dialog,
 and the Popover API under a maintainer waiver): check it before using a Newly-available feature.
 Related: [[releases]].
 

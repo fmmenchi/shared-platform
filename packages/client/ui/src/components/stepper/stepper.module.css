@@ -11,7 +11,7 @@
 
 @layer fmmenchi {
   .list {
-    /* The DS ships no reset (ADR-0022): whatever the UA puts on an `<ol>` is
+    /* The DS ships no reset (ADR-0018): whatever the UA puts on an `<ol>` is
        what a consumer's page sees — a left indent, block margins, and decimal
        markers. All three are wrong here (the marker is drawn by the item, and
        the indent pushes the first connector out of line), and all three are

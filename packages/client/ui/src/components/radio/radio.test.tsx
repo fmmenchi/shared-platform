@@ -268,7 +268,7 @@ describe('Radio', () => {
 
     it('zeroes the UA margin, and the page can finally see it', () => {
       // Asserted at last: the refusal above it dated from the page that loaded
-      // Preflight, which ADR-0022 removed — the suite now renders on the page a
+      // Preflight, which ADR-0018 removed — the suite now renders on the page a
       // consumer actually has, so deleting `margin: 0` turns this red.
       const { container } = render(
         <label>

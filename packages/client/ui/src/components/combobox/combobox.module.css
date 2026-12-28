@@ -12,7 +12,7 @@
 @reference '@fmmenchi/tokens/styles/tailwind.css';
 @reference '../../styles/utilities.css';
 
-/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0011) so a
+/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0018) so a
    consumer's unlayered css overrides them without a specificity war. `@import`
    and `@reference` stay above the layer; `:root` tokens stay unlayered. */
 @layer fmmenchi {
@@ -106,11 +106,11 @@
      *
      * The EXIT is not missing, it is impossible: a popover's `beforetoggle` in
      * the closing direction is `cancelable: false` in all three engines, so
-     * nothing can delay the close long enough to animate it (ADR-0009, and the
+     * nothing can delay the close long enough to animate it (ADR-0018, and the
      * tooltip's stylesheet records the measurement). Only `Dialog` can, because
      * a `<dialog>`'s `cancel` IS cancelable.
      *
-     * `@starting-style` is Baseline "newly" (ADR-0010, progressive
+     * `@starting-style` is Baseline "newly" (ADR-0017, progressive
      * enhancement): where it is missing the list simply appears, which is what
      * it did everywhere until this rule. No `use-baseline` disable comment,
      * because that rule explicitly does not read `*.module.css`.

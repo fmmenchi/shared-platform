@@ -7,7 +7,7 @@ name: Security
 # Slack, while this one wants the cache ON and needs no alert, because a PR already shows a red
 # check. One file could not express both without an `if:` on every line that differs.
 #
-# See ADR-0007 for why the scan is a workspace-level concern rather than a per-project one.
+# See ADR-0029 for why the scan is a workspace-level concern rather than a per-project one.
 #
 # The steps are the toolkit's own bricks, wired here. There used to be a
 # `security.reusable.yml` that this file called in one line, and it was deleted: GitHub only

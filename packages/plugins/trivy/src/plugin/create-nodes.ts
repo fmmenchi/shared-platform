@@ -86,10 +86,10 @@ export function sbomTarget(): Targets[string] {
  * workspace has none), and `sbom` onto **every other project with a package.json**.
  *
  * Why the scan is on the root: it runs from `context.root` whatever project hosts it
- * (ADR-0007), so the host is pure ceremony, and one host means `nx run-many -t scan-docker`
+ * (ADR-0029), so the host is pure ceremony, and one host means `nx run-many -t scan-docker`
  * can never repeat the same workspace-wide scan N times.
  *
- * Why `sbom` is on everything (ADR-0031): any project with a package.json HAS a dependency
+ * Why `sbom` is on everything (ADR-0029): any project with a package.json HAS a dependency
  * closure, so being describable is a fact, not a policy. Which releases carry a bill of
  * materials is the policy — and it already lives where it belongs, in the release record the
  * CI reads: whatever nx released gets one. An earlier design put that decision in the

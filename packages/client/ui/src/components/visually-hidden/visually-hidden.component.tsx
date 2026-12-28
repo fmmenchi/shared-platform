@@ -15,7 +15,7 @@ import styles from './visually-hidden.module.css';
  * an alert, the "(opens in a new tab)" after a link, the heading a section owes
  * the document outline but the design does not draw.
  *
- * WHY THIS EARNS ITS PLACE under ADR-0016, which reads the other way at first:
+ * WHY THIS EARNS ITS PLACE under ADR-0002, which reads the other way at first:
  * an element whose job is a few CSS declarations does not earn one. It passes
  * on the ADR's positive test — "an element is justified only by something it
  * does that the alternative cannot" — and the alternative genuinely cannot. The

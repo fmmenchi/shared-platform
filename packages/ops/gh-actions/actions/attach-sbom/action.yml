@@ -74,7 +74,7 @@ runs:
           # The release names the package; the asset just needs to say what it is.
           out="sbom.cdx.json"
           # No "does this project have an sbom target?" question any more: every project with
-          # a package.json infers one (ADR-0031). What decides who gets a bill of materials is
+          # a package.json infers one (ADR-0029). What decides who gets a bill of materials is
           # this loop — the release record, plus `project` for a tag several projects share.
           # `--packageVersion`, from the record: this job has its own fresh checkout, where
           # package.json still holds the PRE-release version (nx does not commit its bumps),

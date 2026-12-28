@@ -22,7 +22,7 @@ const example = (onOpenChange?: (open: boolean) => void) => (
 describe('Popover', () => {
   it('adds no element of its own', () => {
     const { container } = render(example());
-    // The root is wiring, not markup (ADR-0016): the first child is the
+    // The root is wiring, not markup (ADR-0002): the first child is the
     // trigger, not a wrapper the layout has to account for.
     expect(container.firstElementChild?.tagName).toBe('BUTTON');
   });

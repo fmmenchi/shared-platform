@@ -32,7 +32,7 @@
   (serialized by a `concurrency` group). Auth is the built-in `GITHUB_TOKEN`
   (`contents:write` + `packages:write`) — no PAT.
 - **The release is `@fmmenchi/nx-release`**, an Nx plugin that infers `release` and `release-preview`
-  on the root project (ADR-0038). CI runs the first; both read the same options in `nx.json`.
+  on the root project (ADR-0029). CI runs the first; both read the same options in `nx.json`.
 - **A package is released when what a consumer installs has changed** (`onlyChanged: true`). Since its
   last tag, either a releasing commit touched its own files or those of a project it inlines, or it
   publishes the exact version (`workspace:*`) of a package being released. Dev dependencies and peers

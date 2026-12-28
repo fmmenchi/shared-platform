@@ -1,8 +1,7 @@
 # UI & design system — agent doctrine
 
 The design system lives in `client/` as two packages (foundations in
-[ADR-0001](../../apps/docusaurus/docs/adr/0001-ui-library-foundations.md); the port package was later
-absorbed, [ADR-0006](../../apps/docusaurus/docs/adr/0006-absorb-ui-ports.md)): `@fmmenchi/tokens`
+[ADR-0002](../../apps/docusaurus/docs/adr/0002-ui-library-foundations-decision.md)): `@fmmenchi/tokens`
 (design tokens), `@fmmenchi/ui` (components + the injection-port types it re-exports). Dependencies
 point downward: `ui → tokens`.
 
@@ -20,7 +19,7 @@ This spoke is the **cross-package doctrine** (the why/what). For **how to author
   `UiProvider`. DS micro-copy is
   self-contained and colocated; `direction` is derived from the locale
   (`Intl.Locale.maximize().script`), never injected. Port design in
-  [ADR-0001](../../apps/docusaurus/docs/adr/0001-ui-library-foundations.md).
+  [ADR-0002](../../apps/docusaurus/docs/adr/0002-ui-library-foundations-decision.md).
 - **Icons: artwork is app content, the DS owns the seam.** An icon set is brand identity (like a
   colour preset) → it lives app-side, injected via the `IconRenderer` port / `icon` props. Injected
   icons must satisfy the contract documented on `IconRenderer` (`currentColor`, square viewBox,
@@ -49,7 +48,7 @@ This spoke is the **cross-package doctrine** (the why/what). For **how to author
   - **Half a copy is the dangerous kind.** `NavGroup` hand-rolled its button with `border: 0;
 background: none` — the first two lines of what `button.module.css` does — and stopped there,
     so it shipped with no `focus-visible` ring at all. Found by review, invisible to every test,
-    because the test page has no Preflight (ADR-0022): the defect only appears on a consumer's page.
+    because the test page has no Preflight (ADR-0018): the defect only appears on a consumer's page.
   - **A policy copied N times needs N places to change.** `min-height: 2.75rem` under
     `(pointer: coarse)` is written in `menu-item`, `nav-link` and `nav-group` — three copies of one
     decision — which is why the controls' own 44px rule had to be held together by a cross-cutting

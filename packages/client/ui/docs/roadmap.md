@@ -64,7 +64,7 @@ the chips as the next commit on the combobox. The first of those now points at a
 component by name; the other two point at the multi-select, which is UNBLOCKED
 rather than done — a commit on a shipped component rather than a decision for
 this page. What `Tag` cost is
-recorded in [ADR-0035](../../adr/0035-a-tag-is-a-value-you-can-take-back.md),
+recorded in [ADR-0013](../../adr/0013-form-controls-contract.md),
 because the boundary it draws — against `Badge` on one side and `Toggle` on the
 other — is the kind that is easy to cross by accident.
 
@@ -102,7 +102,7 @@ the component itself expires the moment the queue in front of it does.
   two decisions raw markup fuses into one, with the visual one winning. Body copy has no such
   fusion: a `<p>` carries no level and anchors no navigation, so making it larger or quieter
   corrupts nothing. "The other half of the pairing" is an argument from symmetry with other design
-  systems, which ADR-0016 does not accept as a reason for an element. The two gaps it claimed are
+  systems, which ADR-0002 does not accept as a reason for an element. The two gaps it claimed are
   already closed — `baseline.css` gives the page `--fm-font-sans` and the foreground role, and
   `muted-foreground` is a contract role whose Tailwind bridge coverage `tokens.test.ts` enforces, so
   `text-muted-foreground` compiles. A `Text` would also reintroduce polymorphic `as`, which
@@ -113,15 +113,9 @@ the component itself expires the moment the queue in front of it does.
   `02:30 PM` for the first and `٠٢:٣٠ م` for the last — the same ceiling, and worse, because the
   control follows the operating system's regional format rather than even the locale the engine
   reports. So `TimeInput` and `FormTimeInput` are built and `type="time"` is refused, on the
-  argument ADR-0027's time amendment records. What stays deferred is a time PICKER: a set of
+  argument ADR-0027 records. What stays deferred is a time PICKER: a set of
   available slots is a consumer's data rendered as a `Select` or a list, not a grid this package
   must draw.
-- **Date ranges.** `Calendar` picks one day, deliberately: a range is where the cost curve turns —
-  two ends, a hovered preview between them, and a keyboard contract that has to say which end is
-  moving — and it is the piece MUI charges for. It needs its own justification and its own ADR
-  amendment, not a prop. When it comes it will be `DateRangePicker`, a **sibling** of `DatePicker`
-  rather than a flag on it, for the same reason: two carriers, constraints that run between the
-  fields rather than within one, and a selection model the single-day grid does not have.
 
 ## Keeping it true
 

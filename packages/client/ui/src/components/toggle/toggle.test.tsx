@@ -10,7 +10,7 @@ describe('Toggle', () => {
   it('is a button that carries its state, not a checkbox or a switch', () => {
     render(<Toggle>Bold</Toggle>);
 
-    // The boundary this component draws (ADR-0024), asserted rather than
+    // The boundary this component draws (ADR-0013), asserted rather than
     // described: a toggle announces "button, pressed". If either of the other
     // two roles ever appears here, the wrong one of the three was shipped.
     const toggle = screen.getByRole('button', { name: 'Bold' });

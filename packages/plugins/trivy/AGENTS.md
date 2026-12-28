@@ -62,7 +62,7 @@ pnpm-lock.yaml` in an npm consumer (measured against a scratch npm workspace). T
 
 ## Rules
 
-- **Workspace-level by design** ([ADR-0007](../../../apps/docusaurus/docs/adr/0007-security-scanning-workspace-level.md),
+- **Workspace-level by design** ([ADR-0029](../../../apps/docusaurus/docs/adr/0029-infer-facts-generate-policy.md),
   [concepts](./docs/concepts/index.md)): one scan of `.` is correct, not per-project. Per-app
   image/Dockerfile scanning is a future executor for consumer repos that ship deployable apps.
 - **Trivy is an external CLI.** A missing binary (`trivy`, or `docker` for the docker runner) fails
@@ -72,8 +72,7 @@ pnpm-lock.yaml` in an npm consumer (measured against a scratch npm workspace). T
   named **`init`** for the same reason, and cannot be renamed: `nx add <plugin>` invokes
   `<plugin>:init` by name and **silently no-ops** when it is missing (Nx catches the lookup and moves
   on), so a `trivy-init` would make `nx add` install the package and do nothing, with no error.
-- **Infer what is a fact, generate what is a policy** ([ADR-0029](../../../apps/docusaurus/docs/adr/0029-infer-facts-generate-policy.md)),
-  with the sharper form from [ADR-0031](../../../apps/docusaurus/docs/adr/0031-being-describable-is-a-fact.md):
+- **Infer what is a fact, generate what is a policy** ([ADR-0029](../../../apps/docusaurus/docs/adr/0029-infer-facts-generate-policy.md)):
   infer when the target's presence carries no information and the facts arrive at runtime.
   `scan` is inferred onto exactly one host (the root project) because the scan is workspace-wide
   whatever holds it, and one host keeps `run-many` from repeating it N times. `sbom` is inferred onto

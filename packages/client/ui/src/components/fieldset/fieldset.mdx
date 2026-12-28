@@ -29,7 +29,7 @@ share is written once in
 
 ## Props
 
-Each part is a component in its own right (ADR-0014), so each has its own tab here, because what you
+Each part is a component in its own right (ADR-0019), so each has its own tab here, because what you
 compose is a Fieldset.
 
 <Controls of={FieldsetStories.Default} />
@@ -137,7 +137,7 @@ long unbreakable token — now paints outside the box instead of widening it. Gi
 
 ### Import an unlayered CSS reset _before_ this stylesheet
 
-Every DS rule ships inside the `fmmenchi` cascade layer (ADR-0011) so your unlayered CSS wins without a
+Every DS rule ships inside the `fmmenchi` cascade layer (ADR-0018) so your unlayered CSS wins without a
 specificity fight. That is what you want for theming — but it also means an unlayered `fieldset {}`
 rule beats our UA reset. Import `normalize.css`/`sanitize.css` (or any base layer that styles
 `fieldset`/`legend`) **before** `@fmmenchi/ui/style.css`, or the groove padding and

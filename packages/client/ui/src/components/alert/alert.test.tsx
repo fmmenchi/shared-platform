@@ -34,7 +34,7 @@ describe('Alert', () => {
       </Alert>,
     );
 
-    // This package ships no Preflight (ADR-0022), so `<p>`'s `margin-block: 1em`
+    // This package ships no Preflight (ADR-0018), so `<p>`'s `margin-block: 1em`
     // is LIVE in every consumer — and the title is a `<p>`. Measured from the
     // toast, it added 28px to a 44px message and was most of the difference
     // between a message and a block. Vertical rhythm belongs to the container,

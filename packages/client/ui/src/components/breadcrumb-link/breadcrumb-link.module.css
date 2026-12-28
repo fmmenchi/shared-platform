@@ -23,7 +23,7 @@
      nothing. A slash rather than a chevron because it is direction-neutral —
      the one separator that needs no RTL flip. */
   .item + .item::before {
-    /* TWO declarations, the ADR-0010 shape (ledger row in known-issues.md,
+    /* TWO declarations, the ADR-0017 shape (ledger row in known-issues.md,
        Widely ~2027-01): the alternative-text syntax is Baseline Newly, so an
        engine without it drops that declaration ENTIRELY — and with it the
        glyph and the spacing that ride on this pseudo. The plain form first

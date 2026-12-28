@@ -3,8 +3,8 @@
 Locale-aware formatting of dates, numbers and money — one answer per value, shared by the client and
 the server. Part of `shared-platform`; workspace contract in [../../../AGENTS.md](../../../AGENTS.md).
 Scope `shared`, type `util`. Built under the cross-app + framework-agnostic bar of
-[ADR-0008](../../../apps/docusaurus/docs/adr/0008-cross-app-framework-agnostic-layers.md), and
-decided in [ADR-0026](../../../apps/docusaurus/docs/adr/0026-formatting-is-a-shared-layer.md).
+[ADR-0008](../../../apps/docusaurus/docs/adr/0008-cross-app-framework-agnostic-layers.md), which also
+records what this layer decided.
 
 ## Commands
 

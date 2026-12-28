@@ -17,4 +17,4 @@ The whole `.prettierrc`, quotes included:
 Changing an option reformats every consumer, so it is always a breaking change.
 
 The [package page](./docs/index.md) has the full reference. Decision:
-[ADR-0037](../../../apps/docusaurus/docs/adr/0037-shared-lint-and-format-configs.md).
+[ADR-0029](../../../apps/docusaurus/docs/adr/0029-infer-facts-generate-policy.md).

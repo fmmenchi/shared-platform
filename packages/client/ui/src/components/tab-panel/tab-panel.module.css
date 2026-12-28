@@ -8,7 +8,7 @@
        that actually defends it from inside a cascade layer.
 
        Its UA rule is `display: none`, which any author declaration beats. This
-       package ships everything inside `@layer fmmenchi` (ADR-0011), and a
+       package ships everything inside `@layer fmmenchi` (ADR-0018), and a
        layered rule loses to EVERY unlayered one regardless of specificity — so
        the first version of this line, written plainly right under a comment
        claiming it could not be beaten, was beaten by `.myPanel { display: grid }`

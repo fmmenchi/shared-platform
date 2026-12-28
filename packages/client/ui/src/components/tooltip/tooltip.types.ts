@@ -14,7 +14,7 @@ export interface TooltipProps {
   /**
    * The trigger: exactly ONE element, which receives the hover and focus
    * handlers, the ref and `aria-describedby`. It is cloned rather than wrapped,
-   * so the tooltip adds no element of its own (ADR-0016) — the trigger must
+   * so the tooltip adds no element of its own (ADR-0002) — the trigger must
    * therefore accept a `ref` and spread the props it is given, which every
    * design-system component does.
    */

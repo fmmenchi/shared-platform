@@ -61,7 +61,7 @@ token variables re-theme the components, no rebuild.
 #### Overriding a component's styles
 
 A plain rule of yours wins. Everything the design system ships lives inside `@layer fmmenchi`, and
-an unlayered rule beats a layered one whatever its specificity (ADR-0011) — no `!important` and no
+an unlayered rule beats a layered one whatever its specificity (ADR-0018) — no `!important` and no
 specificity war.
 
 If your own CSS is layered too — several frameworks put their utilities in a layer — then it is

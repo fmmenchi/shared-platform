@@ -6,7 +6,7 @@
  */
 @reference '@fmmenchi/tokens/styles/tailwind.css';
 
-/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0011) so a
+/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0018) so a
    consumer's unlayered css overrides them without a specificity war. */
 @layer fmmenchi {
   /* `gap` is the only spacing decision the group makes: whatever you inset beside
@@ -17,7 +17,7 @@
      and a form row would not line up. A shadow paints in the same place and takes
      no space, which is what lets the height stay the control's. */
   .group {
-    /* DECLARED, not inherited. The shipped CSS carries no Preflight (ADR-0022),
+    /* DECLARED, not inherited. The shipped CSS carries no Preflight (ADR-0018),
        so a consumer's page leaves this `content-box` — and the forced-colors
        block below swaps the inset shadow for a REAL border, whose 1px (2px when
        invalid) then lands outside `width: 100%`. Measured in a 300px container:
@@ -62,7 +62,7 @@
 
   /* Content inset beside the control — an icon, a prefix — reads as secondary and
      must not collapse when the field is narrow. No element of its own: this is the
-     whole of what a slot component would have carried (ADR-0016).
+     whole of what a slot component would have carried (ADR-0002).
 
      `:not(input, select, textarea)`, not `:not(input)` — the affix bucket is
      everything that is NOT a form control, and the old selector said "not an
