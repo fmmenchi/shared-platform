@@ -37,4 +37,16 @@ describe('the simple mode', () => {
     },
     30_000,
   );
+
+  // Each of these once stopped the generator: a value fitted to the sRGB boundary, then
+  // rounded past it. The grid never lands there, so they are named.
+  it.each(['#3ecf8e', '#3aa85b', '#cb3bff', '#fc8e00', '#00cc95', '#205cff'])(
+    'is allowed for %s, which sits on the gamut boundary',
+    (primary) => {
+      const { light, dark } = completeTheme(reference, { primary });
+
+      expect(problems(light.declarations)).toEqual([]);
+      expect(problems(dark.declarations)).toEqual([]);
+    },
+  );
 });

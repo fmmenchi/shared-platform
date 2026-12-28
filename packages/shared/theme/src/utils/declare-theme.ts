@@ -14,6 +14,10 @@ const brandFamilies = new Set<string>(PALETTE_FAMILIES);
  */
 const round = (value: number, places: number) => Number(value.toFixed(places));
 
+/** The hair keeps a ratio of exactly 1 from landing on 0.9999. */
+const floor = (value: number, places: number) =>
+  Math.floor(value * 10 ** places + 1e-6) / 10 ** places;
+
 interface Channels {
   readonly l: number;
   readonly c: number;
@@ -24,7 +28,11 @@ function channelsOf(css: string): Channels {
   const parsed = toOklch(parseColor(css));
   if (!parsed) throw new Error(`Not a colour: ${JSON.stringify(css)}.`);
   // A grey has no hue; zero is the convention and is unobservable at chroma 0.
-  return { l: parsed.l, c: parsed.c, h: parsed.h ?? 0 };
+  return {
+    l: round(parsed.l, 4),
+    c: round(parsed.c, 4),
+    h: round(parsed.h ?? 0, 2),
+  };
 }
 
 /**
@@ -34,10 +42,13 @@ function channelsOf(css: string): Channels {
  * READ BACK OUT OF THE GENERATED RUNG rather than from the ramp, because
  * `generatePalette` clamps chroma into sRGB. Taking the ratio of what survived gives an
  * expression that resolves to that exact colour, with nothing left for a browser to clamp.
+ *
+ * The ratio is against the base AS WRITTEN and FLOORED: a rung often sits on the gamut
+ * boundary, and a ratio rounded up put `#205cff`'s outside it.
  */
 function relativeRung(family: string, base: Channels, rung: Channels): string {
   const offset = round(rung.l - base.l, 4);
-  const factor = base.c < 1e-6 ? 1 : round(rung.c / base.c, 4);
+  const factor = base.c < 1e-6 ? 1 : floor(rung.c / base.c, 4);
 
   const l =
     offset === 0
@@ -65,8 +76,7 @@ export function declareTheme(
 
   for (const family of PALETTE_FAMILIES) {
     const { l, c, h } = channelsOf(bases[family]);
-    declarations[`--fm-palette-${family}-base`] =
-      `oklch(${round(l, 4)} ${round(c, 4)} ${round(h, 2)})`;
+    declarations[`--fm-palette-${family}-base`] = `oklch(${l} ${c} ${h})`;
   }
 
   for (const family of PALETTE_FAMILIES) {
