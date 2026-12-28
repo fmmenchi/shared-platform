@@ -77,12 +77,16 @@ export function relativeRung(
   const offset = round(rung.l - base.l, 4);
   const factor = base.c < 1e-6 ? 1 : floor(rung.c / base.c, 4);
 
-  const l =
-    offset === 0
-      ? 'l'
-      : `calc(l ${offset > 0 ? '+' : '-'} ${Math.abs(offset)})`;
+  // A rung keeps its base's hue. A colour picked elsewhere may miss it by a fraction of a
+  // degree, when the base went through a hex; a grey has none to miss.
+  const turn = rung.c === 0 ? 0 : round(rung.h - base.h, 2);
+
+  const moved = (channel: string, by: number) =>
+    by === 0
+      ? channel
+      : `calc(${channel} ${by > 0 ? '+' : '-'} ${Math.abs(by)})`;
   const c = factor === 1 ? 'c' : `calc(c * ${factor})`;
-  return `oklch(from var(--fm-palette-${family}-base) ${l} ${c} h)`;
+  return `oklch(from var(--fm-palette-${family}-base) ${moved('l', offset)} ${c} ${moved('h', turn)})`;
 }
 
 /**

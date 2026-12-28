@@ -25,16 +25,17 @@ One colour is enough. The others (`--secondary`, `--accent`, `--negative`, `--su
 ```
 Your colours, and the closest the contract allows:
   light primary: #ff5a5f → #ff5a5f
-  dark  primary: #ff5a5f → #ff8481
+  dark  primary: #ff5a5f → #ff5a5f
 ```
 
 :::info[Why the colour can change]
 
 The text on a button has to be readable, in white or in dark. A few mid-tones allow neither, so the
-generator uses the closest colour that does.
+generator uses the closest colour that does. In the dark theme a dark brand is also lightened until the
+button shows on the page: `#1e3a8a` is.
 
 Checkboxes, tabs and other marks are told from the page by their colour alone. With a light brand they
-use a darker version of it.
+use a darker version of it, and in the dark theme a lighter one.
 
 :::
 

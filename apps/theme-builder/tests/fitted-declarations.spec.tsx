@@ -1,5 +1,11 @@
-import { completeTheme, type Bases } from '@fmmenchi/theme';
+import {
+  COLOR_ROLES,
+  completeTheme,
+  toTheme,
+  type Bases,
+} from '@fmmenchi/theme';
 import { act, render } from '@testing-library/react';
+import { differenceEuclidean } from 'culori';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { useBuiltTheme } from '../app/shared/state/use-built-theme';
@@ -70,12 +76,21 @@ describe('the roles the wizard starts from', () => {
 
     const { light, dark } = completeTheme(reference, picked);
     for (const [scheme, expected] of Object.entries({ light, dark })) {
+      // As colour: the wizard's bases are hex, and rounding to one moves a dark role by
+      // less than anybody can see.
       const roles = (declarations: Record<string, string> = {}) =>
-        Object.entries(declarations).filter(([name]) =>
-          name.startsWith('--fm-color-'),
-        );
+        COLOR_ROLES.map((name) => {
+          const theme = toTheme(new Map(Object.entries(declarations)));
+          return [name, theme[name]] as const;
+        });
       const built = wizard().built.themes?.[scheme as 'light' | 'dark'];
-      expect(roles(built?.declarations)).toEqual(roles(expected.declarations));
+      const theirs = roles(expected.declarations);
+      const apart = roles(built?.declarations).filter(
+        ([, colour], index) =>
+          differenceEuclidean('oklab')(colour, theirs[index]?.[1] ?? '') >
+          0.003,
+      );
+      expect(apart).toEqual([]);
     }
   });
 

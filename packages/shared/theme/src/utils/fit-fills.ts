@@ -1,8 +1,19 @@
-import { clampChroma, converter, differenceEuclidean, parse } from 'culori';
+import {
+  clampChroma,
+  converter,
+  differenceEuclidean,
+  parse,
+  wcagContrast,
+} from 'culori';
 
 import { generatePalette } from '../palette.js';
 import { toTheme, validateTheme } from '../theme.js';
-import { colorVar, MARK_FAMILIES, PALETTE_FAMILIES } from '../tokens.types.js';
+import {
+  ACTION_FAMILIES,
+  colorVar,
+  MARK_FAMILIES,
+  PALETTE_FAMILIES,
+} from '../tokens.types.js';
 import {
   baseChannels,
   channelsOf,
@@ -14,93 +25,113 @@ import type { Bases, Ramp } from '../palette.js';
 import type { ColorRole, PaletteFamily } from '../tokens.types.js';
 import type { Declarations } from '../theme.types.js';
 
-/**
- * The roles that paint a family's own colour. The first is the fill; the rest are its
- * states.
- */
-export const FILLS: ReadonlyArray<
-  readonly [family: PaletteFamily, roles: readonly ColorRole[]]
+type ActionFamily = (typeof ACTION_FAMILIES)[number];
+
+/** What somebody presses, and the colour it is painted with. */
+const ACTIONS: ReadonlyArray<
+  readonly [family: PaletteFamily, role: ActionFamily]
 > = [
-  ['primary', ['primary', 'primary-hover', 'primary-active']],
-  ['secondary', ['secondary', 'secondary-hover', 'secondary-active']],
-  ['accent', ['accent', 'accent-hover', 'accent-active']],
-  ['negative', ['destructive', 'destructive-hover', 'destructive-active']],
-  ['negative', ['error']],
-  ['success', ['success']],
-  ['warning', ['warning']],
-  ['info', ['info']],
+  ['primary', 'primary'],
+  ['secondary', 'secondary'],
+  ['accent', 'accent'],
+  ['negative', 'destructive'],
 ];
+
+/** Read as text on the page too, so they stay on a rung. */
+const STATUSES: ReadonlyArray<
+  readonly [family: PaletteFamily, role: ColorRole]
+> = [
+  ['negative', 'error'],
+  ['success', 'success'],
+  ['warning', 'warning'],
+  ['info', 'info'],
+];
+
+/** The roles that paint a family's own colour. */
+export const FILLS = [...ACTIONS, ...STATUSES];
 
 /** Some roles, and what each would be declared as. */
 type Candidate = ReadonlyArray<readonly [role: ColorRole, value: string]>;
-
-type MarkFamily = (typeof MARK_FAMILIES)[number];
 
 const distance = differenceEuclidean('oklab');
 const toOklch = converter('oklch');
 
 /** How far a fill may leave the picked colour, and in what steps. */
-const FARTHEST = 0.3;
+const FARTHEST = 0.6;
 const STEP = 0.01;
 /** What hover adds, and active adds again. */
 const STATE = 0.035;
 /** Past these a fill has no room left to lighten, or to darken, that anybody could see. */
 const NEAR_WHITE = 0.88;
 const NEAR_BLACK = 0.2;
+/** What a fill owes the surface of a dark page: a navy on it has no hue to be seen by. */
+const ON_DARK = 3;
 
-/** The rungs of one family, nearest to the picked colour first. */
+/** The rungs of one family, nearest to its base first. */
 function* rungs(
   family: PaletteFamily,
-  roles: readonly ColorRole[],
+  role: ColorRole,
   palette: Record<number, string>,
   ramp: Ramp,
-  picked: string,
+  base: string,
 ): Generator<Candidate> {
   const nearest = ramp
-    .slice(0, ramp.length - roles.length + 1)
-    .map((rung, index) => ({
-      index,
-      apart: distance(palette[rung.step] as string, picked),
+    .map(({ step }) => ({
+      step,
+      apart: distance(palette[step] as string, base),
     }))
     .sort((a, b) => a.apart - b.apart);
 
-  for (const { index } of nearest) {
-    yield roles.map((role, state) => {
-      const { step } = ramp[index + state] as Ramp[number];
-      return [role, `var(--fm-palette-${family}-${step})`] as const;
-    });
+  for (const { step } of nearest) {
+    yield [[role, `var(--fm-palette-${family}-${step})`]];
   }
 }
 
 /**
  * The picked colour as a button, then ever further from it: at each distance with the
- * reference's own text and with the page's, and its states moving away from that text
- * (ADR-0033 §7).
+ * white text and with dark, and its states moving away from that text (ADR-0033 §7).
+ *
+ * WRITTEN OFF THE THEME'S BASE, which in a dark theme is not the picked colour: that one
+ * is made for a dark page, and the marks and the links are what need it.
  *
  * The disabled fill gives way too, to its paler neighbour: it is a pale rung, and a pale
  * brand was pushed off its own colour to stay apart from it.
  */
 function* fills(
-  family: MarkFamily,
-  picked: string,
+  family: PaletteFamily,
+  role: ActionFamily,
+  colour: string,
   ramp: Ramp,
   vars: Declarations,
 ): Generator<Candidate> {
-  const base = baseChannels(picked);
-  const inks = [`--fm-color-${family}-foreground`, '--fm-color-foreground'].map(
-    (name) => {
-      const value = vars.get(name) as string;
-      const ink = toOklch(parse(resolveCssVar(value, vars)));
-      return { value, lightens: (ink?.l ?? 1) < 0.5 };
-    },
-  );
+  const base = channelsOf(vars.get(`--fm-palette-${family}-base`) as string);
+  const picked = baseChannels(colour);
+  const resolved = (name: ColorRole) =>
+    resolveCssVar(vars.get(colorVar(name)) as string, vars);
+  const lightness = (css: string) => toOklch(parse(css))?.l ?? 1;
+
+  const dark = lightness(resolved('background')) < 0.5;
+  const card = resolved('card');
+  const shows = (fill: string) =>
+    !dark || wcagContrast(resolveCssVar(fill, vars), card) >= ON_DARK;
+
+  // White first, then the dark ink this theme already writes with.
+  const inks = (
+    [
+      'primary-foreground',
+      dark ? 'primary-mark-foreground' : 'foreground',
+    ] as const
+  ).map((name) => ({
+    value: vars.get(colorVar(name)) as string,
+    lightens: lightness(resolved(name)) < 0.5,
+  }));
 
   const rung = (step: number) => `var(--fm-palette-${family}-${step})`;
-  const disabled = vars.get(`--fm-color-${family}-disabled`) as string;
+  const disabled = vars.get(`--fm-color-${role}-disabled`) as string;
   const index = ramp.findIndex(({ step }) => rung(step) === disabled);
   const paler = ramp[index - 1];
   const disabledText = vars.get(
-    `--fm-color-${family}-disabled-foreground`,
+    `--fm-color-${role}-disabled-foreground`,
   ) as string;
   // Its text is on that neighbour already, so the two change places.
   const unavailable: ReadonlyArray<readonly [fill: string, text: string]> =
@@ -113,28 +144,35 @@ function* fills(
 
   // Just inside the boundary, so rounding cannot carry it out.
   const at = (l: number) => {
-    const { c } = clampChroma({ mode: 'oklch', ...base, l }, 'oklch', 'rgb');
-    const inside = `oklch(${l} ${c * 0.995} ${base.h})`;
+    const { c } = clampChroma({ mode: 'oklch', ...picked, l }, 'oklch', 'rgb');
+    const inside = `oklch(${l} ${c * 0.995} ${picked.h})`;
     return relativeRung(family, base, channelsOf(inside));
   };
 
+  const isBase =
+    base.l === picked.l && base.c === picked.c && base.h === picked.h;
+  const exact = isBase
+    ? `var(--fm-palette-${family}-base)`
+    : relativeRung(family, base, picked);
+
   for (let shift = 0; shift <= FARTHEST; shift += STEP) {
-    for (const l of shift === 0 ? [base.l] : [base.l - shift, base.l + shift]) {
+    const { l: start } = picked;
+    for (const l of shift === 0 ? [start] : [start - shift, start + shift]) {
       if (l < 0 || l > 1) continue;
-      const exact = `var(--fm-palette-${family}-base)`;
       for (const fill of shift === 0 ? [exact, at(l)] : [at(l)]) {
+        if (!shows(fill)) continue;
         for (const { value, lightens } of inks) {
           const up = l < NEAR_BLACK || (lightens && l <= NEAR_WHITE);
           const from = Math.max(l, up ? NEAR_BLACK : 0);
           const way = up ? STATE : -STATE;
           for (const [off, offText] of unavailable) {
             yield [
-              [family, fill],
-              [`${family}-foreground`, value],
-              [`${family}-hover`, at(from + way)],
-              [`${family}-active`, at(from + way * 2)],
-              [`${family}-disabled`, off],
-              [`${family}-disabled-foreground`, offText],
+              [role, fill],
+              [`${role}-foreground`, value],
+              [`${role}-hover`, at(from + way)],
+              [`${role}-active`, at(from + way * 2)],
+              [`${role}-disabled`, off],
+              [`${role}-disabled-foreground`, offText],
             ];
           }
         }
@@ -142,9 +180,6 @@ function* fills(
     }
   }
 }
-
-const isMarked = (family: PaletteFamily): family is MarkFamily =>
-  (MARK_FAMILIES as readonly string[]).includes(family);
 
 /**
  * Point the roles of the PICKED families at the legal colours closest to what was picked.
@@ -157,14 +192,15 @@ const isMarked = (family: PaletteFamily): family is MarkFamily =>
  * NOT A SOLVER. Candidates in order of distance, `validateTheme` as the judge, and the
  * first that breaks nothing stays. When none is legal the reference's own stays.
  *
- * FOR A LIGHT THEME. A dark one derives a base for its own lightness, so its reference
- * rung already is that base.
+ * BOTH SCHEMES, ONE RULE. `bases` are the theme's own, and `colours` what was picked: the
+ * same in light, while a dark theme derives its bases from them.
  */
 export function fitFills(
   declared: Declarations,
   bases: Bases,
   ramp: Ramp,
   picked: readonly PaletteFamily[],
+  colours: Bases = bases,
 ): Map<string, string> {
   const palette = generatePalette(bases, ramp);
 
@@ -199,17 +235,18 @@ export function fitFills(
     }
   };
 
-  for (const [family, roles] of FILLS) {
-    if (!picked.includes(family)) continue;
-    const from = (these: readonly ColorRole[]) =>
-      rungs(family, these, palette[family], ramp, bases[family]);
+  const nearest = (family: PaletteFamily, role: ColorRole) =>
+    rungs(family, role, palette[family], ramp, bases[family]);
 
-    if (isMarked(family)) {
-      settle(from([`${family}-mark`]));
-      settle(fills(family, bases[family], ramp, vars));
-    } else {
-      settle(from(roles));
-    }
+  for (const family of MARK_FAMILIES) {
+    if (picked.includes(family)) settle(nearest(family, `${family}-mark`));
+  }
+  for (const [family, role] of ACTIONS) {
+    if (!picked.includes(family)) continue;
+    settle(fills(family, role, colours[family], ramp, vars));
+  }
+  for (const [family, role] of STATUSES) {
+    if (picked.includes(family)) settle(nearest(family, role));
   }
 
   return fitted;

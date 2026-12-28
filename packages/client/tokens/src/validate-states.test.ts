@@ -10,7 +10,7 @@ import { validateStates } from '@fmmenchi/theme';
 
 /**
  * Which way the states move is the fill's to choose (ADR-0033 §7), but both have to
- * move the same way. Asked of both schemes, because the shipped ones go opposite ways.
+ * move the same way. The shipped themes both darken, so the other way is made here.
  */
 
 const styles = join(dirname(fileURLToPath(import.meta.url)), 'styles');
@@ -21,9 +21,9 @@ const dark = toTheme(parseTheme(read('vars.css'), read('presets/dark.css')));
 
 describe('validateStates', () => {
   it('catches hover and active moving opposite ways', () => {
-    const darker = { ...dark, 'primary-hover': 'oklch(30% 0.13 256)' };
+    const apart = { ...dark, 'primary-hover': 'oklch(70% 0.13 256)' };
 
-    const messages = validateStates(validateRoles(darker).parsable).map(
+    const messages = validateStates(validateRoles(apart).parsable).map(
       (v) => v.message,
     );
     expect(messages.join('\n')).toMatch(
@@ -32,7 +32,12 @@ describe('validateStates', () => {
   });
 
   it('accepts either direction when both states share it', () => {
-    // The shipped dark preset lightens, and is allowed; the light one darkens.
+    const lightens = {
+      ...dark,
+      'primary-hover': 'oklch(70% 0.13 256)',
+      'primary-active': 'oklch(75% 0.13 256)',
+    };
+    expect(validateStates(validateRoles(lightens).parsable)).toEqual([]);
     expect(validateStates(validateRoles(dark).parsable)).toEqual([]);
     expect(validateStates(validateRoles(light).parsable)).toEqual([]);
   });

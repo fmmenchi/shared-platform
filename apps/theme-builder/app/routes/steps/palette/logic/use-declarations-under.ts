@@ -6,7 +6,10 @@ import {
   useDeclarations,
   type Scheme,
 } from '../../../../shared/state/declarations';
-import { fitToBrand } from '../../../../shared/state/fitted-declarations';
+import {
+  darkColours,
+  fitToBrand,
+} from '../../../../shared/state/fitted-declarations';
 import {
   repoint,
   useRoleOverrides,
@@ -23,17 +26,23 @@ export function useDeclarationsUnder(
   scheme: Scheme,
 ): (ramp: Ramp) => Declarations {
   const declared = useDeclarations(scheme);
-  const { bases, reference } = useBases();
+  const { bases, darkBases, reference } = useBases();
   const { overrides } = useRoleOverrides(scheme);
 
   return useCallback(
     (ramp) =>
       repoint(
         scheme === 'dark'
-          ? declared
+          ? fitToBrand(
+              declared,
+              darkBases,
+              reference,
+              ramp,
+              darkColours(bases, darkBases),
+            )
           : fitToBrand(declared, bases, reference, ramp),
         overrides,
       ),
-    [scheme, declared, bases, reference, overrides],
+    [scheme, declared, bases, darkBases, reference, overrides],
   );
 }

@@ -1,13 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import {
+  COLOR_ROLES,
+  fitFills,
   generatePalette,
   generateTheme,
   parseTheme,
   resolveCssVar,
   validateTheme,
+  type Declarations,
 } from '@fmmenchi/theme';
-import { converter, formatHex, parse } from 'culori';
+import { converter, differenceEuclidean, formatHex, parse } from 'culori';
 import { describe, expect, it } from 'vitest';
 
 import { REFERENCE_BASES, REFERENCE_DARK_BASES } from './reference';
@@ -27,7 +30,8 @@ import { DARK_REFERENCE_RAMP } from './reference';
  *
  *   1. the app's default dark bases ARE the shipped ones;
  *   2. the dark ramp over those bases reproduces every shipped dark rung;
- *   3. the theme that comes out is allowed by the contract.
+ *   3. the theme that comes out is allowed by the contract;
+ *   4. its buttons are what the rule makes of our own light bases.
  *
  * Read as a browser reads it — `vars.css` first, then the preset over it. Read alone
  * the preset does not resolve: it points at greys only `vars.css` declares.
@@ -122,6 +126,27 @@ describe('the dark theme', () => {
     const violations = validateTheme(theme);
 
     expect(violations, violations.map((v) => v.message).join('\n')).toEqual([]);
+  });
+
+  it('paints the shipped actions as the rule does from the light bases', () => {
+    // ADR-0033 §7, held the way the rungs above are: the preset is what the generator
+    // makes of our own brand. As colour, since the app's bases are hex.
+    const fitted = fitFills(
+      declared,
+      REFERENCE_DARK_BASES,
+      DARK_REFERENCE_RAMP,
+      families,
+      REFERENCE_BASES,
+    );
+    const build = (from: Declarations) =>
+      generateTheme(from, REFERENCE_DARK_BASES, DARK_REFERENCE_RAMP);
+    const [mine, theirs] = [build(fitted), build(declared)];
+    const apart = COLOR_ROLES.filter(
+      (role) =>
+        (differenceEuclidean('oklab')(mine[role], theirs[role]) ?? 1) > 0.003,
+    );
+
+    expect(apart).toEqual([]);
   });
 
   it('is a DIFFERENT shape from the light ramp, not a mirror', () => {

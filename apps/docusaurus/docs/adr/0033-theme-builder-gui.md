@@ -78,24 +78,31 @@ installed stylesheet and restated nowhere.
 
 ### 7 · A fill is the colour you picked, a state is a mark
 
-In a light theme a yellow brand used to get a brown button: `#ffd400` came out as `#776100`.
+A yellow brand used to get a brown button, `#ffd400` as `#776100`, and in dark a blue one got a pale one:
+the same brand read as two.
 
 1. **An action is painted with the fill, a state with the mark.** `primary`, `secondary` and `accent`
    have a `-mark` and a `-mark-foreground`, which makes 90 roles. What says _selected_, _on_, _current_
    or _how far_ uses the mark, because its colour is all that tells it from the page: it owes 3:1 to the
    surfaces it sits on. `Button`, `Badge` and `Tag` use the fill, which carries its own label.
+   `destructive` is a fill too.
 2. **A fill may be the base itself**, not only a rung: the pale rungs are washes, and the closest one to
    that yellow is a beige.
 3. **The text on a fill is white where white is legible, the page's dark ink where it is not.**
 4. **States move away from the text**: darker under white, lighter under dark, and darker again for a
    fill too close to white, lighter for one too close to black. The validator asks that hover and active are distinct and move the same way.
 5. **No floor is lowered**: 4.5:1 for text, 3:1 for marks and the focus ring, and APCA.
-6. **There is no fallback.** A theme without the marks is refused like any incomplete one.
+6. **Dark follows the same rule.** The fill is the colour picked for light, not the lighter base dark derives
+   for its marks and links. It owes 3:1 to the card as well, because a navy on a dark page has no hue to
+   be seen by: `#1e3a8a` is lightened until it does.
+7. **There is no fallback.** A theme without the marks is refused like any incomplete one.
 
 Measured on 360 colours, changing only `primary` and validating the whole light theme: none refused, and
 the fill is the picked colour below lightness 0.60 and above 0.65. In between, neither white nor dark text
 is legible on most colours, and the fill moves by about 0.03 in OKLab.
-`apps/theme-builder/tests/simple-mode.spec.ts` holds both.
+In dark, on 756 colours for each of the four actions: none refused, the fill is the picked colour above
+lightness 0.70, and below 0.50 it is lightened until it shows on the card.
+`apps/theme-builder/tests/simple-mode.spec.ts` holds them.
 
 ## Alternatives considered
 
@@ -110,7 +117,9 @@ is legible on most colours, and the fill moves by about 0.03 in OKLab.
 
 - Coral gets dark text: with white it is 3.1:1, a pair brands often ship and this contract refuses.
 - A light fill stands out from the page by hue and not by contrast. Its label and focus ring still do.
-- A yellow brand shows two yellows, a bright one on actions and a dark one on states.
+- A yellow brand shows two yellows, a bright one on actions and a dark one on states. In dark a blue one
+  shows two blues, the lighter on states.
+- In dark a button under white text darkens on hover, towards the page: below 3:1 for our own.
 - The status colours are also text on the page, so a light `warning` still darkens.
 - A change to the wizard alone releases the plugin, which carries it.
 

@@ -1,4 +1,5 @@
 import { completeTheme, toTheme, validateTheme } from '@fmmenchi/theme';
+import { wcagContrast } from 'culori';
 import { describe, expect, it } from 'vitest';
 
 import { hydrateDeclarations } from '../app/shared/state/declarations';
@@ -67,6 +68,41 @@ describe('the simple mode', () => {
       const { light } = completeTheme(reference, { [family]: picked });
       expect(light.fills[0]?.rendered).toBe(picked);
       expect(problems(light.declarations)).toEqual([]);
+    }
+  });
+
+  // The same button in both schemes, as long as it shows on a dark card.
+  it.each(['#635bff', '#dc2626', '#ff5a5f', '#a3e635', '#40e0d0', '#ffffff'])(
+    'keeps %s on a dark button',
+    (picked) => {
+      for (const family of ['primary', 'secondary', 'accent', 'negative']) {
+        const { dark } = completeTheme(reference, { [family]: picked });
+        expect(dark.fills[0]?.rendered).toBe(picked);
+        expect(problems(dark.declarations)).toEqual([]);
+      }
+    },
+  );
+
+  it.each(['#1e3a8a', '#2563eb', '#000000', '#3f1d0b'])(
+    'lightens %s until it shows on a dark card, and no further',
+    (primary) => {
+      const { dark } = completeTheme(reference, { primary });
+      const theme = toTheme(new Map(Object.entries(dark.declarations)));
+      const contrast = wcagContrast(theme.primary, theme.card);
+
+      expect(contrast).toBeGreaterThanOrEqual(3);
+      expect(contrast).toBeLessThan(3.3);
+      expect(problems(dark.declarations)).toEqual([]);
+    },
+  );
+
+  it('leaves the dark marks and links lighter than the button', () => {
+    const { dark } = completeTheme(reference, { primary: '#635bff' });
+
+    for (const role of ['primary-mark', 'link', 'ring']) {
+      expect(dark.declarations[`--fm-color-${role}`]).toBe(
+        'var(--fm-palette-primary-500)',
+      );
     }
   });
 
