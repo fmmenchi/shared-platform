@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
 import { Pagination } from './pagination.component.js';
 import { usePagination } from './use-pagination.js';
@@ -22,7 +22,7 @@ const columns: Column<Person>[] = [
   { key: 'city', header: 'Città' },
 ];
 
-const meta: Meta<typeof Pagination> = {
+const meta = preview.meta({
   title: 'Components/Navigation/Pagination',
   component: Pagination,
   argTypes: {
@@ -60,10 +60,7 @@ const meta: Meta<typeof Pagination> = {
       table: { type: { summary: '(page: number) => void' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Pagination>;
+});
 
 /**
  * A landmark, a list, and one control marked as the page you are on — in the
@@ -74,19 +71,19 @@ type Story = StoryObj<typeof Pagination>;
  * shrinks, which moves Next under the pointer between clicks and changes a
  * keyboard reader's tab count on every press.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: function Render() {
     const [page, setPage] = useState(1);
     return <Pagination page={page} pageCount={40} onPageChange={setPage} />;
   },
-};
+});
 
 /**
  * Wider shoulders. `siblingCount` decides how many pages sit either side of the
  * current one — and the list stays the same length at every page, because the
  * end that needs no gap lengthens its run instead.
  */
-export const WiderRange: Story = {
+export const WiderRange = meta.story({
   render: function Render() {
     const [page, setPage] = useState(20);
     return (
@@ -98,7 +95,7 @@ export const WiderRange: Story = {
       />
     );
   },
-};
+});
 
 /**
  * When the page is part of the address, the pages are LINKS: they can be opened
@@ -109,13 +106,13 @@ export const WiderRange: Story = {
  * before the first and a link to nowhere is worse than a control that says it
  * cannot be used.
  */
-export const AsLinks: Story = {
+export const AsLinks = meta.story({
   args: {
     page: 3,
     pageCount: 12,
     getHref: (page: number) => `?page=${page}`,
   },
-};
+});
 
 /**
  * What it is actually for. `usePagination` slices the rows and `Table` draws the
@@ -125,7 +122,7 @@ export const AsLinks: Story = {
  * That is the reverse of the toolbar, which describes what you are about to
  * read and therefore comes first.
  */
-export const InATable: Story = {
+export const InATable = meta.story({
   render: function Render() {
     const pages = usePagination(people, { defaultPageSize: 10 });
 
@@ -139,4 +136,4 @@ export const InATable: Story = {
       />
     );
   },
-};
+});

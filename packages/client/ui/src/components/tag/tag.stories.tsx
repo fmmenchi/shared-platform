@@ -1,11 +1,11 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tag } from './tag.component.js';
 import { TagList } from '../tag-list/tag-list.component.js';
 import { Avatar } from '../avatar/avatar.component.js';
 import { Button } from '../button/button.component.js';
 
-const meta: Meta<typeof Tag> = {
+const meta = preview.meta({
   title: 'Components/Data display/Tag',
   component: Tag,
   subcomponents: { TagList },
@@ -33,10 +33,7 @@ const meta: Meta<typeof Tag> = {
       table: { type: { summary: 'string' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Tag>;
+});
 
 const CITIES = ['Milano', 'Torino', 'Napoli'];
 
@@ -72,16 +69,16 @@ function RemovableCities({
  * that took its place — press Enter repeatedly and watch the list empty without
  * the focus ever falling to the top of the page.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: () => <RemovableCities />,
-};
+});
 
 /**
  * The set wraps rather than scrolling: a tag pushed off the side is a choice
  * the reader made and can no longer see. Long values wrap inside the pill for
  * the same reason.
  */
-export const Wrapping: Story = {
+export const Wrapping = meta.story({
   render: () => (
     <div style={{ maxWidth: '22rem' }}>
       <RemovableCities
@@ -97,14 +94,14 @@ export const Wrapping: Story = {
       />
     </div>
   ),
-};
+});
 
 /**
  * Richer children need `name`: there is no string for the remove control's
  * sentence to hold, and eight buttons all called "Remove" is a list nobody can
  * navigate. It is never drawn — the same words, in the form a sentence takes.
  */
-export const RichChildren: Story = {
+export const RichChildren = meta.story({
   render: () => (
     <TagList label="Reviewers">
       <Tag name="Ada Lovelace" onRemove={() => undefined}>
@@ -117,7 +114,7 @@ export const RichChildren: Story = {
       </Tag>
     </TagList>
   ),
-};
+});
 
 function CitiesWithAnAdder() {
   const [values, setValues] = useState(['Milano']);
@@ -160,6 +157,6 @@ function CitiesWithAnAdder() {
  * Beside the thing that adds to it. The tag paints `Button`'s own `secondary`
  * pair, so the two read as one system under any preset.
  */
-export const WithTheControlThatFillsIt: Story = {
+export const WithTheControlThatFillsIt = meta.story({
   render: () => <CitiesWithAnAdder />,
-};
+});

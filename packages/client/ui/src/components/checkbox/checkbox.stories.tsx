@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ComponentProps, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from './checkbox.component.js';
 import { Fieldset } from '../fieldset/fieldset.component.js';
 import { FieldsetLegend } from '../fieldset-legend/fieldset-legend.component.js';
@@ -7,7 +7,7 @@ import { FieldsetContent } from '../fieldset-content/fieldset-content.component.
 import { FieldDescription } from '../field-description/field-description.component.js';
 import { FieldError } from '../field-error/field-error.component.js';
 
-const meta: Meta<typeof Checkbox> = {
+const meta = preview.meta({
   title: 'Components/Inputs/Checkbox',
   component: Checkbox,
   argTypes: {
@@ -26,10 +26,7 @@ const meta: Meta<typeof Checkbox> = {
     },
     disabled: { control: 'boolean', table: { type: { summary: 'boolean' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Checkbox>;
+});
 
 /** The row: a native `<label>` wrapping the control. No id, no context. */
 const Option = ({
@@ -49,9 +46,9 @@ const Option = ({
 );
 
 /** A single yes/no choice — consent, opt-in, a toggle that submits with the form. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <Option {...args}>Accept the terms</Option>,
-};
+});
 
 /**
  * States: unchecked, checked, mixed, disabled. The mixed one is CONTROLLED —
@@ -59,7 +56,7 @@ export const Default: Story = {
  * announcing "mixed" while the value it submits flips, so the component warns
  * about it in development.
  */
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Option>Unchecked</Option>
@@ -73,14 +70,14 @@ export const States: Story = {
       </Option>
     </div>
   ),
-};
+});
 
 /**
  * Several related boxes: a `Fieldset` names the group. Unlike radios they do
  * NOT pair by `name` — each box is its own value, and each takes its own tab
  * stop.
  */
-export const Group: Story = {
+export const Group = meta.story({
   render: () => (
     <Fieldset>
       <FieldsetLegend>Topics</FieldsetLegend>
@@ -98,7 +95,7 @@ export const Group: Story = {
       </FieldsetContent>
     </Fieldset>
   ),
-};
+});
 
 /**
  * The error belongs to the group. Note it is carried by the TEXT, not by ARIA:
@@ -107,7 +104,7 @@ export const Group: Story = {
  * `aria-describedby` — does the telling. Do not add `role="radiogroup"` to get
  * `aria-invalid` back; it would report checkboxes as a radio group.
  */
-export const GroupError: Story = {
+export const GroupError = meta.story({
   render: () => (
     <Fieldset invalid>
       <FieldsetLegend>Topics</FieldsetLegend>
@@ -122,14 +119,14 @@ export const GroupError: Story = {
       <FieldError>Choose at least one topic.</FieldError>
     </Fieldset>
   ),
-};
+});
 
 /**
  * The reason `indeterminate` exists: a parent box summarising its children.
  * The parent is mixed when only some are on — recomputed by the consumer, never
  * by the component. Clicking it settles every child.
  */
-export const TriState: Story = {
+export const TriState = meta.story({
   render: function TriStateStory() {
     const [on, setOn] = useState([true, false, false]);
     const all = on.every(Boolean);
@@ -174,4 +171,4 @@ export const TriState: Story = {
       </Fieldset>
     );
   },
-};
+});

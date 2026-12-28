@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useRef, useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Calendar } from './calendar.component.js';
 import { DateInput } from '../date-input/date-input.component.js';
 import { Field } from '../field/field.component.js';
@@ -14,7 +14,7 @@ import type { CivilDate } from '../../date/civil-date.types.js';
 
 const AUGUST: CivilDate = { year: 2026, month: 8, day: 12 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Inputs/Calendar',
   component: Calendar,
   parameters: {
@@ -25,21 +25,18 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Calendar>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { defaultMonth: AUGUST },
-};
+});
 
 /**
  * THE REASON IT EXISTS. `min`/`max` on a native date input are an interval, not
  * a set — so "never on a Sunday, and these three days are booked" cannot be said
  * to the platform at all. Here it is a predicate.
  */
-export const PerDateRules: Story = {
+export const PerDateRules = meta.story({
   args: { defaultMonth: AUGUST },
   render: (args) => {
     const booked = ['2026-08-18', '2026-08-19', '2026-08-27'];
@@ -53,10 +50,10 @@ export const PerDateRules: Story = {
       />
     );
   },
-};
+});
 
 /** The value comes back as a day — `{ year, month, day }` — and never a `Date`. */
-export const ReadingTheValue: Story = {
+export const ReadingTheValue = meta.story({
   args: { defaultMonth: AUGUST },
   render: function ReadingTheValueStory(args) {
     const [value, setValue] = useState<CivilDate | null>(null);
@@ -83,7 +80,7 @@ export const ReadingTheValue: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * THE PICKER, which is the shape most consumers will actually use — and the one
@@ -95,7 +92,7 @@ export const ReadingTheValue: Story = {
  * whole of it, wired by `carrierRef` and `writeDateInput` — which writes the DOM
  * exactly as a keystroke does, so the field redraws and a form binding hears it.
  */
-export const InsideAPopover: Story = {
+export const InsideAPopover = meta.story({
   args: { defaultMonth: AUGUST },
   render: function PickerStory() {
     const carrier = useRef<HTMLInputElement>(null);
@@ -152,7 +149,7 @@ export const InsideAPopover: Story = {
       </Field>
     );
   },
-};
+});
 
 /**
  * THE SAME PICKER WITH THE TRIGGER INSIDE THE FIELD, which is what most designs
@@ -165,7 +162,7 @@ export const InsideAPopover: Story = {
  * gap and no width. The group's reset matches `> input`, so it strips the
  * chrome from the field AND from the carrier, which draws nothing anyway.
  */
-export const IconInsideTheField: Story = {
+export const IconInsideTheField = meta.story({
   args: { defaultMonth: AUGUST },
   render: function InsetPickerStory() {
     const carrier = useRef<HTMLInputElement>(null);
@@ -205,13 +202,13 @@ export const IconInsideTheField: Story = {
       </Field>
     );
   },
-};
+});
 
 /**
  * The month name, the weekday names and the day a week starts on all come from
  * the locale the provider was given — the same one `DateInput` and `Time` read.
  */
-export const AcrossLocales: Story = {
+export const AcrossLocales = meta.story({
   args: { defaultMonth: AUGUST },
   render: (args) => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
@@ -222,4 +219,4 @@ export const AcrossLocales: Story = {
       ))}
     </div>
   ),
-};
+});

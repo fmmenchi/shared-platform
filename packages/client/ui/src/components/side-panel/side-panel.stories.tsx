@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { SidePanel } from './side-panel.component.js';
 import { Button } from '../button/button.component.js';
 import { Card } from '../card/card.component.js';
@@ -7,7 +7,7 @@ import { Field } from '../field/field.component.js';
 import { Heading } from '../heading/heading.component.js';
 import { Input } from '../input/input.component.js';
 
-const meta: Meta<typeof SidePanel> = {
+const meta = preview.meta({
   title: 'Components/Layout/SidePanel',
   component: SidePanel,
   args: { label: 'Details', children: 'What the panel holds.' },
@@ -27,13 +27,10 @@ const meta: Meta<typeof SidePanel> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof SidePanel>;
+});
 
 /** A panel on its own, named by the prop. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * BESIDE THE WORK, which is what it is for: the form stays usable while the
@@ -43,7 +40,7 @@ export const Default: Story = {};
  * drops under the content when there is no room for both — no media query and
  * no JavaScript.
  */
-export const BesideTheContent: Story = {
+export const BesideTheContent = meta.story({
   render: () => (
     <div
       style={{
@@ -75,13 +72,13 @@ export const BesideTheContent: Story = {
       </SidePanel>
     </div>
   ),
-};
+});
 
 /**
  * NAMED BY A HEADING ON SCREEN. `aria-labelledby` wins over `label`, so the
  * words announced are the words a sighted reader sees.
  */
-export const NamedByItsHeading: Story = {
+export const NamedByItsHeading = meta.story({
   render: () => (
     <SidePanel label="ignored" aria-labelledby="panel-heading">
       <Heading level={2} size="h3" id="panel-heading">
@@ -92,14 +89,14 @@ export const NamedByItsHeading: Story = {
       </p>
     </SidePanel>
   ),
-};
+});
 
 /**
  * ITS OWN SCROLL, once the app gives it a bound. The panel holds more than
  * fits; the page behind does not move when it reaches the end, because the
  * scroll does not chain.
  */
-export const ScrollsOnItsOwn: Story = {
+export const ScrollsOnItsOwn = meta.story({
   render: () => (
     <div style={{ blockSize: '18rem' }}>
       <SidePanel label="A long panel">
@@ -112,4 +109,4 @@ export const ScrollsOnItsOwn: Story = {
       </SidePanel>
     </div>
   ),
-};
+});

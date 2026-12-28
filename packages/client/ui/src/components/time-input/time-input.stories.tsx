@@ -1,12 +1,12 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TimeInput } from './time-input.component.js';
 import { Field } from '../field/field.component.js';
 import { Time } from '../time/time.component.js';
 import { UiProvider } from '../../i18n/provider.js';
 import type { CivilTime } from '../../date/civil-time.types.js';
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Inputs/TimeInput',
   component: TimeInput,
   parameters: {
@@ -17,18 +17,15 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof TimeInput>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: () => (
     <Field label="Opens at">
       <TimeInput name="opens" defaultValue="09:00" />
     </Field>
   ),
-};
+});
 
 /**
  * THE POINT OF THE COMPONENT, in one screen: the same `14:30` under four
@@ -39,7 +36,7 @@ export const Default: Story = {
  * reports — so under `en-US` it would sit beside a `Time` reading `02:30 PM`
  * and disagree with it on the same page.
  */
-export const AcrossLocales: Story = {
+export const AcrossLocales = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-l)' }}>
       {[
@@ -71,14 +68,14 @@ export const AcrossLocales: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /**
  * Empty, so each locale's placeholder shows the shape it expects — including
  * the two words the day period may become, which are the very strings the field
  * will accept.
  */
-export const Placeholders: Story = {
+export const Placeholders = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-l)' }}>
       {['en-US', 'it', 'ja-JP', 'ar-EG', 'ko-KR'].map((locale) => (
@@ -90,7 +87,7 @@ export const Placeholders: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /**
  * TWELVE-HOUR, TYPED. `0`,`2`,`3`,`0` fills the digits and the field says what
@@ -100,7 +97,7 @@ export const Placeholders: Story = {
  * value, so until the half of the day is chosen the field names no time at all
  * and `onTimeChange` reports `null`.
  */
-export const TheHalfOfTheDay: Story = {
+export const TheHalfOfTheDay = meta.story({
   render: function Render() {
     const [time, setTime] = useState<CivilTime | null>(null);
     return (
@@ -118,14 +115,14 @@ export const TheHalfOfTheDay: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * The cycle can be forced where the locale cannot know it — a timetable, a
  * roster, a hospital chart that reads twenty-four-hour whatever the page's
  * language is.
  */
-export const ForcedCycle: Story = {
+export const ForcedCycle = meta.story({
   render: () => (
     <UiProvider adapters={{ i18n: { locale: 'en-US' } }}>
       <div style={{ display: 'grid', gap: 'var(--fm-space-stack-l)' }}>
@@ -138,10 +135,10 @@ export const ForcedCycle: Story = {
       </div>
     </UiProvider>
   ),
-};
+});
 
 /** Seconds, when the answer was given to the second. */
-export const WithSeconds: Story = {
+export const WithSeconds = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-l)' }}>
       <Field label="Lap time" hint="Stored as HH:mm:ss">
@@ -152,13 +149,13 @@ export const WithSeconds: Story = {
       </Field>
     </div>
   ),
-};
+});
 
 /**
  * What the form posts, which is never what the field shows: `FormData` gets
  * `HH:mm` whatever the reader's locale writes.
  */
-export const WhatTheFormPosts: Story = {
+export const WhatTheFormPosts = meta.story({
   render: function Render() {
     const [posted, setPosted] = useState<string>('');
     return (
@@ -182,4 +179,4 @@ export const WhatTheFormPosts: Story = {
       </UiProvider>
     );
   },
-};
+});

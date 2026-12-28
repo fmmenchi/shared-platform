@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Progress } from './progress.component.js';
 
-const meta: Meta<typeof Progress> = {
+const meta = preview.meta({
   title: 'Components/Feedback/Progress',
   component: Progress,
   args: { label: 'Upload', value: 0.4 },
@@ -27,13 +27,10 @@ const meta: Meta<typeof Progress> = {
       table: { type: { summary: 'number' }, defaultValue: { summary: '1' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Progress>;
+});
 
 /** Determinate: the caller knows how far along the work is. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Indeterminate — no `value` at all. The band sweeps because nobody can say how
@@ -41,15 +38,15 @@ export const Default: Story = {};
  * breathes instead, because the movement IS the information here and removing
  * it entirely would say "finished".
  */
-export const Indeterminate: Story = { args: { value: undefined } };
+export const Indeterminate = meta.story({ args: { value: undefined } });
 
 /** Working in whole percent instead of the platform's 0–1. */
-export const OutOfOneHundred: Story = {
+export const OutOfOneHundred = meta.story({
   args: { label: 'Import', value: 72, max: 100 },
-};
+});
 
 /** The extremes, and the difference between "not started" and "unknown". */
-export const Gallery: Story = {
+export const Gallery = meta.story({
   render: () => (
     <div
       style={{
@@ -64,4 +61,4 @@ export const Gallery: Story = {
       <Progress label="Unknown" />
     </div>
   ),
-};
+});

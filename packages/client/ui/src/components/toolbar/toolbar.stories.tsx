@@ -1,13 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Toolbar } from './toolbar.component.js';
 import { ToolbarItem } from '../toolbar-item/toolbar-item.component.js';
 import { ToolbarSeparator } from '../toolbar-separator/toolbar-separator.component.js';
 import { Button } from '../button/button.component.js';
 import { Input } from '../input/input.component.js';
 
-const meta: Meta<typeof Toolbar> = {
+const meta = preview.meta({
   title: 'Components/Buttons/Toolbar',
   component: Toolbar,
+  // Required, and every story renders its own.
+  args: { children: null },
   // The Props table is CURATED here (react-docgen can't derive it).
   argTypes: {
     label: {
@@ -32,10 +34,7 @@ const meta: Meta<typeof Toolbar> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Toolbar>;
+});
 
 const formatting = (
   <>
@@ -86,23 +85,23 @@ const formatting = (
  * one the ring would stop on. Use `aria-disabled` for a control you want a
  * reader to find and be told is unavailable.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: { label: 'Text formatting' },
   render: (args) => <Toolbar {...args}>{formatting}</Toolbar>,
-};
+});
 
 /**
  * The same bar stood on its end — `Up` and `Down` walk it, and the inline
  * arrows go back to being the page's.
  */
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: { label: 'Text formatting', orientation: 'vertical' },
   render: (args) => (
     <div style={{ maxWidth: '12rem' }}>
       <Toolbar {...args}>{formatting}</Toolbar>
     </div>
   ),
-};
+});
 
 /**
  * A field on the bar KEEPS its own arrows: move the caret inside it and the
@@ -114,7 +113,7 @@ export const Vertical: Story = {
  * price of putting a field on a toolbar, and much cheaper than the alternative:
  * leaving it on the ring makes it a wall the arrows cannot get past.
  */
-export const WithAField: Story = {
+export const WithAField = meta.story({
   args: { label: 'Text formatting' },
   render: (args) => (
     <Toolbar {...args}>
@@ -133,4 +132,4 @@ export const WithAField: Story = {
       </ToolbarItem>
     </Toolbar>
   ),
-};
+});

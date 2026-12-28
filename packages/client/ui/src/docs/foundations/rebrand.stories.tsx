@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { useEffect, useState } from 'react';
 import { THEMES, type ThemeName } from './themes.js';
 import { Button } from '../../components/button/button.component.js';
@@ -117,13 +117,10 @@ function Showcase({ title }: { title: string }) {
   );
 }
 
-const meta: Meta = {
+const meta = preview.meta({
   title: 'Foundations/Rebrand in seven numbers',
   parameters: { controls: { disable: true } },
-};
-export default meta;
-
-type Story = StoryObj;
+});
 
 function Switcher() {
   const [theme, setTheme] = useState<ThemeName | null>(null);
@@ -176,9 +173,9 @@ function Switcher() {
 }
 
 /** Click through the brands: seven declarations change between each. */
-export const Switch: Story = { render: () => <Switcher /> };
+export const Switch = meta.story({ render: () => <Switcher /> });
 
 /** The system as it ships, for a side-by-side in two windows. */
-export const Shipped: Story = {
+export const Shipped = meta.story({
   render: () => <Showcase title="Shipped bases" />,
-};
+});

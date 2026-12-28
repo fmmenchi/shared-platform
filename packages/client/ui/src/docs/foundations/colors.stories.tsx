@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { DeclaredPairs } from './color-specimens.js';
 import { Palette } from './palette.js';
 import { RoleMatrix } from './matrix.js';
@@ -15,26 +15,23 @@ import { REMAINING_GROUPS } from './token-data.js';
  * tests, so a specimen that throws fails `nx test` instead of quietly rendering
  * an empty page nobody opens.
  */
-const meta: Meta = {
+const meta = preview.meta({
   title: 'Foundations/Colors',
   parameters: {
     // Swatch grids and a measurement table have nothing to put in a Controls
     // panel, and an empty one reads as a missing one.
     controls: { disable: true },
   },
-};
-export default meta;
+});
 
-type Story = StoryObj;
+export const Bases = meta.story({ render: () => <PaletteBases /> });
 
-export const Bases: Story = { render: () => <PaletteBases /> };
+export const Ramps = meta.story({ render: () => <PaletteRamps /> });
 
-export const Ramps: Story = { render: () => <PaletteRamps /> };
+export const Matrix = meta.story({ render: () => <RoleMatrix /> });
 
-export const Matrix: Story = { render: () => <RoleMatrix /> };
-
-export const SurfacesInputsNeutrals: Story = {
+export const SurfacesInputsNeutrals = meta.story({
   render: () => <Palette groups={REMAINING_GROUPS} />,
-};
+});
 
-export const Contrast: Story = { render: () => <DeclaredPairs /> };
+export const Contrast = meta.story({ render: () => <DeclaredPairs /> });

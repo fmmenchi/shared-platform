@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormChoice } from './form-choice.component.js';
 import { FormInput } from '../form-input/form-input.component.js';
 import { UiProvider } from '../../i18n/provider.js';
@@ -48,7 +48,7 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta: Meta<typeof FormChoice> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormChoice',
   component: FormChoice,
   argTypes: {
@@ -60,27 +60,24 @@ const meta: Meta<typeof FormChoice> = {
     label: { control: 'text', table: { type: { summary: 'ReactNode' } } },
     hint: { control: 'text', table: { type: { summary: 'ReactNode' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof FormChoice>;
+});
 
 /** A bound consent box — the control-first anatomy, already wired. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { name: 'tos', label: 'Accept the terms' },
   render: (args) => (
     <DemoForm>
       <FormChoice {...args} />
     </DemoForm>
   ),
-};
+});
 
 /** The error comes from the adapter, so there is no prop to forget. */
-export const FromTheAdapter: Story = {
+export const FromTheAdapter = meta.story({
   render: () => (
     <DemoForm>
       <FormInput name="email" label="Email" />
       <FormChoice name="tos" label="Accept the terms" />
     </DemoForm>
   ),
-};
+});

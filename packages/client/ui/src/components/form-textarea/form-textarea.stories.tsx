@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormTextarea } from './form-textarea.component.js';
 import { FormInput } from '../form-input/form-input.component.js';
 import { UiProvider } from '../../i18n/provider.js';
@@ -43,7 +43,7 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta: Meta<typeof FormTextarea> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormTextarea',
   component: FormTextarea,
   args: { name: 'notes', label: 'Notes', rows: 4 },
@@ -72,23 +72,20 @@ const meta: Meta<typeof FormTextarea> = {
       </DemoForm>
     ),
   ],
-};
-export default meta;
-
-type Story = StoryObj<typeof FormTextarea>;
+});
 
 /** One tag per field: the label, the control and its messages, already bound. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** A hint sits before the messages, whatever their number. */
-export const WithHint: Story = {
+export const WithHint = meta.story({
   args: {
     hint: 'Markdown is fine. Type fewer than 10 characters to see the error.',
   },
-};
+});
 
 /** It sits beside `FormInput` in the same form, and shares its rhythm. */
-export const InAForm: Story = {
+export const InAForm = meta.story({
   render: () => (
     <>
       <FormInput name="title" label="Title" />
@@ -100,4 +97,4 @@ export const InAForm: Story = {
       />
     </>
   ),
-};
+});

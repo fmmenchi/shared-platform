@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormErrorSummary } from './form-error-summary.component.js';
 import { FormInput } from '../form-input/form-input.component.js';
 import { FormChoice } from '../form-choice/form-choice.component.js';
@@ -76,7 +76,7 @@ function DemoForm() {
   );
 }
 
-const meta: Meta<typeof FormErrorSummary> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormErrorSummary',
   component: FormErrorSummary,
   argTypes: {
@@ -92,13 +92,10 @@ const meta: Meta<typeof FormErrorSummary> = {
       table: { type: { summary: '(name: string) => ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof FormErrorSummary>;
+});
 
 /**
  * Submit the empty form. The summary appears, takes focus, and each entry moves
  * focus to its field — try it with the keyboard.
  */
-export const Default: Story = { render: () => <DemoForm /> };
+export const Default = meta.story({ render: () => <DemoForm /> });

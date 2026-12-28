@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormInput } from './form-input.component.js';
 import { FormChoice } from '../form-choice/form-choice.component.js';
 import { UiProvider } from '../../i18n/provider.js';
@@ -50,7 +50,7 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta: Meta<typeof FormInput> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormInput',
   component: FormInput,
   argTypes: {
@@ -62,37 +62,34 @@ const meta: Meta<typeof FormInput> = {
     label: { control: 'text', table: { type: { summary: 'ReactNode' } } },
     hint: { control: 'text', table: { type: { summary: 'ReactNode' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof FormInput>;
+});
 
 /** Bound to whatever adapter is in scope. Type into it and watch the value below. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { name: 'email', label: 'Email', hint: 'We’ll never share it.' },
   render: (args) => (
     <DemoForm>
       <FormInput {...args} />
     </DemoForm>
   ),
-};
+});
 
 /** The error comes from the adapter, so there is no prop to forget. */
-export const FromTheAdapter: Story = {
+export const FromTheAdapter = meta.story({
   render: () => (
     <DemoForm>
       <FormInput name="email" label="Email" />
       <FormChoice name="tos" label="Accept the terms" />
     </DemoForm>
   ),
-};
+});
 
 /**
  * A whole signup form, the way an app would write it. Nothing below the
  * provider names a form library — swapping one is the single line that produces
  * `useDemoField`.
  */
-export const CompleteForm: Story = {
+export const CompleteForm = meta.story({
   render: function CompleteFormStory() {
     return (
       <DemoForm>
@@ -103,4 +100,4 @@ export const CompleteForm: Story = {
       </DemoForm>
     );
   },
-};
+});

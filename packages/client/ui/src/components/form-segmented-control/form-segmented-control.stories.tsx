@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormSegmentedControl } from './form-segmented-control.component.js';
 import { SegmentedControlItem } from '../segmented-control-item/segmented-control-item.component.js';
 import { UiProvider } from '../../i18n/provider.js';
@@ -53,7 +53,7 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta: Meta<typeof FormSegmentedControl> = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormSegmentedControl',
   component: FormSegmentedControl,
   argTypes: {
@@ -70,13 +70,10 @@ const meta: Meta<typeof FormSegmentedControl> = {
     },
     hint: { control: 'text', table: { type: { summary: 'ReactNode' } } },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof FormSegmentedControl>;
+});
 
 /** A bound set — the legend names it, the options submit under `name`. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { name: 'align', label: 'Text alignment' },
   render: (args) => (
     <DemoForm>
@@ -87,10 +84,10 @@ export const Default: Story = {
       </FormSegmentedControl>
     </DemoForm>
   ),
-};
+});
 
 /** The error comes from the adapter, so there is no prop to forget. */
-export const FromTheAdapter: Story = {
+export const FromTheAdapter = meta.story({
   render: () => (
     <DemoForm>
       <FormSegmentedControl
@@ -104,4 +101,4 @@ export const FromTheAdapter: Story = {
       </FormSegmentedControl>
     </DemoForm>
   ),
-};
+});

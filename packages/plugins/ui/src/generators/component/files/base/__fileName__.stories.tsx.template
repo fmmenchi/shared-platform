@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { <%= className %> } from './<%= fileName %>.component.js';
 
-const meta: Meta<typeof <%= className %>> = {
+const meta = preview.meta({
   // TODO: file it under its GROUP — `Components/<Group>/<%= className %>`, where
   // <Group> is the row of the Shipped table in `docs/roadmap.md` that names this
   // component. The sidebar and that page are one taxonomy, and
@@ -21,18 +21,15 @@ const meta: Meta<typeof <%= className %>> = {
       table: { type: { summary: "'primary'" }, defaultValue: { summary: "'primary'" } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof <%= className %>>;
+});
 
 /** All variants at a glance. */
-export const Gallery: Story = {
+export const Gallery = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--fm-space-inline-s)' }}>
       <<%= className %> variant="primary">Primary</<%= className %>>
     </div>
   ),
-};
+});
 
-export const Primary: Story = { args: { variant: 'primary' } };
+export const Primary = meta.story({ args: { variant: 'primary' } });

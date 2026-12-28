@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import { useRef, useState, type ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormDateInput } from './form-date-input.component.js';
 import { Calendar } from '../calendar/calendar.component.js';
 import { Popover } from '../popover/popover.component.js';
@@ -56,7 +56,7 @@ function DemoForm({ children }: { children: ReactNode }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Form adapters/FormDateInput',
   component: FormDateInput,
   parameters: {
@@ -67,20 +67,17 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof FormDateInput>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** One tag per field, and nothing names a form library. */
-export const Default: Story = {
+export const Default = meta.story({
   args: { name: 'dob', label: 'Date of birth' },
   render: (args) => (
     <DemoForm>
       <FormDateInput {...args} />
     </DemoForm>
   ),
-};
+});
 
 /**
  * THE PICKER, BOUND — and the wiring is not the one `Calendar`'s own story
@@ -98,7 +95,7 @@ export const Default: Story = {
  * `DateInput` wraps its carrier's `value` descriptor precisely so that an
  * assignment nobody announces still redraws what the user is looking at.
  */
-export const WithACalendar: Story = {
+export const WithACalendar = meta.story({
   args: { name: 'departure', label: 'Departure' },
   render: function PickerFormStory(args) {
     // ONE ref, passed as an object rather than a callback: this is the ref the
@@ -195,10 +192,10 @@ export const WithACalendar: Story = {
       </div>
     );
   },
-};
+});
 
 /** The hint sits before the errors, however many of them there are. */
-export const WithHintAndError: Story = {
+export const WithHintAndError = meta.story({
   args: {
     name: 'start',
     label: 'Start date',
@@ -209,4 +206,4 @@ export const WithHintAndError: Story = {
       <FormDateInput {...args} />
     </DemoForm>
   ),
-};
+});

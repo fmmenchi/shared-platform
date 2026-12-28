@@ -1,12 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Tooltip } from './tooltip.component.js';
 import { TooltipProvider } from './tooltip.context.js';
 import { Button } from '../button/button.component.js';
 
-const meta: Meta<typeof Tooltip> = {
+const meta = preview.meta({
   title: 'Components/Overlays/Tooltip',
   component: Tooltip,
-  args: { content: 'Move to archive' },
+  // `children` is required, and every story renders its own.
+  args: { content: 'Move to archive', children: <></> },
   // The Props table is CURATED here (react-docgen can't derive it) — declare
   // every public prop with type summary, default and description.
   argTypes: {
@@ -60,13 +61,10 @@ const meta: Meta<typeof Tooltip> = {
       table: { type: { summary: 'number' }, defaultValue: { summary: '120' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Tooltip>;
+});
 
 /** Hover the button, or Tab to it — both open it. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Tooltip {...args}>
@@ -74,14 +72,14 @@ export const Default: Story = {
       </Tooltip>
     </div>
   ),
-};
+});
 
 /**
  * All twelve. The bare side is **centred**; `-start` and `-end` align it along
  * that side. Every one of them flips when the viewport gets in the way, so what
  * you ask for is a preference, not an instruction.
  */
-export const Placements: Story = {
+export const Placements = meta.story({
   render: () => (
     <div
       style={{
@@ -117,14 +115,14 @@ export const Placements: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /**
  * `-start` and `-end` follow the writing direction rather than the screen: under
  * `dir="rtl"` the same `top-start` sits on the RIGHT of the trigger. Nothing in
  * the component says so — the geometry is asked for a direction and answers.
  */
-export const AlignmentIsLogical: Story = {
+export const AlignmentIsLogical = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-xl)' }}>
       {(['ltr', 'rtl'] as const).map((dir) => (
@@ -148,7 +146,7 @@ export const AlignmentIsLogical: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /**
  * A row of icon buttons, which is where the delays earn their place: sweeping a
@@ -158,7 +156,7 @@ export const AlignmentIsLogical: Story = {
  * the first label and the rest are instant, and never two at a time. Hover the
  * first button, then move along the row.
  */
-export const InAToolbar: Story = {
+export const InAToolbar = meta.story({
   render: () => (
     <TooltipProvider>
       <div
@@ -183,14 +181,14 @@ export const InAToolbar: Story = {
       </div>
     </TooltipProvider>
   ),
-};
+});
 
 /**
  * The tooltip is a DESCRIPTION, never a name. The button keeps its own
  * `aria-label`: a tooltip cannot name a control, because on touch it does not
  * exist at all.
  */
-export const NamingAnIconButton: Story = {
+export const NamingAnIconButton = meta.story({
   render: () => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Tooltip content="Delete this draft permanently">
@@ -200,4 +198,4 @@ export const NamingAnIconButton: Story = {
       </Tooltip>
     </div>
   ),
-};
+});

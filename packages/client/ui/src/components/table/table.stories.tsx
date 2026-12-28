@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Table } from './table.component.js';
 import { TableBody } from '../table-body/table-body.component.js';
 import { TableCell } from '../table-cell/table-cell.component.js';
@@ -38,9 +38,10 @@ const columns: Column<Person>[] = [
   { key: 'age', header: 'Età', align: 'end' },
 ];
 
-const meta: Meta<typeof Table<Person>> = {
+const meta = preview.meta({
   title: 'Components/Data display/Table',
-  component: Table,
+  component: Table<Person>,
+  subcomponents: { TableToolbar },
   // The Props table is CURATED here (react-docgen can't derive it).
   argTypes: {
     caption: {
@@ -76,10 +77,7 @@ const meta: Meta<typeof Table<Person>> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Table<Person>>;
+});
 
 /**
  * The columns are declared, not written as markup — which is what makes the
@@ -90,14 +88,14 @@ type Story = StoryObj<typeof Table<Person>>;
  * numeric column right-aligned with tabular figures — declared once, not
  * repeated on every cell.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     caption: 'Persone',
     rows: people,
     columns,
     getRowId: (p: Person) => p.id,
   },
-};
+});
 
 /**
  * Sorting, and the four lines that buy it. Click a header: ascending,
@@ -110,7 +108,7 @@ export const Default: Story = {
  * the header with the focus ring that comes with it, and the change announced
  * in the reader's language.
  */
-export const Sortable: Story = {
+export const Sortable = meta.story({
   render: function Render() {
     const sort = useTableSort(people, { defaultSortKey: 'name' });
 
@@ -128,7 +126,7 @@ export const Sortable: Story = {
       />
     );
   },
-};
+});
 
 /**
  * Selectable rows. The checkbox column is drawn by the table rather than
@@ -163,7 +161,7 @@ export const Sortable: Story = {
  * standing refuses too, because an empty grid under a caption reads as broken
  * rather than chosen.
  */
-export const ColumnVisibility: Story = {
+export const ColumnVisibility = meta.story({
   render: function Render() {
     const visibility = useColumnVisibility({ columns });
 
@@ -183,7 +181,7 @@ export const ColumnVisibility: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * Which columns, and in what order — one control for both, because they are the
@@ -198,7 +196,7 @@ export const ColumnVisibility: Story = {
  * table. Drag will be a second way to call the same `move`, so nothing here has
  * to change for it.
  */
-export const ColumnOrder: Story = {
+export const ColumnOrder = meta.story({
   render: function Render() {
     const order = useColumnOrder({ columns });
     const visibility = useColumnVisibility({ columns: order.columns });
@@ -219,9 +217,9 @@ export const ColumnOrder: Story = {
       </div>
     );
   },
-};
+});
 
-export const Selectable: Story = {
+export const Selectable = meta.story({
   render: function Render() {
     const selection = useRowSelection();
 
@@ -235,7 +233,7 @@ export const Selectable: Story = {
       />
     );
   },
-};
+});
 
 /**
  * The bar that says what is picked — and offers the one thing the table cannot.
@@ -254,7 +252,7 @@ export const Selectable: Story = {
  * than six, and clearing gives focus back to the checkbox it came from instead
  * of dropping it on `<body>`.
  */
-export const BulkActions: Story = {
+export const BulkActions = meta.story({
   render: function Render() {
     const selection = useRowSelection({ total: 2450 });
 
@@ -287,7 +285,7 @@ export const BulkActions: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * The filter lives IN the header — a trigger that opens an editor, not a box
@@ -303,7 +301,7 @@ export const BulkActions: Story = {
  * accessible name becomes "Filtra Città, attualmente Milano", and the toolbar
  * above states the whole rule and offers the one control that undoes it all.
  */
-export const Filterable: Story = {
+export const Filterable = meta.story({
   render: function Render() {
     const filters = useTableFilters(people, {
       defaultFilters: { city: 'Milano' },
@@ -330,7 +328,7 @@ export const Filterable: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * The header stays while the rows go past — and it brings its scroller with it,
@@ -348,7 +346,7 @@ export const Filterable: Story = {
  * belongs. Given no constraint it does not scroll and the header is a no-op
  * rather than a bug.
  */
-export const StickyHeader: Story = {
+export const StickyHeader = meta.story({
   render: function Render() {
     const many = Array.from({ length: 24 }, (_, index) => ({
       id: String(index),
@@ -372,7 +370,7 @@ export const StickyHeader: Story = {
       />
     );
   },
-};
+});
 
 /**
  * Declared widths. `width` takes any CSS length — `ch` is usually the right
@@ -388,7 +386,7 @@ export const StickyHeader: Story = {
  * This is the declarative half — decided once by whoever built the table. The
  * half where the reader decides is `Resizable`.
  */
-export const DeclaredWidths: Story = {
+export const DeclaredWidths = meta.story({
   args: {
     caption: 'Persone',
     rows: people,
@@ -399,7 +397,7 @@ export const DeclaredWidths: Story = {
       { key: 'age', header: 'Età', align: 'end', width: '6ch' },
     ],
   },
-};
+});
 
 /**
  * The border between two columns, made movable — and reachable three ways,
@@ -421,7 +419,7 @@ export const DeclaredWidths: Story = {
  * 24px handle straddling each boundary stays clear of the heading and of the
  * filter control.
  */
-export const Resizable: Story = {
+export const Resizable = meta.story({
   render: function Render() {
     const widths = useColumnWidths();
 
@@ -440,7 +438,7 @@ export const Resizable: Story = {
       />
     );
   },
-};
+});
 
 /**
  * A row that opens a panel under it — the first thing the column model cannot
@@ -456,7 +454,7 @@ export const Resizable: Story = {
  * column of chevrons all called "Show details" is a column a screen reader
  * cannot navigate.
  */
-export const ExpandableRows: Story = {
+export const ExpandableRows = meta.story({
   render: function Render() {
     const expansion = useRowExpansion();
 
@@ -484,10 +482,10 @@ export const ExpandableRows: Story = {
       />
     );
   },
-};
+});
 
 /** Same table, tighter rows. */
-export const Compact: Story = {
+export const Compact = meta.story({
   args: {
     caption: 'Persone',
     rows: people,
@@ -495,14 +493,14 @@ export const Compact: Story = {
     getRowId: (p: Person) => p.id,
     density: 'compact',
   },
-};
+});
 
 /**
  * With no rows the body carries one cell spanning the whole table — and the
  * `colSpan` is counted from the column list, not typed by hand, so it cannot be
  * wrong the day a column is added.
  */
-export const Empty: Story = {
+export const Empty = meta.story({
   args: {
     caption: 'Persone',
     rows: [],
@@ -510,13 +508,13 @@ export const Empty: Story = {
     getRowId: (p: Person) => p.id,
     empty: 'Nessuna persona trovata.',
   },
-};
+});
 
 /**
  * `busy` while something is arriving. The rows stay on screen — which is the
  * point: it says "there is more coming", not "there is nothing yet".
  */
-export const Busy: Story = {
+export const Busy = meta.story({
   args: {
     caption: 'Persone',
     rows: people,
@@ -524,7 +522,7 @@ export const Busy: Story = {
     getRowId: (p: Person) => p.id,
     busy: true,
   },
-};
+});
 
 /**
  * The parts, for a layout the column model cannot express. Dropping to them is
@@ -535,7 +533,7 @@ export const Busy: Story = {
  * a header cell composed OUTSIDE `TableHead` or `TableBody` cannot be worked
  * out, so none is written and a development warning says so.
  */
-export const Composed: Story = {
+export const Composed = meta.story({
   render: () => (
     <Table caption="Persone">
       <TableFoot>
@@ -562,4 +560,4 @@ export const Composed: Story = {
       </TableBody>
     </Table>
   ),
-};
+});

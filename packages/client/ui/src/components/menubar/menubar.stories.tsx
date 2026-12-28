@@ -1,13 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Menubar } from './menubar.component.js';
 import { Menu } from '../menu/menu.component.js';
 import { MenuContent } from '../menu-content/menu-content.component.js';
 import { MenuItem } from '../menu-item/menu-item.component.js';
 import { MenuItemTrigger } from '../menu-item-trigger/menu-item-trigger.component.js';
 
-const meta: Meta<typeof Menubar> = {
+const meta = preview.meta({
   title: 'Components/Overlays/Menubar',
   component: Menubar,
+  // Required, and every story renders its own.
+  args: { children: null },
   // The Props table is CURATED here (react-docgen can't derive it).
   argTypes: {
     label: {
@@ -32,10 +34,7 @@ const meta: Meta<typeof Menubar> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Menubar>;
+});
 
 const menus = (
   <>
@@ -79,25 +78,25 @@ const menus = (
  * the bar with a menu open carries the menu along it. Typing jumps — "co"
  * reaches "Copy link" from anywhere on the bar.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: { label: 'Editor' },
   render: (args) => (
     <div style={{ padding: 'var(--fm-space-stack-xl)' }}>
       <Menubar {...args}>{menus}</Menubar>
     </div>
   ),
-};
+});
 
 /**
  * The same bar stood on its end — the arrows that walk it become `Up`/`Down`,
  * and each menu opens BESIDE its command rather than below it, the way a
  * submenu does.
  */
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: { label: 'Editor', orientation: 'vertical' },
   render: (args) => (
     <div style={{ padding: 'var(--fm-space-stack-xl)', maxWidth: '12rem' }}>
       <Menubar {...args}>{menus}</Menubar>
     </div>
   ),
-};
+});

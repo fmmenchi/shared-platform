@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { AppLayout } from './app-layout.component.js';
 import { AppLayoutNav } from '../app-layout-nav/app-layout-nav.component.js';
 import { AppLayoutNavColumn } from '../app-layout-nav-column/app-layout-nav-column.component.js';
@@ -8,9 +8,11 @@ import { Nav } from '../nav/nav.component.js';
 import { NavLink } from '../nav-link/nav-link.component.js';
 import { NavGroup } from '../nav-group/nav-group.component.js';
 
-const meta: Meta<typeof AppLayout> = {
+const meta = preview.meta({
   title: 'Components/Layout/AppLayout',
   component: AppLayout,
+  // Required, and every story renders its own.
+  args: { children: null },
   parameters: { layout: 'fullscreen' },
   argTypes: {
     children: {
@@ -20,10 +22,7 @@ const meta: Meta<typeof AppLayout> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof AppLayout>;
+});
 
 const nav = (
   <Nav label="Main" orientation="vertical">
@@ -43,7 +42,7 @@ const nav = (
  * Narrow the viewport past `48rem` and the navigation column becomes a drawer —
  * no prop changes, and nothing decides it in JavaScript.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <AppLayout {...args}>
       <header style={{ padding: 'var(--fm-space-inset-m)' }}>
@@ -60,13 +59,13 @@ export const Default: Story = {
       <footer style={{ padding: 'var(--fm-space-inset-m)' }}>© 2026</footer>
     </AppLayout>
   ),
-};
+});
 
 /**
  * Add an `<aside>` and it is three columns — no prop, no second component. The
  * grid asks what is there.
  */
-export const WithAside: Story = {
+export const WithAside = meta.story({
   render: (args) => (
     <AppLayout {...args}>
       <header style={{ padding: 'var(--fm-space-inset-m)' }}>
@@ -86,13 +85,13 @@ export const WithAside: Story = {
       <footer style={{ padding: 'var(--fm-space-inset-m)' }}>© 2026</footer>
     </AppLayout>
   ),
-};
+});
 
 /**
  * No navigation column at all — a marketing or commerce page, whose nav lives
  * inside the header. Same component, one region fewer.
  */
-export const WithoutNav: Story = {
+export const WithoutNav = meta.story({
   render: (args) => (
     <AppLayout {...args}>
       <header style={{ padding: 'var(--fm-space-inset-m)' }}>
@@ -107,7 +106,7 @@ export const WithoutNav: Story = {
       <footer style={{ padding: 'var(--fm-space-inset-m)' }}>© 2026</footer>
     </AppLayout>
   ),
-};
+});
 
 /**
  * The two forms holding DIFFERENT things — the case the slots exist for. Widen
@@ -122,7 +121,7 @@ export const WithoutNav: Story = {
  *
  * Only the form in play is rendered, so the other slot is not hidden markup.
  */
-export const DivergentForms: Story = {
+export const DivergentForms = meta.story({
   render: (args) => (
     <AppLayout {...args}>
       <header
@@ -163,4 +162,4 @@ export const DivergentForms: Story = {
       <footer style={{ padding: 'var(--fm-space-inset-m)' }}>© 2026</footer>
     </AppLayout>
   ),
-};
+});

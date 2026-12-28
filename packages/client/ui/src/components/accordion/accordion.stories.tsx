@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Accordion } from './accordion.component.js';
 import { AccordionItem } from '../accordion-item/accordion-item.component.js';
 import { AccordionTrigger } from '../accordion-trigger/accordion-trigger.component.js';
@@ -6,7 +6,7 @@ import { AccordionContent } from '../accordion-content/accordion-content.compone
 
 import { useState } from 'react';
 
-const meta: Meta<typeof Accordion> = {
+const meta = preview.meta({
   title: 'Components/Disclosure/Accordion',
   component: Accordion,
   argTypes: {
@@ -20,10 +20,7 @@ const meta: Meta<typeof Accordion> = {
       },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Accordion>;
+});
 
 const items = [
   ['Spedizione', 'Consegna in 2-3 giorni lavorativi in tutta Italia.'],
@@ -43,26 +40,26 @@ const Body = () => (
 );
 
 /** Independent by default: open as many as you like, keep them side by side. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <Accordion {...args}>
       <Body />
     </Accordion>
   ),
-};
+});
 
 /** One at a time, with no script: `exclusive` gives every item the same `name`. */
-export const Exclusive: Story = {
+export const Exclusive = meta.story({
   args: { exclusive: true },
   render: (args) => (
     <Accordion {...args}>
       <Body />
     </Accordion>
   ),
-};
+});
 
 /** A panel open at mount. `defaultOpen` seeds it once and then lets go. */
-export const OpenAtMount: Story = {
+export const OpenAtMount = meta.story({
   render: () => (
     <Accordion>
       <AccordionItem defaultOpen>
@@ -77,14 +74,14 @@ export const OpenAtMount: Story = {
       </AccordionItem>
     </Accordion>
   ),
-};
+});
 
 /**
  * Driven from React state. `open` is the source of truth and wins back a toggle
  * the user performed, which is why `onOpenChange` is not optional — without it
  * the panel cannot be opened at all, and a dev warning says so.
  */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: () => {
     const Demo = () => {
       const [open, setOpen] = useState(false);
@@ -101,4 +98,4 @@ export const Controlled: Story = {
     };
     return <Demo />;
   },
-};
+});

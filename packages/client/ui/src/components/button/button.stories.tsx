@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Button } from './button.component.js';
 
 /** Decorative demo icon (the DS ships none — apps inject icons). */
@@ -16,7 +16,7 @@ const PlusIcon = (
   </svg>
 );
 
-const meta: Meta<typeof Button> = {
+const meta = preview.meta({
   title: 'Components/Buttons/Button',
   component: Button,
   args: { children: 'Button' },
@@ -82,13 +82,10 @@ const meta: Meta<typeof Button> = {
       },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Button>;
+});
 
 /** All colour roles at a glance — each button is labeled with its variant. */
-export const Gallery: Story = {
+export const Gallery = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--fm-space-inline-s)' }}>
       <Button variant="primary">Primary</Button>
@@ -98,10 +95,10 @@ export const Gallery: Story = {
       <Button variant="destructive">Destructive</Button>
     </div>
   ),
-};
+});
 
 /** The size axis, orthogonal to the colour role. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div
       style={{
@@ -115,44 +112,46 @@ export const Sizes: Story = {
       <Button size="lg">Large</Button>
     </div>
   ),
-};
+});
 
-export const Primary: Story = { args: { variant: 'primary' } };
-export const Secondary: Story = { args: { variant: 'secondary' } };
-export const Accent: Story = { args: { variant: 'accent' } };
-export const Ghost: Story = { args: { variant: 'ghost' } };
-export const Destructive: Story = { args: { variant: 'destructive' } };
-export const Disabled: Story = { args: { disabled: true } };
+export const Primary = meta.story({ args: { variant: 'primary' } });
+export const Secondary = meta.story({ args: { variant: 'secondary' } });
+export const Accent = meta.story({ args: { variant: 'accent' } });
+export const Ghost = meta.story({ args: { variant: 'ghost' } });
+export const Destructive = meta.story({ args: { variant: 'destructive' } });
+export const Disabled = meta.story({ args: { disabled: true } });
 
 /** Icon next to the label: the icon is decorative (aria-hidden). */
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: { icon: PlusIcon, children: 'Add item' },
-};
+});
 
 /** Trailing icon (chevron, external link…) — stays put while loading. */
-export const WithIconEnd: Story = {
+export const WithIconEnd = meta.story({
   args: { iconEnd: PlusIcon, children: 'Next' },
-};
+});
 
 /**
  * Icon-only: NO visible text, so `aria-label` is REQUIRED (a dev warning
  * fires without it) — this story is the accessible-name claim, demonstrated.
  */
-export const IconOnly: Story = {
+export const IconOnly = meta.story({
   args: { icon: PlusIcon, children: undefined, 'aria-label': 'Add item' },
-};
+});
 
 /**
  * Spinner + your label. The state is also announced to screen readers via a
  * visually-hidden, DS-localized status (switch the Locale toolbar and inspect
  * the DOM: `aria-busy` + sr-only text follow the locale; `ar` flips to RTL).
  */
-export const Loading: Story = { args: { isLoading: true, children: 'Save' } };
+export const Loading = meta.story({
+  args: { isLoading: true, children: 'Save' },
+});
 
-export const AsLink: Story = {
+export const AsLink = meta.story({
   render: (args) => (
     <Button {...args} as="a" href="/next">
       Link that looks like a button
     </Button>
   ),
-};
+});

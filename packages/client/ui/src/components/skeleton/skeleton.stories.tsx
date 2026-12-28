@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import { Skeleton } from './skeleton.component.js';
 import { VisuallyHidden } from '../visually-hidden/visually-hidden.component.js';
 
-const meta: Meta<typeof Skeleton> = {
+const meta = preview.meta({
   title: 'Components/Feedback/Skeleton',
   component: Skeleton,
   // The Props table is CURATED here (react-docgen can't derive it) — declare
@@ -19,13 +19,10 @@ const meta: Meta<typeof Skeleton> = {
       },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Skeleton>;
+});
 
 /** All three shapes at a glance. */
-export const Gallery: Story = {
+export const Gallery = meta.story({
   render: () => (
     <div
       style={{
@@ -42,22 +39,22 @@ export const Gallery: Story = {
       />
     </div>
   ),
-};
+});
 
 /** One line of type — the default, and the case that comes up most. */
-export const Text: Story = { args: { shape: 'text' } };
+export const Text = meta.story({ args: { shape: 'text' } });
 
 /**
  * A panel: an image, a chart, a map. Give it a height — the `1em` default is
  * only there so it is never invisible.
  */
-export const Block: Story = {
+export const Block = meta.story({
   args: { shape: 'block' },
   render: (args) => <Skeleton {...args} style={{ blockSize: '8rem' }} />,
-};
+});
 
 /** An avatar. `Avatar`'s `md` (2.5rem) by default. */
-export const Circle: Story = { args: { shape: 'circle' } };
+export const Circle = meta.story({ args: { shape: 'circle' } });
 
 /**
  * A paragraph, stacked with NO gap — because `text` occupies the whole line
@@ -66,7 +63,7 @@ export const Circle: Story = { args: { shape: 'circle' } };
  * the placeholder itself, and `text` reads the font it sits in, so the heading
  * is heading-sized with nothing passed.
  */
-export const Paragraph: Story = {
+export const Paragraph = meta.story({
   render: () => (
     <div>
       <Skeleton style={{ fontSize: 'var(--fm-text-2xl)' }} />
@@ -75,7 +72,7 @@ export const Paragraph: Story = {
       <Skeleton style={{ inlineSize: '60%' }} />
     </div>
   ),
-};
+});
 
 /**
  * THE ACCESSIBILITY CONTRACT, shown rather than claimed — and the half that is
@@ -89,7 +86,7 @@ export const Paragraph: Story = {
  * when the wait starts and ends. Persistent, because a region that appears at
  * the same moment as its text is not reliably announced.
  */
-export const LoadingRegion: Story = {
+export const LoadingRegion = meta.story({
   render: () => (
     <section
       aria-busy="true"
@@ -115,4 +112,4 @@ export const LoadingRegion: Story = {
       </div>
     </section>
   ),
-};
+});

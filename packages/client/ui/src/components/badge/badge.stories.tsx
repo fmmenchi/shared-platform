@@ -1,5 +1,5 @@
+import preview from '../../../.storybook/preview';
 import type { ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from './badge.component.js';
 
 const VARIANTS = [
@@ -12,7 +12,7 @@ const VARIANTS = [
   'info',
 ] as const;
 
-const meta: Meta<typeof Badge> = {
+const meta = preview.meta({
   title: 'Components/Data display/Badge',
   component: Badge,
   args: { children: 'Badge', variant: 'neutral', emphasis: 'soft', size: 'md' },
@@ -53,13 +53,10 @@ const meta: Meta<typeof Badge> = {
       table: { type: { summary: 'ReactNode' } },
     },
   },
-};
-export default meta;
-
-type Story = StoryObj<typeof Badge>;
+});
 
 /** The default control surface (drives the Props table). */
-export const Default: Story = {};
+export const Default = meta.story();
 
 const Row = ({ children }: { children: ReactNode }) => (
   <div
@@ -75,7 +72,7 @@ const Row = ({ children }: { children: ReactNode }) => (
 );
 
 /** Every colour role, soft treatment. */
-export const Gallery: Story = {
+export const Gallery = meta.story({
   render: () => (
     <Row>
       {VARIANTS.map((v) => (
@@ -85,10 +82,10 @@ export const Gallery: Story = {
       ))}
     </Row>
   ),
-};
+});
 
 /** Soft (the subtle wash) vs solid (the full fill) — orthogonal to the role. */
-export const Emphasis: Story = {
+export const Emphasis = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--fm-space-stack-s)' }}>
       <Row>
@@ -107,10 +104,10 @@ export const Emphasis: Story = {
       </Row>
     </div>
   ),
-};
+});
 
 /** sm · md · lg. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <Row>
       <Badge variant="success" size="sm">
@@ -124,10 +121,10 @@ export const Sizes: Story = {
       </Badge>
     </Row>
   ),
-};
+});
 
 /** A decorative leading icon next to the label. */
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   render: () => (
     <Row>
       <Badge
@@ -142,4 +139,4 @@ export const WithIcon: Story = {
       </Badge>
     </Row>
   ),
-};
+});
