@@ -48,5 +48,7 @@ Submit the empty form below, then try the list with the keyboard.
   agree on.
 - **`labelFor` is not decoration.** Without it the list shows the raw `name` — `given_name`,
   `tos` — which is a database column, not something a person recognises.
-- Every message from every field is listed, in field order, so a field failing three rules produces
-  three entries rather than one summary of a summary.
+- Every message from every field is listed, so a field failing three rules produces three entries
+  rather than one summary of a summary.
+- **The entries follow the order of the fields in the form**, whatever order the library reports
+  them in, so the list reads like the page below it. An error that belongs to no field comes last.
