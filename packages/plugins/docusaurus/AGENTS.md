@@ -62,5 +62,3 @@ Targets live in the **site generator's template**, never hand-added to a generat
   (which label + position each group). **Git-ignored (rebuilt every sync):** the assembled `*/`
   subfolders and `nx-doc-projects.json`.
 - The site lives in `apps/` (`scope:app`, `private: true`) → excluded from `nx release`.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

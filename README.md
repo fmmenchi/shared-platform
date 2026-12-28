@@ -60,4 +60,5 @@ pnpm nx release               # version + changelog + tag + publish
   [consuming packages from an app](./apps/docusaurus/docs/consuming-packages.md) ·
   [architecture decision records](./apps/docusaurus/docs/adr)
 - **AI agents** — [AGENTS.md](./AGENTS.md) (hub) + [.agents/doc/](./.agent) topic spokes
-  (`CLAUDE.md` is a symlink to `AGENTS.md`)
+  (Claude Code reads them from 2.1.277, or 2.1.281 on Bedrock or with telemetry off; an older one
+  starts with no instructions and does not say so)

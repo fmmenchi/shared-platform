@@ -126,9 +126,9 @@ A vulnerability left visible with a reason beats one hidden behind an override n
   a11y and functionality. See [ui](./.agents/doc/ui.md).
 - **ADRs:** foundational choices are recorded in `doc/adr/` — check the index before making
   one; never contradict an accepted ADR, supersede it with a new one.
-- **Per-package docs:** every non-trivial package has its own `AGENTS.md` (+ `CLAUDE.md` symlink)
-  and a README, kept current; simple stubs keep just a README. `CLAUDE.md` is a symlink to
-  `AGENTS.md` at every level — edit `AGENTS.md` only.
+- **Per-package docs:** every non-trivial package has its own `AGENTS.md` and a README, kept
+  current; simple stubs keep just a README. Never add a `CLAUDE.md` or `CLAUDE.local.md`: beside or
+  above an `AGENTS.md`, it is read instead of it.
 
 ## Topic index (`.agents/doc/`)
 

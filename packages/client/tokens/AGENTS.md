@@ -231,5 +231,3 @@ should be written as though it had happened.
   size gets rows that overlap. Never split the pair, and never override one half alone.
 - Weight utilities are `font-regular` (not `font-normal`); breakpoints are build-time literals in
   `tailwind.css`, asserted against `BREAKPOINTS` in TS.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

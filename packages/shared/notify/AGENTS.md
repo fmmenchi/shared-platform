@@ -65,5 +65,3 @@ Three layers — build a neutral notification, pick transport(s), send:
 - `appName` is a parameter, never hardcoded — one channel can carry many projects.
 - **Types in `*.types.ts`** (`notification.types.ts`, `transport.types.ts`, `slack.types.ts`),
   never inline.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

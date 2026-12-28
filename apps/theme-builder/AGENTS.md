@@ -328,5 +328,3 @@ replaced stopped the dark seven from following, a hand edit as far as the store 
   what makes the pale end of step 2 nearly free: the only thing `paleRungs: 0` breaks is the eight
   chromatic `-subtle` roles that now name the 50, which `probeShape` reports as an unavailable
   option rather than letting through.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

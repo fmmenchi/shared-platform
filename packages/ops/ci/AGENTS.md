@@ -19,5 +19,3 @@ pnpm nx test @fmmenchi/ci
   delivers them and counts what arrived; every message is built and sent by `@fmmenchi/notify`, which
   stays the single implementation. This package owns the CI door and nothing about how a message
   looks.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

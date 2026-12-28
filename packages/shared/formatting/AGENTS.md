@@ -47,5 +47,3 @@ pnpm nx test @fmmenchi/formatting
   `new Intl.…` at a call site — because on a server the locale comes from the request.
 - **`Date` + `Intl`, not Temporal** (not Baseline). `DateInput` is the seam where a Temporal type
   would later be admitted without touching a call site.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

@@ -65,5 +65,3 @@ pnpm nx test @fmmenchi/share
   not say "no dependencies".
 - **Promote to `shared` only on a real server dependency** (a backend building these links, e.g.
   into an email). `shareHref` is pure and would move alone; the other two are browser-only.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

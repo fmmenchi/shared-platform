@@ -70,5 +70,3 @@ pnpm nx test @fmmenchi/ui-ports-validation   # THE suite — same assertions, fo
   `isValid`, `submitCount` are absent because nothing in the design system would draw them, and a
   member is owed by EVERY adapter that implements it. Adding one later is backward compatible, so
   waiting costs nothing.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

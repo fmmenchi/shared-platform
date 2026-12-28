@@ -40,5 +40,3 @@ pnpm exec storybook tools test run src/components/button/button.stories.tsx
 
 Otherwise: native-first (native elements + light a11y; no headless behavior lib); browser-only
 (DOM lib in `tsconfig.lib.json`).
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.

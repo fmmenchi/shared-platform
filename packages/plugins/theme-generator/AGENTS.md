@@ -99,5 +99,3 @@ Three pieces sharing one target name, `validate-themes`. Full arguments/options/
   points `--tokensPath` at the real `vars.css` and asserts generated role set ≡ contract role set.
 - **Nx runs the SOURCE of this plugin inside this workspace**, so a green run here says nothing about
   the bundle. To check `dist`, install the packed tarball in another workspace.
-
-`CLAUDE.md` is a symlink to this file — edit `AGENTS.md` only.
