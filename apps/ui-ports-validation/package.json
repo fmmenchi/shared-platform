@@ -15,7 +15,7 @@
     "@fmmenchi/ui": "workspace:*",
     "@fmmenchi/ui-form-ports": "workspace:*",
     "@fmmenchi/ui-router-ports": "workspace:*",
-    "@hookform/resolvers": "7.0.26",
+    "@hookform/resolvers": "^7.0.34",
     "react-hook-form": "^7.94.0",
     "zod": "^4.6.7"
   },

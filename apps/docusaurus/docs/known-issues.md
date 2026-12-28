@@ -44,20 +44,6 @@ is not a function`), along with every other tool that reads the API.
 **What retires it.** TypeScript 7.1 (a new, different API) **and** Nx, typescript-eslint and Vite
 adopting it. Then `typescript` goes back to a single dependency, via `nx migrate`.
 
-## `@hookform/resolvers` is held at 7.0.26 — later versions reorder the errors
-
-**Status:** held back · **Since:** 2026-12 · **Applies to:** the two apps that use a resolver
-
-From 7.0.27 `toNestErrors` sorts the errors by the LENGTH of the field name before nesting them, so
-that a parent never overwrites its children. `FormErrorSummary` lists errors in the order the
-adapter hands them over, so a form with `email`, `password` and `tos` announces `tos` first.
-`zod.test.tsx` in `apps/ui-ports-validation` fails on it.
-
-The pin protects only this repository: an app that installs a newer resolver gets the new order.
-
-**What retires it.** `FormErrorSummary` ordering its entries by where the fields sit in the form,
-instead of trusting the order of an object's keys.
-
 ## Babel 8 presets are not adoptable yet (Nx pins `@babel/core@7`)
 
 **Status:** blocked upstream · **Since:** 2026-07 · **Applies to:** `@babel/preset-react` (and other Babel 8 presets/plugins)
