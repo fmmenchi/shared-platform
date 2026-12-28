@@ -45,8 +45,8 @@ clicking something a person could not: read it before you fix it.
 - `desktop` — `*.desktop.test.tsx`, at 1280×800, above the `tablet` breakpoint the default project
   sits below.
 - `storybook` — every `*.stories.tsx` rendered as a smoke test by `@storybook/addon-vitest`, with
-  its `play` function if it has one. Setup: `.storybook/vitest.setup.ts`, which applies
-  `preview.tsx`'s decorators so a story under test renders the way the Storybook UI renders it.
+  axe on each. The addon applies `preview.tsx`'s decorators itself, so a story under test renders
+  the way the Storybook UI renders it. Writing them: [stories](./stories.md).
   The same run backs the test widget inside Storybook.
 
 A story is NOT a substitute for a component test: it proves the story renders, not that the
