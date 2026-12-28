@@ -161,7 +161,7 @@ pnpm nx run <root-project>:scan-secrets-docker  # via the aquasec/trivy image
 verb is always there — including on an app, which is never "publishable" and is exactly the thing a
 bill of materials is for. WHICH releases carry one is a policy, and it lives where it already was: the
 release record CI reads, which lists what nx actually released
-([ADR-0031](../../../adr/0031-being-describable-is-a-fact.md)).
+([ADR-0029](../../../adr/0029-infer-facts-generate-policy.md)).
 
 The target is **uncached** (the SBOM tracks the whole dependency closure, which a project's own file
 inputs don't capture — a cache hit could serve a stale bill of materials) and ships a `docker`

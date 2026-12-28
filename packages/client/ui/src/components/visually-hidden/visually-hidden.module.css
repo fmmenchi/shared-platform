@@ -18,7 +18,7 @@
      browser baseline (ADR-0017) and worth knowing before anyone re-adds it.
      Writing a fourth copy here would be one more to keep in step.
 
-     ONE CONSEQUENCE WORTH NAMING: this rule is layered (ADR-0011), so a
+     ONE CONSEQUENCE WORTH NAMING: this rule is layered (ADR-0018), so a
      consumer's UNLAYERED rule on the same element beats it. That trade is the
      package's everywhere, but the failure here is louder than a styling
      regression — text meant only for a reader becomes text on the page. */

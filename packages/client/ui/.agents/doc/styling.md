@@ -1,7 +1,7 @@
 # Styling (agent)
 
 - One `<name>.module.css` per component; `@reference '@fmmenchi/tokens/styles/tailwind.css'` on top.
-- **Wrap every rule in `@layer fmmenchi { … }`** (ADR-0011): the DS ships layered, so a consumer's
+- **Wrap every rule in `@layer fmmenchi { … }`** (ADR-0018): the DS ships layered, so a consumer's
   unlayered css overrides it with a plain rule — no specificity war, no `!important`. `@import` and
   `@reference` stay ABOVE the layer; keyframes stay unlayered (name-scoped); tokens (`:root`) stay
   unlayered (the substrate). The generator template already opens the layer — author inside it.

@@ -12,7 +12,7 @@ import styles from './toggle.module.css';
  *
  * THE BOUNDARY, because these three are the most confused trio in any design
  * system and the mistake is invisible until someone uses a screen reader
- * (ADR-0024):
+ * (ADR-0013):
  *
  * - **Toggle** — a button that stays pressed. It acts on the CURRENT CONTEXT
  *   (the selection, this view), immediately, and submits nothing: it is

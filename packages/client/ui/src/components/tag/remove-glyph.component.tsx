@@ -1,7 +1,7 @@
 /**
  * The ✕, drawn rather than borrowed — the same argument the calendar, the funnel
  * and the sort arrow make. An icon set is brand identity and lives app-side
- * (ADR-0001), and a tag that could not be removed until the app injected a glyph
+ * (ADR-0002), and a tag that could not be removed until the app injected a glyph
  * would be a control that breaks on somebody else's configuration.
  *
  * `aria-hidden` because the button around it already says the whole thing in

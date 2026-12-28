@@ -36,7 +36,7 @@ const messages = stylelint.utils.ruleMessages(ruleName, {
 });
 
 // The token files, relative to this plugin. `vars.css` holds every value;
-// `properties.css` registers the typed subset (ADR-0012) — union them so a role
+// `properties.css` registers the typed subset (ADR-0018) — union them so a role
 // that is only registered still counts as defined.
 const TOKEN_SOURCES = [
   '../../packages/client/tokens/src/styles/vars.css',

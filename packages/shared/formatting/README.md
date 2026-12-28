@@ -114,5 +114,4 @@ A `Table` column asks for it by name, and the alignment follows:
 
 ## Decisions
 
-- [ADR-0026 — Formatting values is a shared layer, and the design system only binds it](../../../apps/docusaurus/docs/adr/0026-formatting-is-a-shared-layer.md)
-- [ADR-0008 — Cross-app, framework-agnostic layers](../../../apps/docusaurus/docs/adr/0008-cross-app-framework-agnostic-layers.md)
+- [ADR-0008 — What earns a place as a shared layer, formatting included](../../../apps/docusaurus/docs/adr/0008-cross-app-framework-agnostic-layers.md)

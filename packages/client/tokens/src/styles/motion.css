@@ -9,7 +9,7 @@
  *
  *   animation: fm-scale-in var(--fm-duration-m) var(--fm-ease-enter);
  *
- * Doctrine (see ui's motion.md + ADR-0009): `prefers-reduced-motion` turns
+ * Doctrine (see ui's motion.md + ADR-0018): `prefers-reduced-motion` turns
  * OFF the transform-bearing primitives (movement is the vestibular trigger)
  * and may keep the pure fades (change is fine, motion is not). No JS motion
  * runtime — CSS first, WAAPI (`animateExit`) for the imperative exits.

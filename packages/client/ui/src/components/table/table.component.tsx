@@ -1233,7 +1233,7 @@ function Table<T>(props: TableProps<T>) {
         permanently-empty live region on every composed table and every table
         with nothing sortable — in composed mode `columns` is `never`, so the
         text it exists to carry could not be produced at all. An element is
-        justified by something it does that the alternative cannot (ADR-0016),
+        justified by something it does that the alternative cannot (ADR-0002),
         and the cost of one that does nothing is paid per table, per page.
 
         OUTSIDE the table, because a `<span>` inside one is not legal markup and

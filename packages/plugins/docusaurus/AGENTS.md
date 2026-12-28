@@ -19,7 +19,7 @@ pnpm nx test @fmmenchi/nx-docusaurus   # node vitest (Tree-based generator specs
 
 ## Shape — two executors, two generators
 
-Full reference: [`docs/reference`](./docs/reference/index.md). Design: ADR-0004 +
+Full reference: [`docs/reference`](./docs/reference/index.md). Design: ADR-0008 +
 [`docs/concepts`](./docs/concepts/index.md).
 
 - **executor `config-generator`** — no options; must run in the site project's context. Walks

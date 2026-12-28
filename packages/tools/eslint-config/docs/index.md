@@ -10,7 +10,7 @@ The ESLint rules every fmmenchi repository shares, as flat configs. One entry po
 **`/react`**, the React, accessibility and React Compiler rules.
 
 What is shared and what stays in a repository is decided in
-[ADR-0037](../../adr/0037-shared-lint-and-format-configs.md).
+[ADR-0029](../../adr/0029-infer-facts-generate-policy.md).
 
 ## The problem
 

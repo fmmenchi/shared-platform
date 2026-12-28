@@ -227,7 +227,7 @@ describe('Stepper', () => {
   });
 
   it('normalizes the ordered list the UA would otherwise indent and number', () => {
-    // The DS ships no reset (ADR-0022) and the suite renders on the same bare
+    // The DS ships no reset (ADR-0018) and the suite renders on the same bare
     // page a consumer has, so these are the values a consumer would get if the
     // rule were deleted: 40px indent, 16px block margins, decimal markers —
     // which would number every step twice, beside the marker we draw.

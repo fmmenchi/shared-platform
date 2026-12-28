@@ -36,5 +36,4 @@ pnpm nx run <project>:sbom
 Trivy's own flags: `scanners` (`vuln`), `severity` (`CRITICAL,HIGH`), `failOnFindings` (`true`),
 `format`, `ignorefile`, `scanType`, `path`, `extraArgs`; plus `runner`, `dockerImage`.
 
-Why workspace-level (not per-project/per-app): [ADR-0007](../../../apps/docusaurus/docs/adr/0007-security-scanning-workspace-level.md).
-Why the scan is inferred and the SBOM generated: [ADR-0029](../../../apps/docusaurus/docs/adr/0029-infer-facts-generate-policy.md).
+Why the scan is workspace-level (not per-project/per-app), and why scan and SBOM are inferred: [ADR-0029](../../../apps/docusaurus/docs/adr/0029-infer-facts-generate-policy.md).

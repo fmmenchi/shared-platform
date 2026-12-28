@@ -30,4 +30,4 @@ The repository names the files: the stylesheet that defines the tokens has to br
 from the manifest: they come with this package.
 
 The [package page](./docs/index.md) has the full reference. Decision:
-[ADR-0037](../../../apps/docusaurus/docs/adr/0037-shared-lint-and-format-configs.md).
+[ADR-0029](../../../apps/docusaurus/docs/adr/0029-infer-facts-generate-policy.md).

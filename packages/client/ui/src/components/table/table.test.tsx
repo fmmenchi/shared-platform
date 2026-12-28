@@ -155,7 +155,7 @@ describe('Table', () => {
 
     // The first version shipped `<colgroup><col/><col/></colgroup>` justified as
     // "keeps a later resize from being a retrofit" — future-proofing, which
-    // ADR-0016 rejects by name: an element is justified by something it does,
+    // ADR-0002 rejects by name: an element is justified by something it does,
     // never by making a later API tidier. It comes back with `width`.
     expect(container.querySelectorAll('col')).toHaveLength(0);
   });

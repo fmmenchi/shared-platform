@@ -30,7 +30,7 @@ import type { AnchoredOptions } from './use-anchored.types.js';
  *   inline `left` is unbeatable by any rule, so a surface that wants a
  *   different shape somewhere — a sheet on a touch screen, say — would have
  *   needed `!important`, and an `!important` inside `@layer fmmenchi` beats a
- *   consumer's plain rule, which is the one promise ADR-0011 makes. Reported as
+ *   consumer's plain rule, which is the one promise ADR-0018 makes. Reported as
  *   properties, the coordinates are there for a stylesheet that wants them and
  *   ignorable by one that does not.
  * - **It does not show or hide anything.** Visibility belongs to the component:

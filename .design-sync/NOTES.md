@@ -176,7 +176,7 @@ is idempotent: it no-ops when the `design-sync-baseline` id is already present. 
 it does not fail; it just silently grades against the under-styled oracle again, which is how this
 whole section came to exist.
 
-Do NOT "fix" it by importing `baseline.css` into `.storybook/preview.tsx`: ADR-0022 deliberately
+Do NOT "fix" it by importing `baseline.css` into `.storybook/preview.tsx`: ADR-0018 deliberately
 starts that canvas at "token values, our component CSS, and whatever the browser does". And never
 compensate per-component by pinning widths — that bakes the under-styled side's metrics into the
 shipping artifact.

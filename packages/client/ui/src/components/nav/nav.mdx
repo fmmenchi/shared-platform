@@ -69,7 +69,7 @@ One thing the platform does not do, so this family does: choosing a destination 
 
 ### It ships no router — you inject one, once
 
-The design system depends on no framework (ADR-0001), so the one thing it will not do is navigate for you. Your router's link arrives through the **`Link` adapter**, beside the locale and the form binding:
+The design system depends on no framework (ADR-0002), so the one thing it will not do is navigate for you. Your router's link arrives through the **`Link` adapter**, beside the locale and the form binding:
 
 ```tsx
 <UiProvider adapters={{ i18n: { locale }, Link }}>

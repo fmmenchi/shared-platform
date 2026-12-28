@@ -1,74 +1,86 @@
-# ADR 0008 — What earns a place as a shared layer
+# ADR 0008 — What earns a place as a shared layer, and where it lives
 
-- **Status:** accepted (2026-07-27)
-- **Date:** 2026-07-27
+- **Status:** accepted (2026-07-27), consolidated 2026-12-28
+- **Includes:** 0004 and 0005 (docs, `apps/`), 0020 (where things live), 0026 (formatting), 0036 (email)
 - **Deciders:** Fabio Menchicchi
 
-## Context and problem statement
+## Context
 
-The platform's original scope claim listed "shared layers (UI, AI, data access, security, prompts,
-analytics, MCP)". Treating that list as a build backlog is a trap: several entries are **product
-concerns**, not reusable layers. A sibling product repo, `andes-routes`, has concrete `libs/*` for
-most of them — but "having a `lib/prompts`" does not make "prompts" a shared layer.
-
-We need a hard, testable bar for _"does this belong here, and as what shape?"_ — otherwise the
-monorepo accretes thin, product-shaped or category-shaped packages that are **useless technical
-debt**: code to maintain, version and publish that no second app can actually reuse.
+The platform's first scope listed "UI, AI, data access, security, prompts, analytics, MCP". Several of
+those are product concerns. Without a testable bar the monorepo fills with packages no second app can
+reuse, each with a version to publish.
 
 ## Decision
 
-### 1. The admission test — two gates
+### 1. Two gates, and both must pass
 
-A package earns a place only if it passes **both**:
+- **Cross-app reusable:** more than one app would use the same code as it is. Content written per app
+  fails: prompts, schemas, queries, an app's MCP surface.
+- **Framework-agnostic:** no dependency on a consumer's runtime or framework. The layer ships functions
+  and plain data, and the consumer wires them in.
 
-- **Cross-app reusable** — more than one app would consume the _same code as-is_. Content authored
-  per app fails: prompt text, an app's data schemas/queries, an app's MCP surface. (A thin generic
-  _engine_ under one of those may pass on its own merits; the content never does.)
-- **Framework-agnostic** — no dependency on a consumer's runtime or framework (React Router, Express,
-  a specific SSR host). A layer ships pure engines/primitives and plain data; the consumer wires them
-  in. Fail either gate → we **don't build it**; the wiring lives in the consumer.
+### 2. One concept per package, never a category
 
-### 2. Granularity — one cohesive concept per package, never a category
+"Security" is a category: signing, CSP, CSRF and authorisation are unrelated. So `@fmmenchi/signing`, not
+`@fmmenchi/security`. Nor below the concept: HMAC and random tokens both serve signing.
 
-A package is a **cohesive unit** (one responsibility), like `notify`, `tokens`, `ui` — not a
-**category bucket**. "security" is a category (signing, CSP, CSRF, sanitization, authz, rate-limit are
-unrelated mechanisms) → a `@fmmenchi/security` umbrella is a **junk-drawer anti-pattern** and is
-inconsistent with the platform's own package model. Split by **concept**: `@fmmenchi/signing`,
-`@fmmenchi/csp`, … each its own package. The other extreme is also wrong: don't split _below_ the
-concept (`hmac` and `randomToken` are not separate packages — they serve one concept, signing). Small
-but cohesive is fine (the platform is built for independent per-package release).
+### 3. A pure function first, a port last
 
-### 3. Framework-coupled behaviour — pure function first, ports & adapters last
+When something needs the framework, prefer a function that receives the values already extracted. Add a
+port with adapters only for an ongoing runtime capability. An adapter becomes a shared package when more
+than one app needs the same binding.
 
-When something needs the framework (read a cookie, a form field):
+### 4. `packages/` is published, `apps/` is not
 
-- **Prefer a pure function** that receives the already-extracted plain values
-  (`validateCsrf(cookieToken, submittedToken, secret)`) — the core stays framework-free and the
-  trivial extraction glue lives in the consumer. No interface needed.
-- **Introduce a port (interface, plain types only) + adapters** _only_ when the core needs an ongoing
-  runtime capability (set a cookie, read arbitrary headers, a session/KV store), not to pass two
-  values. Adapters are **framework-binding** packages (`@fmmenchi/csrf-react-router`), a distinct
-  category from agnostic cores, and graduate to a shared package only when **more than one app** needs
-  the same binding. "Framework-agnostic" is the rule for **cores**; adapters are coupled by trade.
+The release set is `packages/*/*`. `apps/` (`scope:app`) holds internal applications: it may depend on
+any layer, and nothing depends on it. It holds no product apps.
 
-### Worked examples
+### 5. Docs live with the code
 
-- **`prompts` — rejected.** Prompt _content_ is per-app; the parse/validate/render engine is thin and
-  format-opinionated. No second app reuses it as-is → out.
-- **`signing` — accepted.** `andes-routes`' `libs/security` splits cleanly: its `crypto.ts` (HMAC
-  sign/verify, random token, constant-time compare, base64url) uses **only Web Crypto** — zero
-  framework imports, cross-app, correctness-critical → **this is a layer**, named for the concept
-  (`@fmmenchi/signing`), not the category. Its `csrf.ts`/`honeypot.ts` pull in `react-router` →
-  framework-coupled → **out** (consumer or a future adapter). The extracted API is _corrected_, not
-  copied: internal encoding (no "caller must base64url" footgun), Web-standard base64url (edge/worker
-  portable), and built-in TTL (so consumers don't each re-bolt a timestamp check).
+Each project keeps its `docs/`, and `@fmmenchi/nx-docusaurus` assembles the site from them. The synced
+tree is generated and ignored by git. A broken link fails the build.
+
+## Layers decided under this bar
+
+### Formatting: `@fmmenchi/formatting`, in `shared`
+
+Three components each built their own `Intl.NumberFormat`, and nothing formatted a date, so every app
+wrote its own. The same defects come back each time: a date is a day off, zero disappears, screen and
+export disagree.
+
+- Pure, with no dependency beyond `Intl`, because a PDF and an email have to match the screen.
+- `Intl`'s vocabulary passes through. Grouping has three named states, because `useGrouping: true` means
+  _always_ and puts a separator in `1234`, which Italian does not write.
+- The time zone is a parameter the app states once.
+- The design system **binds** it and does not port it: there is one `Intl`, so there is nothing to
+  choose. A value on its own uses the reader's locale; a value inside our copy uses the copy's.
+- It returns an empty string for an absent value. What absence looks like belongs to the screen.
+- `Date` and `Intl`, not Temporal, which is not Baseline.
+
+### Email: `@fmmenchi/email`, in `server`
+
+A notification tells a channel that something happened. A transactional email is composed for one
+recipient from a template. They have different payloads, and an MJML toolchain does not fit in `notify`,
+which is pure and `shared`.
+
+- `template → renderer → EmailMessage → transport`. The core imports no implementation: each has its own
+  subpath and an optional peer.
+- No template, layout or brand value is in the package.
+- A message the provider did not accept rejects with an `EmailSendError` that says whether to retry. A
+  field a provider cannot carry is refused, not dropped.
+- Escaping is the consumer's job. `escape()` is provided, and forgetting it cannot be detected.
+- It is the one layer designed from its contract rather than extracted from working code. Its first
+  consumer is its first test.
+
+### Rejected: prompts
+
+The content is per app, and the engine under it is thin and tied to a format.
 
 ## Consequences
 
-- The scope claim in the root `AGENTS.md` is trimmed to the two gates; `prompts`, `data-access`, `MCP`
-  are named consumer concerns, not promised layers.
-- New layers are **extracted, not invented** — anchored to a proven implementation, then stripped to
-  the framework-free, cross-app core and named by concept. The granularity + adapter rules are the
-  operating form of the [architecture](../architecture.md) promotion rule.
-- First layer under this bar: **`@fmmenchi/signing`** (`scope:server`) — Web-standard HMAC signing,
-  Node / edge / worker portable, populating the previously-empty `server` scope.
+- New layers are extracted, not invented: found working in an app, then reduced to the part without a
+  framework.
+- `sorting/compare.ts` and `filtering/filter.ts` in `ui` can move to `shared` the day a server has to
+  answer the same question.
+- An operations alert sent by email would be a `notify` transport exported from the email side, since
+  `shared` cannot depend on `server`. Nothing asks for it yet.

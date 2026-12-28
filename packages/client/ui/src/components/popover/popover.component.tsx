@@ -17,7 +17,7 @@ import type { PopoverProps } from './popover.types.js';
  *     </Popover>
  *
  * It renders NO element of its own — it is the wiring between the parts, and an
- * element that only carries a context has not earned its place (ADR-0016).
+ * element that only carries a context has not earned its place (ADR-0002).
  *
  * What it does not contain is the point of it (ADR-0021). The toggle is
  * `popovertarget`, so no click handler; `Esc`, click-outside and returning the

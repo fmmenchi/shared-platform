@@ -87,7 +87,7 @@ Direction is `FieldsetContent`'s job, not the control's — the radio never posi
 ## Notes for maintainers
 
 The stylesheet resets the UA's asymmetric margin (`margin: 0`), and that reset **is** covered by a
-computed-style test: since ADR-0022 the test page loads no reset — the same page a consumer has —
+computed-style test: since ADR-0018 the test page loads no reset — the same page a consumer has —
 so deleting the line turns the suite red. (An older note here claimed a test could not see it,
 from the era when the page loaded Preflight; the `dist/radio.css` it pointed to no longer exists
-either — ADR-0023 ships one stylesheet.)
+either — ADR-0018 ships one stylesheet.)

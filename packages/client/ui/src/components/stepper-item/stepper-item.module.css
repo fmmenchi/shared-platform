@@ -30,7 +30,7 @@
   /*
    * The marker.
    *
-   * TWO declarations, the ADR-0010 shape breadcrumb-link uses for its
+   * TWO declarations, the ADR-0017 shape breadcrumb-link uses for its
    * separator, and for the reason measured there and re-measured here: a plain
    * `content: counter(…)` IS exposed to assistive tech (Chromium puts a
    * `StaticText "1"` in the accessibility tree — verified by A/B against the
@@ -45,7 +45,7 @@
     counter-increment: fm-step;
     content: counter(fm-step);
     content: counter(fm-step) / '';
-    /* BORDER-BOX, because the DS ships no reset (ADR-0022) and the initial
+    /* BORDER-BOX, because the DS ships no reset (ADR-0018) and the initial
        `content-box` sizes the circle by its content: the 1px ring then made it
        26px and the current step's 2px ring made it 28px — so the state that
        is meant to be carried by border WEIGHT was silently also carried by

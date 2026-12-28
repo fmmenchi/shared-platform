@@ -19,7 +19,7 @@ interface SidePanelOwnProps {
 
 /**
  * A surface BESIDE the content, which the content is still usable behind —
- * see [ADR-0034]. Everything it does not consume reaches the `<aside>`.
+ * see [ADR-0021]. Everything it does not consume reaches the `<aside>`.
  *
  * There is no `open` prop, and that is the decision rather than an omission:
  * whether a panel exists right now is the app's state, and the app renders one

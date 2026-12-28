@@ -3,7 +3,7 @@
 Nx plugin: `nx release` as two targets on the workspace root, `release` and `release-preview`. Part of
 `shared-platform`; workspace contract in [../../../AGENTS.md](../../../AGENTS.md). Scope `plugins`,
 type `plugin`. Long-form docs live in [docs/](./docs/index.md); the decision is
-[ADR-0038](../../../apps/docusaurus/docs/adr/0038-the-release-is-an-nx-plugin.md).
+[ADR-0029](../../../apps/docusaurus/docs/adr/0029-infer-facts-generate-policy.md).
 
 ## Commands
 

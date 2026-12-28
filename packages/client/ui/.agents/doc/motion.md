@@ -1,6 +1,6 @@
 # Motion — agent rules
 
-The doctrine behind every animation in the DS (decision: ADR-0009 — CSS-first, no motion runtime).
+The doctrine behind every animation in the DS (decision: ADR-0018 — CSS-first, no motion runtime).
 
 - **CSS first, tokens always.** Animations are CSS transitions/keyframes paired with the motion
   tokens: duration by SURFACE SIZE (`--fm-duration-xs` micro-feedback → `l` large surfaces), ease by
@@ -37,7 +37,7 @@ The doctrine behind every animation in the DS (decision: ADR-0009 — CSS-first,
   `--fm-ease-bounce` (playful — success moments only) are real damped-spring physics via
   `linear()` (Baseline Widely). Pair them with `--fm-duration-m`/`-l`; never bounce a
   micro-interaction.
-- **`@starting-style` + `allow-discrete` are APPROVED as progressive enhancement** (ADR-0010):
+- **`@starting-style` + `allow-discrete` are APPROVED as progressive enhancement** (ADR-0017):
   entry/exit in pure CSS where supported, instant otherwise — mark the usage with the justified
   `use-baseline` disable comment. First consumer: the Dialog. `animateExit` remains the
   guaranteed-everywhere exit until Widely (~2027).

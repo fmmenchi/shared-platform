@@ -16,7 +16,7 @@ import type { DialogProps } from './dialog.types.js';
  *     </Dialog>
  *
  * It renders NO element of its own — it is the wiring between the parts, and an
- * element that only carries a context has not earned its place (ADR-0016).
+ * element that only carries a context has not earned its place (ADR-0002).
  *
  * A **modal**, and that is the whole difference from a `Popover`: the page
  * behind is inert, the focus is trapped, and it is dismissed on purpose rather

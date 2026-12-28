@@ -132,4 +132,4 @@ export function myProvider(config: MyConfig): EmailTransport {
   renderer needs MJML's Node toolchain.
 
 Why this is a package of its own and not a `@fmmenchi/notify` transport:
-[ADR-0036](../../adr/0036-transactional-email-is-its-own-layer.md).
+[ADR-0008](../../adr/0008-cross-app-framework-agnostic-layers.md).

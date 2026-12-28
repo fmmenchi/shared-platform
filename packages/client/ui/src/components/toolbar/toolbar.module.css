@@ -33,7 +33,7 @@
 
      Written because the component and its page both PROMISE a ring, and the
      first version drew none: `NavGroup`'s defect exactly, and invisible to
-     every test here, because the test page has no Preflight (ADR-0022). */
+     every test here, because the test page has no Preflight (ADR-0018). */
   .toolbar:focus-visible {
     @apply outline-ring outline-2 outline-offset-2;
   }

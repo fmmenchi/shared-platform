@@ -10,7 +10,7 @@ The Stylelint rules every fmmenchi repository shares: a base for every styleshee
 rules for component styles.
 
 What is shared and what stays in a repository is decided in
-[ADR-0037](../../adr/0037-shared-lint-and-format-configs.md).
+[ADR-0029](../../adr/0029-infer-facts-generate-policy.md).
 
 ## Install
 

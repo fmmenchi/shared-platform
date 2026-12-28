@@ -33,7 +33,7 @@ is exactly the thing a bill of materials is for.
 
 What decides which **releases** carry one is the release record your CI reads — whatever nx actually
 released gets an SBOM attached, and nothing else needs to be declared anywhere
-([ADR-0031](../../../adr/0031-being-describable-is-a-fact.md)).
+([ADR-0029](../../../adr/0029-infer-facts-generate-policy.md)).
 
 ## Step 2: Run it
 

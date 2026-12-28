@@ -49,7 +49,7 @@ describe('FormSwitch', () => {
     );
 
     // Still a switch after the binding — the adapter supplies props, it does
-    // not get to change what the control IS (ADR-0024).
+    // not get to change what the control IS (ADR-0013).
     const control = screen.getByRole('switch', {
       name: 'Email me about replies',
     });

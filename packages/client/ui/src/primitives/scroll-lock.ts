@@ -7,7 +7,7 @@
  *
  * - it lives in `@layer fmmenchi`, so an ordinary unlayered `html { overflow-y:
  *   auto }` on the consumer's page beats it and the modal opens over a page
- *   that still scrolls. Measured in all three engines. ADR-0022 had already
+ *   that still scrolls. Measured in all three engines. ADR-0018 had already
  *   rejected exactly this shape — "components would depend on something that
  *   silently stops applying in precisely the apps most likely to have opinions
  *   about CSS" — and this is the one rule where losing the cascade is a

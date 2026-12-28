@@ -15,7 +15,7 @@ import type { Scheme } from '../../state/declarations';
  * switches; the actual defect is that ONE question was drawn four times, so it read
  * as four questions with four answers.
  *
- * A RADIO GROUP AND NOT `Tabs`, which is ADR-0025's line — "a tab list navigates the
+ * A RADIO GROUP AND NOT `Tabs`, which is ADR-0013's line — "a tab list navigates the
  * page, a radio group answers a question". Those tab lists navigated nothing: both
  * panels were the same step, and the design system's own rule says what that is. So
  * the four become one `SegmentedControl` over one piece of state, and the component

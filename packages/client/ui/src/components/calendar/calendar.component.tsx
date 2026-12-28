@@ -215,7 +215,7 @@ function Calendar(props: CalendarProps) {
     // commit, so a sentence set here during the event loses to it — and the
     // case where they collide is the one that matters most: completing a range
     // that crosses into another month, with the consumer moving `month` with
-    // the value as ADR-0027's own recipe tells them to. Measured, `rangeWhole`
+    // the value as ADR-0027 tells them to. Measured, `rangeWhole`
     // never reached the DOM at all; the reader was told the month had changed
     // and never that their range was finished.
     pending.current = isWholeRange(next)
@@ -600,7 +600,7 @@ function Calendar(props: CalendarProps) {
                    * Collapsing the two also removed a `<button>` that this
                    * package ships without a reset: measured in a page with no
                    * Preflight, every day arrived with Arial, a 2px outset border
-                   * and a `#efefef` fill (ADR-0022).
+                   * and a `#efefef` fill (ADR-0018).
                    *
                    * `aria-selected` and `aria-current` are `|| undefined` so
                    * forty-one cells do not each announce "not selected".

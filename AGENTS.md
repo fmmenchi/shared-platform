@@ -124,8 +124,8 @@ A vulnerability left visible with a reason beats one hidden behind an override n
   is always allowed. See [releases](./.agents/doc/releases.md).
 - **UI & tests:** native-first accessible components, and every component tested for semantics,
   a11y and functionality. See [ui](./.agents/doc/ui.md).
-- **ADRs:** foundational choices are recorded in `doc/adr/` — check the index before making
-  one; never contradict an accepted ADR, supersede it with a new one.
+- **ADRs:** foundational choices are recorded in `apps/docusaurus/docs/adr/` — check the index before
+  making one. One subject, one ADR: a decision that changes one edits its file in place.
 - **Per-package docs:** every non-trivial package has its own `AGENTS.md` and a README, kept
   current; simple stubs keep just a README. Never add a `CLAUDE.md` or `CLAUDE.local.md`: beside or
   above an `AGENTS.md`, it is read instead of it.

@@ -32,7 +32,7 @@ they only work well together.
 The tempting default is Tailwind's headline style: utility strings right in the markup
 (`className="px-4 bg-primary"`). We deliberately don't, because of **who consumes this library**.
 `shared-platform` publishes abstract layers to _external_ repos (see the
-[architecture](./architecture.md) note and Driver 1 in [ADR-0001](./adr/0001-ui-library-foundations.md)).
+[architecture](./architecture.md) note and Driver 1 in [ADR-0002](./adr/0002-ui-library-foundations-decision.md)).
 Utilities-in-JSX only become real CSS when _something runs Tailwind over that JSX_. For an
 in-repo app that's fine — but for a published package it would force **every** consumer to install
 Tailwind, register our package as a `@source`, and match our toolchain, or the components render

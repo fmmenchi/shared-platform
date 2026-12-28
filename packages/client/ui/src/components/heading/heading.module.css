@@ -5,7 +5,7 @@
  */
 @reference '@fmmenchi/tokens/styles/tailwind.css';
 
-/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0011) so a
+/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0018) so a
    consumer's unlayered css overrides them without a specificity war. */
 @layer fmmenchi {
   .heading {
@@ -31,7 +31,7 @@
        `css/use-baseline` explicitly ignores `*.module.css` (its parser cannot
        read `@apply`), so nothing here would have stopped this — it is written
        down as such, the way `select.module.css` writes down `base-select`
-       (ADR-0010). A heading is the canonical case for `balance`: short enough
+       (ADR-0017). A heading is the canonical case for `balance`: short enough
        for the browser to solve, and the defect it removes is the orphan, the
        two-line title whose second line carries one word. Where it is missing
        the title wraps normally — less evenly, never broken.

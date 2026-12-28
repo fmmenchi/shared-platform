@@ -21,7 +21,7 @@ apps/               # non-published — docusaurus (the docs site)
 
 The design system (`@fmmenchi/tokens` + `@fmmenchi/ui`) is native-first,
 provider-agnostic, Tailwind-themed, with Storybook (MCP) and browser-mode component tests. See
-[ADR-0001](./apps/docusaurus/docs/adr/0001-ui-library-foundations.md) and [.agents/doc/ui.md](./.agents/doc/ui.md).
+[ADR-0002](./apps/docusaurus/docs/adr/0002-ui-library-foundations-decision.md) and [.agents/doc/ui.md](./.agents/doc/ui.md).
 
 `client` and `server` may depend on `shared`, never on each other, and nothing depends on
 `plugins`/`ops` — enforced by ESLint module boundaries and by the workspace dependency graph. Details in [doc/architecture.md](./apps/docusaurus/docs/architecture.md).

@@ -19,7 +19,7 @@ import { Wordmark } from './wordmark';
  * step. It is not one: nothing is decided there, and it is reachable at any time.
  *
  * TWO LINKS, NOT A `SegmentedControl`, which is what a mode switch looks like and the
- * wrong component for this. That one is a radio group (ADR-0025) and the design system
+ * wrong component for this. That one is a radio group (ADR-0013) and the design system
  * draws the line itself — "a tab list navigates the page, a radio group answers a
  * question". These navigate, so they are links: they work without JavaScript, they open
  * in a new tab on a middle click, and they are announced as what they are. `Tabs` is
@@ -32,7 +32,7 @@ import { Wordmark } from './wordmark';
  *
  * THE TWO THINGS THAT ARE NOT STEPS, side by side: the shell's theme (a state you
  * press, so a toggle — `ThemeSwitcher`) and the preview (a navigation, so a link). Same
- * row, different components, and the difference is the point: ADR-0025's line between
+ * row, different components, and the difference is the point: ADR-0013's line between
  * the two runs through this header. The theme was a radio group of three until the
  * third option turned out to be the default — see `scheme-choice.ts`.
  */

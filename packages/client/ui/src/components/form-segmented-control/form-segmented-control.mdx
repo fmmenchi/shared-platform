@@ -19,7 +19,7 @@ FormSegmentedControl is a bound set of one-of-many options, drawn as buttons —
 
 ## Props
 
-`label` is the **legend** — the visible name of the set, and the only one it has. `SegmentedControl`'s own `label` is deliberately not passed through: two names are announced twice ("Text alignment, group … Text alignment, radio group"), and the visible legend is the one worth keeping ([ADR-0025](../../../../../apps/docusaurus/docs/adr/0025-one-of-many-is-a-radio-group.md)).
+`label` is the **legend** — the visible name of the set, and the only one it has. `SegmentedControl`'s own `label` is deliberately not passed through: two names are announced twice ("Text alignment, group … Text alignment, radio group"), and the visible legend is the one worth keeping ([ADR-0013](../../../../../apps/docusaurus/docs/adr/0013-form-controls-contract.md)).
 
 There is no `error` prop: the messages come from the adapter as a **list**, and register into the group's `aria-describedby` alongside the hint — announced once for the set rather than repeated on every option.
 

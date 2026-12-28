@@ -15,7 +15,7 @@ interface FormSwitchOwnProps {
  * binding's, not the call site's: see `BindingOwned`.
  *
  * For a choice that waits for a submit, that is `FormChoice` — the difference
- * is the user's question, not the shape (ADR-0024).
+ * is the user's question, not the shape (ADR-0013).
  */
 export type FormSwitchProps = FormSwitchOwnProps &
   Omit<

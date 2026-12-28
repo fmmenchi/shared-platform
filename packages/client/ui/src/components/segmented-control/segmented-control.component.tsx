@@ -9,8 +9,8 @@ import styles from './segmented-control.module.css';
  * ONE of a small set of options, drawn as a row of buttons — text alignment,
  * a chart's range, a view switcher.
  *
- * IT IS A RADIO GROUP (ADR-0025), and that is the decision rather than an
- * implementation detail. ADR-0024 left this open with the sentence that settles
+ * IT IS A RADIO GROUP (ADR-0013), and that is the decision rather than an
+ * implementation detail. The sentence that settles
  * it: "exactly one of these" is a radio group's question, so a row of pressed
  * buttons is the wrong answer to it — `aria-pressed` says a button is on, not
  * that its siblings are therefore off. Each segment is a native
@@ -23,7 +23,7 @@ import styles from './segmented-control.module.css';
  * needs no component: a `Toolbar` walks arbitrary controls with the arrows and
  * each `Toggle` keeps its own `aria-pressed` — bold, italic, underline, three
  * independent answers. Building a second thing for that would be a component
- * earning its place by symmetry, which ADR-0016 does not accept.
+ * earning its place by symmetry, which ADR-0002 does not accept.
  *
  * THE STATE STAYS IN THE DOM, so an uncontrolled group hands the item
  * `defaultChecked` and never `checked`. A React copy would cost exactly what it

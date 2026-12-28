@@ -28,7 +28,7 @@ There is no `error` prop: the messages come from the adapter as a **list**, so t
 
 ### The form is the state, not the submit
 
-This is the one thing to get right, and it is the boundary rather than a detail. A switch **applies the moment it is flipped** ([ADR-0024](../../../../../apps/docusaurus/docs/adr/0024-toggle-switch-checkbox-boundary.md)). Binding one to a form library does not suspend that: use this where the library is holding the state of a settings surface that persists on change — for validation, dirty tracking, one source of truth — not to park a switch in a form that submits later.
+This is the one thing to get right, and it is the boundary rather than a detail. A switch **applies the moment it is flipped** ([ADR-0013](../../../../../apps/docusaurus/docs/adr/0013-form-controls-contract.md)). Binding one to a form library does not suspend that: use this where the library is holding the state of a settings surface that persists on change — for validation, dirty tracking, one source of truth — not to park a switch in a form that submits later.
 
 If there is a Save button, the honest control is a checkbox, so the honest component is `FormChoice`. The shape is not the decision; the question the user is answering is.
 

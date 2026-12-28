@@ -293,7 +293,7 @@ One thing to know before storing it: a stored width outlives the column it named
 
 #### Three ways to move a border, and why there are three
 
-**There is no APG pattern for column resize.** The nearest is Window Splitter, which divides two panes; every accessible implementation in the wild is a `grid`, where the arrow keys belong to the component. This table is not a grid on purpose (ADR-0016), so the handle costs a **tab stop** — the price stated once rather than discovered.
+**There is no APG pattern for column resize.** The nearest is Window Splitter, which divides two panes; every accessible implementation in the wild is a `grid`, where the arrow keys belong to the component. This table is not a grid on purpose (ADR-0002), so the handle costs a **tab stop** — the price stated once rather than discovered.
 
 - **Drag it.** What everyone expects, and what serves nobody else.
 - **Arrow keys**, once it is focused: `←`/`→` by 16px, with `Shift` by 64, `Home` to the minimum, `End` to the widest the column may be, `Enter` back to the declared width. That widest is **not** the table's width: under `table-layout: fixed` a column given the whole table takes it, and the others render nothing — so the ceiling leaves every other column its own minimum. Every one of these keys is named in the handle's description, because `End` is the one that takes the most and `Enter` is the way back from it.

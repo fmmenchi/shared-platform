@@ -24,7 +24,7 @@ import styles from './choice-field.module.css';
  *
  * **It earns its place only when there is something to say.** With no hint and
  * no error, a plain `<label><Checkbox /> Accept</label>` is the smaller, better
- * markup (ADR-0016) — nothing here is doing anything a nested label does not.
+ * markup (ADR-0002) — nothing here is doing anything a nested label does not.
  * What it adds is the id and `aria-describedby` wiring that a bare label cannot.
  *
  * For SEVERAL related choices the field is the group, not the option: use a

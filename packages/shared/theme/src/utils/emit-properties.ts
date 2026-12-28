@@ -147,7 +147,7 @@ function wrap(text: string, indent: number): string {
   return lines.join(`\n${' '.repeat(indent)}`);
 }
 
-const HEADER = `/* eslint-disable css/use-baseline -- progressive: @property degrades to untyped custom properties (values hold, components render, only interpolation is lost); widely ~2027-01 (ADR-0010, ADR-0012) */
+const HEADER = `/* eslint-disable css/use-baseline -- progressive: @property degrades to untyped custom properties (values hold, components render, only interpolation is lost); widely ~2027-01 (ADR-0017, ADR-0018) */
 /**
  * TYPED TOKEN REGISTRATIONS — @property for the semantic roles.
  *
@@ -172,7 +172,7 @@ const HEADER = `/* eslint-disable css/use-baseline -- progressive: @property deg
  * Imported at the top of \`vars.css\`, so the tokens and their types ship
  * together.
  *
- * @property is Baseline NEWLY (Widely ~2027-01), so this ships as an ADR-0010
+ * @property is Baseline NEWLY (Widely ~2027-01), so this ships as an ADR-0017
  * progressive enhancement: without support the roles stay untyped strings —
  * fully functional, only the interpolation is lost (theme flip snaps, as it does
  * today). Registered here behind the file-level use-baseline disable above.

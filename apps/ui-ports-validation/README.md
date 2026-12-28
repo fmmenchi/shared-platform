@@ -1,7 +1,7 @@
 # ui-ports-validation
 
 Integrations of `@fmmenchi/ui`'s **ports** inside an application. Not published,
-not a layer, and nothing depends on it (`scope:app`, ADR-0020).
+not a layer, and nothing depends on it (`scope:app`, ADR-0008).
 
 It exists because the design system deliberately knows nothing about form
 libraries — so the claim "any library fits" has to be proved somewhere that

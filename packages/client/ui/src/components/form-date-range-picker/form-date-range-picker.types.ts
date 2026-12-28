@@ -21,8 +21,7 @@ interface FormDateRangePickerOwnProps {
  * IT BINDS TWO FIELDS, and it is the first component here that does. The form
  * port is `(name) => BoundField`, a hook called once per field, so two fields
  * are two calls — no new port shape, which was worth checking before this was
- * written and is recorded in ADR-0027 because an earlier draft claimed
- * otherwise.
+ * written (ADR-0027).
  */
 export type FormDateRangePickerProps = FormDateRangePickerOwnProps &
   Omit<

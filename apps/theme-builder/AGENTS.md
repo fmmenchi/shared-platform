@@ -113,7 +113,7 @@ existed only for that second host and went with it.
   a direct child of the shell, so it cannot read a route's loader.
 - **`SidePanel` IS the region, not something in it** — it renders an `<aside>` — and it brings the
   four things the region has no opinion about: the surface, its own scroll, the required name, the
-  tab stop a scroll container needs ([ADR-0034](../../doc/adr/0034-a-side-panel-is-not-a-drawer.md)).
+  tab stop a scroll container needs ([ADR-0021](../../doc/adr/0021-anchored-surfaces.md)).
   It is NON-MODAL, which is the whole reason it can be there: verified in a browser, with the rail
   open a role select behind it has no `inert` ancestor and re-pointing one moves the rail's swatches.
 - **DOCKED, THE SHELL IS THE WINDOW AND `main` SCROLLS** (`styles.css`, under the shell's own
@@ -163,7 +163,7 @@ reads it there — steps one, two and three, and the preview rail.
   the rail held a fourth in a `useState`. Set step one to dark, walk to step three, and you were
   editing light again with nothing on screen admitting the jump. The complaint was that there were
   too many switches; the defect was that ONE question was drawn four times, so it read as four.
-- **A RADIO GROUP, NOT `Tabs`** — ADR-0025's own line, "a tab list navigates the page, a radio group
+- **A RADIO GROUP, NOT `Tabs`** — ADR-0013's own line, "a tab list navigates the page, a radio group
   answers a question". Those tab lists navigated nothing: both panels were the same step. So the
   component changes for the same reason the count does.
 - **IN THE URL** for the reasons `preview-open.ts` gives about its own param, plus one it does not
@@ -194,7 +194,7 @@ the theme switcher (`theme-switcher.tsx`, an icon `Button`) and the preview togg
   `Button` rather than a `Toggle`. A face that advertises its action is a button; a face that
   advertises its state is a toggle and carries `aria-pressed`. An action icon ON a toggle would show
   a sun while a screen reader announced "Dark theme, pressed": two accounts of one control
-  disagreeing, the ADR-0024 defect that is invisible until somebody listens to it. The accessible
+  disagreeing, the ADR-0013 defect that is invisible until somebody listens to it. The accessible
   name says what the icon says ("Switch to light theme") and changes with the state, which is right
   precisely because there is no `aria-pressed` here for it to contradict.
 
@@ -204,7 +204,7 @@ in two places, and the preview reading as a step it is not (nothing is decided t
 reachable at any time).
 
 - **A link, NOT a `SegmentedControl`**, which is what a mode switch looks like and the wrong
-  component: that is a radio group (ADR-0025) and the design system draws the line itself — "a tab
+  component: that is a radio group (ADR-0013) and the design system draws the line itself — "a tab
   list navigates the page, a radio group answers a question". `Tabs` is out for the other half of
   the same sentence.
 

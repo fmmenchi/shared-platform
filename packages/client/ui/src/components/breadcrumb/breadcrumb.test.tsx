@@ -301,7 +301,7 @@ describe('Breadcrumb', () => {
     // The DS ships no reset, so an `<ol>` arrives indented, margined and
     // NUMBERED. The comment in the stylesheet used to excuse the missing
     // assertion with "invisible on the Preflight-carrying test page" — true
-    // once, false since ADR-0022: the suite renders on the same bare page a
+    // once, false since ADR-0018: the suite renders on the same bare page a
     // consumer has. Measured there, unreset: 40px, 16px, `decimal`.
     render(trail);
     const list = screen.getByRole('list');

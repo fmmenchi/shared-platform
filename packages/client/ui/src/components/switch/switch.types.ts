@@ -14,6 +14,6 @@ import type { ComponentPropsWithRef } from 'react';
  *
  * `type` and `role` are omitted — they are the component's identity, not axes.
  * There is no `size` and no `variant`, and no third state: `mixed` belongs to
- * `Checkbox`, which summarises a set. A switch is on or off (ADR-0024).
+ * `Checkbox`, which summarises a set. A switch is on or off (ADR-0013).
  */
 export type SwitchProps = Omit<ComponentPropsWithRef<'input'>, 'type' | 'role'>;

@@ -827,7 +827,7 @@ describe('Toast', () => {
 
   describe('what the fourth review found', () => {
     it('stands without the Popover API, on the CSS fallback', () => {
-      // The API rides an ADR-0010 waiver, so a browser in the target may lack
+      // The API rides an ADR-0017 waiver, so a browser in the target may lack
       // it — and the region wraps the whole app: unguarded, the TypeError in
       // its mount effect took the page down while the `position: fixed`
       // fallback sat unreachable behind the crash. (A StrictMode double-show

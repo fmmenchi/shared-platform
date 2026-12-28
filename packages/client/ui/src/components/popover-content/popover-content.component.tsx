@@ -14,7 +14,7 @@ import styles from './popover-content.module.css';
  *
  * A native `<dialog>`, not a `div` with `role="dialog"`: it is content the user
  * deals with and then leaves, which is what the element means, and the role
- * comes with it (ADR-0016). Measured before choosing it — `<dialog popover>`
+ * comes with it (ADR-0002). Measured before choosing it — `<dialog popover>`
  * opens from `popovertarget`, paints, takes `Esc`, light-dismisses and returns
  * the focus exactly as a `div` does, so the native element costs nothing.
  *

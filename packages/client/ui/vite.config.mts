@@ -434,7 +434,7 @@ export default defineConfig(() => ({
     //
     // They stay apart rather than merging because they load different setups.
     // The unit project loads `src/test-setup.ts` (token values, and NO Preflight
-    // — ADR-0022). The addon applies `preview.tsx`'s decorators to the story
+    // — ADR-0018). The addon applies `preview.tsx`'s decorators to the story
     // project itself, so a story under test renders the way the Storybook UI
     // renders it rather than bare.
     projects: [

@@ -388,7 +388,7 @@ export type {
 // and a consumer imports it directly for anything outside React — an export
 // job, a loader, a server. What is re-exported here is the pair of hooks that
 // answer the locale question from the provider, which is the one thing that
-// package cannot do for itself (ADR-0026).
+// package cannot do for itself (ADR-0008).
 export { useFormatter, useCopyFormatter } from './formatting/use-formatter.js';
 export { foldForSearch } from './filtering/filter.js';
 export type { FilterState, RowFilter } from './filtering/filter.types.js';

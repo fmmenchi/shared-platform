@@ -25,7 +25,7 @@ interface ToggleOwnProps {
  * who picks `primary` for the off state has drawn a control whose two states
  * differ by nothing a user can name.
  *
- * `type` — a toggle has no form value and never submits (ADR-0024). One
+ * `type` — a toggle has no form value and never submits (ADR-0013). One
  * `type="submit"` and a formatting button posts the page.
  *
  * `aria-pressed` — written from `pressed`, which is the only source it has.

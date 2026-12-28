@@ -31,7 +31,7 @@
  *
  * Import AFTER `vars.css` (and any preset), since every value here is a token.
  * Baseline: Widely available only (ADR-0017). The decision this file implements
- * is ADR-0022 — browser defaults.
+ * is ADR-0018 — browser defaults.
  */
 
 @layer fmmenchi.base {
@@ -124,7 +124,7 @@
 
   /* eslint-disable-next-line css/use-baseline -- progressive: unprefixed
      `::selection` is below Widely; where it is missing the UA paints its own
-     selection colour, so nothing breaks and nothing is unreadable (ADR-0010).
+     selection colour, so nothing breaks and nothing is unreadable (ADR-0017).
      It stays because `selection` / `selection-foreground` are contract-declared
      roles — this is the only place in the platform that can give them a
      consumer, and a themed page whose selection is the OS blue is half-themed. */

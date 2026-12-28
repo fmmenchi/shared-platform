@@ -41,7 +41,7 @@ describe('SegmentedControl', () => {
   it('is a radio group, not a row of pressed buttons', () => {
     render(<Alignment defaultValue="left" />);
 
-    // The decision (ADR-0025) as an assertion. "Exactly one of these" is a
+    // The decision (ADR-0013) as an assertion. "Exactly one of these" is a
     // radio group's question; `aria-pressed` cannot say that the siblings are
     // therefore off. If `button` ever shows up here, the wrong answer shipped.
     expect(

@@ -6,7 +6,7 @@
  */
 @reference '@fmmenchi/tokens/styles/tailwind.css';
 
-/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0011) so a
+/* All DS rules ship inside the `fmmenchi` cascade layer (ADR-0018) so a
    consumer's unlayered css overrides them without a specificity war. `@import`
    and `@reference` stay above the layer; `:root` tokens stay unlayered. */
 @layer fmmenchi {
@@ -24,11 +24,11 @@
        to prefer it. */
     inline-size: 100%;
     border-radius: var(--fm-radius-sm);
-    /* dist ships no Preflight (ADR-0022), so the UA's `content-box` is what a
+    /* dist ships no Preflight (ADR-0018), so the UA's `content-box` is what a
        consumer's page actually has. Without this, padding or a border they add
        grows the box instead of fitting inside it — and the same markup would
        measure differently on a page that DOES run a reset, which is the exact
-       divergence ADR-0022 warns about. `Avatar` sets it for the same reason. */
+       divergence ADR-0018 warns about. `Avatar` sets it for the same reason. */
     @apply box-border;
     /* The neutral surface, one step off the background. Its `muted-foreground`
        partner never appears: nothing is ever written on a skeleton. */
@@ -66,7 +66,7 @@
    * text does not fill its line box either: stacked with no gap these read as
    * lines of a paragraph, which is what they stand in for. `background-clip`
    * is what separates the space occupied from the ink laid down, and it is why
-   * this needs no second element (ADR-0016).
+   * this needs no second element (ADR-0002).
    *
    * `lh` needs no fallback here, and the build proved it rather than a
    * changelog: it is Baseline Widely (all three engines since Nov 2023), which

@@ -4,7 +4,7 @@ Transactional email as three seams: a **template** the app authors, a **renderer
 its markup (MJML), and a **transport** that delivers the result (Resend over HTTP, a fake for
 tests). Part of `shared-platform`; workspace contract in [../../../AGENTS.md](../../../AGENTS.md).
 Scope `server`, type `util`. Why it is its own package and not a `@fmmenchi/notify` transport:
-[ADR-0036](../../../apps/docusaurus/docs/adr/0036-transactional-email-is-its-own-layer.md).
+[ADR-0008](../../../apps/docusaurus/docs/adr/0008-cross-app-framework-agnostic-layers.md).
 
 ## Commands
 

@@ -82,7 +82,7 @@ What it costs, and it is worth knowing: the content of a hidden panel is mounted
 
 The `hidden` attribute's UA rule is `display: none`, and **any author `display` beats it** — so a panel a consumer styles `display: grid` shows every panel at once: N tabpanels in the accessibility tree, N extra tab stops, and exactly one tab claiming `aria-selected="true"`.
 
-Re-stating the rule plainly is not enough, and the first version of this section said it was. Everything here ships inside `@layer fmmenchi` (ADR-0011), and **a layered rule loses to every unlayered one regardless of specificity** — which is the whole point of the layer everywhere else in the package. For `!important` the layer order is inverted and unlayered author `!important` ranks lowest, so a layered `!important` outranks both. It is the one declaration in the package that earns it, because it is not styling: it is the difference between one panel and all of them.
+Re-stating the rule plainly is not enough, and the first version of this section said it was. Everything here ships inside `@layer fmmenchi` (ADR-0018), and **a layered rule loses to every unlayered one regardless of specificity** — which is the whole point of the layer everywhere else in the package. For `!important` the layer order is inverted and unlayered author `!important` ranks lowest, so a layered `!important` outranks both. It is the one declaration in the package that earns it, because it is not styling: it is the difference between one panel and all of them.
 
 <Canvas of={TabsStories.Vertical} />
 

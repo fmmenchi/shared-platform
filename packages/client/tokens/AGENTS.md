@@ -137,7 +137,7 @@ should be written as though it had happened.
 - **Single source of values: `src/styles/vars.css`** (`--fm-*`, static oklch literals — Baseline:
   no runtime relative-color). `styles/properties.css` (imported at the top of `vars.css`)
   `@property`-registers the color roles + radius so they are TYPED and INTERPOLATABLE (theme
-  crossfade, gradients) — ADR-0012. A COLOUR's `initial-value` is a throwaway placeholder, never the
+  crossfade, gradients) — ADR-0018. A COLOUR's `initial-value` is a throwaway placeholder, never the
   real token, so single-source holds; a LENGTH's cannot be (the browser rejects a `rem` there and
   drops the whole rule), so it is COMPUTED from the real value **assuming a 16px root** — which is a
   user preference, not a guarantee. It costs nothing in practice: `:root` plus `inherits: true`
