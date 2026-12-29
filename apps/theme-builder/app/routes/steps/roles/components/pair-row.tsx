@@ -1,4 +1,9 @@
-import type { ColorRole } from '@fmmenchi/theme';
+import {
+  BUTTON_TEXT_FLOOR,
+  isButtonText,
+  lightnessContrast,
+  type ColorRole,
+} from '@fmmenchi/theme';
 import { VisuallyHidden } from '@fmmenchi/ui/visually-hidden';
 import { wcagContrast } from 'culori';
 
@@ -11,7 +16,7 @@ export function PairRow({
   background,
   foreground,
   floor,
-  verdict: { theme, failing },
+  verdict: { theme, failing, buttonText },
 }: {
   readonly background: ColorRole;
   readonly foreground: ColorRole;
@@ -20,7 +25,14 @@ export function PairRow({
 }) {
   const fill = theme[background];
   const ink = theme[foreground];
-  const ratio = fill && ink ? wcagContrast(fill, ink) : undefined;
+  // Shown in the measure it is judged by: a 3.1:1 ticked beside a 4.5:1 floor is a lie.
+  const apca = buttonText === 'apca' && isButtonText(background, foreground);
+  const measured = () => {
+    if (!fill || !ink) return '—';
+    if (!apca) return `${wcagContrast(fill, ink).toFixed(2)}:1`;
+    const lc = lightnessContrast(ink, fill);
+    return lc === undefined ? '—' : `Lc ${lc.toFixed(0)}`;
+  };
   // The gate's verdict, not a second opinion: `-disabled` pairs are exempt
   // (WCAG 1.4.3) and never appear in `violations`, so a row can be under its
   // floor and still be allowed — which is why the badge follows the gate.
@@ -44,11 +56,11 @@ export function PairRow({
           fontWeight: failed ? 'var(--fm-font-weight-bold)' : undefined,
         }}
       >
-        {ratio === undefined ? '—' : `${ratio.toFixed(2)}:1`}
+        {measured()}
         {failed ? ' ✗' : ' ✓'}
       </td>
       <td style={{ ...NUMBER_CELL, color: 'var(--fm-color-muted-foreground)' }}>
-        {floor.toFixed(1)}:1
+        {apca ? `Lc ${BUTTON_TEXT_FLOOR}` : `${floor.toFixed(1)}:1`}
       </td>
     </tr>
   );

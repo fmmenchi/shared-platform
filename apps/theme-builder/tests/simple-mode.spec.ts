@@ -1,4 +1,10 @@
-import { completeTheme, toTheme, validateTheme } from '@fmmenchi/theme';
+import {
+  buttonTextOf,
+  completeTheme,
+  toTheme,
+  validateTheme,
+  withButtonText,
+} from '@fmmenchi/theme';
 import { wcagContrast } from 'culori';
 import { describe, expect, it } from 'vitest';
 
@@ -13,10 +19,13 @@ import { GRID } from './grid';
  */
 const reference = hydrateDeclarations(readDeclarations());
 
-const problems = (declarations: Record<string, string>) =>
-  validateTheme(
-    toTheme(new Map(Object.entries(declarations))) as Record<string, string>,
+const problems = (declarations: Record<string, string>) => {
+  const declared = new Map(Object.entries(declarations));
+  return validateTheme(
+    toTheme(declared) as Record<string, string>,
+    buttonTextOf(declared),
   ).map((violation) => violation.message);
+};
 
 describe('the simple mode', () => {
   it.each([
@@ -141,4 +150,47 @@ describe('the simple mode', () => {
       );
     }
   });
+});
+
+/** ADR-0033 §10: the same colours, with the text on buttons judged by APCA. */
+describe('the simple mode when buttons follow APCA', () => {
+  const apca = {
+    light: withButtonText(reference.light, 'apca'),
+    dark: withButtonText(reference.dark, 'apca'),
+  };
+  const inkOn = (declarations: Record<string, string>) => {
+    const theme = toTheme(new Map(Object.entries(declarations)));
+    return wcagContrast(theme['primary-foreground'] as string, '#fff') < 1.2
+      ? 'white'
+      : 'dark';
+  };
+
+  it.each([
+    ['#ff5a5f', 'white'],
+    ['#f97316', 'white'],
+    ['#16a34a', 'white'],
+    ['#ec4899', 'white'],
+    ['#808080', 'white'],
+    ['#2563eb', 'white'],
+    ['#a3e635', 'dark'],
+    ['#40e0d0', 'dark'],
+  ])('keeps %s exact, with %s text', (primary, ink) => {
+    const { light } = completeTheme(apca, { primary });
+
+    expect(light.fills[0]?.rendered).toBe(primary);
+    expect(inkOn(light.declarations)).toBe(ink);
+    expect(problems(light.declarations)).toEqual([]);
+  });
+
+  it('is allowed for every brand on the grid', () => {
+    const failures = GRID.flatMap(([label, bases]) => {
+      const { light, dark } = completeTheme(apca, bases);
+      return [
+        ...problems(light.declarations).map((m) => `${label} light: ${m}`),
+        ...problems(dark.declarations).map((m) => `${label} dark: ${m}`),
+      ];
+    });
+
+    expect(failures, failures.slice(0, 5).join('\n')).toEqual([]);
+  }, 30_000);
 });

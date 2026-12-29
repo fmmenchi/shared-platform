@@ -181,6 +181,23 @@ describe('theme generator — a few colours', () => {
     expect(corners('acme-dark')).toEqual(corners('acme'));
   });
 
+  it('puts white on a coral only when asked, and says so in the theme', async () => {
+    const coral = { ...simple, primary: '#ff5a5f' };
+    const ink = (name: string) =>
+      /--fm-color-primary-foreground:\s*([^;]+);/.exec(read(name))?.[1];
+
+    await themeGenerator(tree, coral);
+    const accessible = ink('acme');
+    expect(read('acme')).not.toContain('--fm-button-text');
+
+    await themeGenerator(tree, { ...coral, buttonText: 'apca' });
+    for (const name of ['acme', 'acme-dark']) {
+      expect(read(name)).toContain('--fm-button-text: apca;');
+    }
+    expect(ink('acme')).toBe('var(--fm-palette-neutral-0)');
+    expect(ink('acme')).not.toBe(accessible);
+  });
+
   it('names the fonts asked for in both themes, and none otherwise', async () => {
     await themeGenerator(tree, { ...simple, primary: '#635bff' });
     expect(read('acme')).not.toContain('--fm-font-');

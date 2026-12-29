@@ -2,6 +2,7 @@ import { converter, inGamut, parse as parseColor } from 'culori';
 
 import { generatePalette } from '../palette.js';
 import { PALETTE_FAMILIES } from '../tokens.types.js';
+import { BUTTON_TEXT_VAR, buttonTextOf } from './button-text.js';
 import type { Bases, Ramp } from '../palette.js';
 import type { Declarations } from '../theme.types.js';
 
@@ -90,7 +91,8 @@ export function relativeRung(
 }
 
 /**
- * A brand as complete declarations: seven bases, every rung, every role, the corners.
+ * A brand as complete declarations: seven bases, every rung, every role, the corners, and
+ * the rule its button text follows when it is not WCAG.
  *
  * NOT THE 90 FINISHED COLOURS. Those are a photograph of a theme, with nothing left to
  * recompute when somebody changes one base. The roles stay aliases, and the greys no
@@ -134,6 +136,9 @@ export function declareTheme(
   for (const [name, value] of declared) {
     if (name.startsWith('--fm-radius-')) declarations[name] = value;
   }
+
+  const buttonText = buttonTextOf(declared);
+  if (buttonText !== 'wcag') declarations[BUTTON_TEXT_VAR] = buttonText;
 
   return declarations;
 }

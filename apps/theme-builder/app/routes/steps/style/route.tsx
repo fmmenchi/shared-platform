@@ -2,6 +2,7 @@ import { Button } from '@fmmenchi/ui/button';
 import { Heading } from '@fmmenchi/ui/heading';
 import { Link } from 'react-router';
 
+import { ButtonTextChoice } from '../../../shared/components/choices/button-text-choice';
 import { FontChoice } from '../../../shared/components/choices/font-choice';
 import { RadiusChoice } from '../../../shared/components/choices/radius-choice';
 import { Cluster } from '../../../shared/components/layout/cluster';
@@ -10,7 +11,7 @@ import { Stack } from '../../../shared/components/layout/stack';
 import { useStepLink } from '../../../shared/logic/url/use-step-link';
 
 /**
- * STEP FOUR — what a theme carries that is not a colour.
+ * STEP FOUR — what a theme carries besides its colours.
  *
  * Asked ONCE for both themes, which is why it is not on the colours step: there it sat
  * under a light/dark switch that did not govern it.
@@ -22,8 +23,10 @@ export default function Style() {
     <Stack as="section">
       <Heading level={2}>Style</Heading>
       <Prose>
-        The corners and the fonts. One choice for the light and the dark theme.
+        The text on buttons, the corners and the fonts. One choice for the light
+        and the dark theme.
       </Prose>
+      <ButtonTextChoice />
       <RadiusChoice />
       <FontChoice />
       <Cluster>

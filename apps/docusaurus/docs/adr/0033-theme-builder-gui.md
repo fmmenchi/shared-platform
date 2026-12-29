@@ -93,7 +93,7 @@ the same brand read as two.
    Where neither is legible the fill has to move, and white is tried first.
 4. **States move away from the text**: darker under white, lighter under dark, and darker again for a
    fill too close to white, lighter for one too close to black. The validator asks that hover and active are distinct and move the same way.
-5. **No floor is lowered**: 4.5:1 for text, 3:1 for marks and the focus ring, and |Lc| 45 in APCA. Both
+5. **No floor is lowered unless the theme asks for it** (§10): 4.5:1 for text, 3:1 for marks and the focus ring, and |Lc| 45 in APCA. Both
    formulas are asked because neither is enough: WCAG 2 is what the law and the checkers read, and it
    overstates dark pairs, which APCA does not. The themes shipped here also meet |Lc| 60, the body-text
    guideline, and a generated mark takes the closest rung that does.
@@ -136,6 +136,18 @@ double. `--radius` and the wizard ask it the same way.
   picks one. Any other name can still be typed.
 - **One name, checked as a name.** Whether the font exists is the app's to know.
 
+### 10 · Whether button text follows WCAG or APCA is the brand's choice
+
+By WCAG 2 white on a coral is 3.1:1 and refused; by APCA it reads better than dark text. Radix keeps white
+there and many brands ship it. So a theme may ask for it: `--buttonText=apca`, or _Prefer white_ in the wizard.
+
+- **WCAG is the default.** The other one is below AA, and the generator, the wizard and the file's own header say so.
+- **Only the text on the four actions**, at rest and in their states. Links, statuses, marks and surfaces keep every floor.
+- **White while APCA gives |Lc| 40**, Radix's threshold, and dark text below it: a yellow keeps dark text either way.
+- **The theme states it**, as `--fm-button-text: apca`, so the generator, `--from` and CI judge one file by one
+  rule. A theme that says nothing is held to WCAG.
+- **An accessibility checker will report it**, and it is right to: this is not a way to pass one.
+
 ## Alternatives considered
 
 - **A solver that searches for where each role points.** The role map is read from the reference: there
@@ -149,7 +161,7 @@ double. `--radius` and the wizard ask it the same way.
 
 ## Consequences
 
-- Coral gets dark text: with white it is 3.1:1, a pair brands often ship and this contract refuses.
+- Coral gets dark text: with white it is 3.1:1, a pair brands often ship and this contract refuses unless asked (§10).
 - A light fill stands out from the page by hue and not by contrast. Its label and focus ring still do.
 - A yellow brand shows two yellows, a bright one on actions and a dark one on states. In dark a blue one
   shows two blues, the lighter on states.

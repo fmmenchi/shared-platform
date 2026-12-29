@@ -1,4 +1,9 @@
-import { parseCssVars, resolveCssVar, validateTheme } from '@fmmenchi/theme';
+import {
+  buttonTextOf,
+  parseCssVars,
+  resolveCssVar,
+  validateTheme,
+} from '@fmmenchi/theme';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -53,7 +58,9 @@ export function judgeTheme(
     }
   }
 
-  problems.push(...validateTheme(colors).map((v) => v.message));
+  problems.push(
+    ...validateTheme(colors, buttonTextOf(own)).map((v) => v.message),
+  );
 
   return { ok: problems.length === 0, problems };
 }

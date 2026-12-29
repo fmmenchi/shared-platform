@@ -1,5 +1,6 @@
 import { Heading } from '@fmmenchi/ui/heading';
 
+import { ButtonTextChoice } from '../../shared/components/choices/button-text-choice';
 import { FontChoice } from '../../shared/components/choices/font-choice';
 import { RadiusChoice } from '../../shared/components/choices/radius-choice';
 import { HandOver } from '../../shared/components/hand-over/hand-over';
@@ -27,6 +28,7 @@ export default function Simple() {
       </Prose>
       <ColourChoices />
       <RenderedColours />
+      <ButtonTextChoice />
       <RadiusChoice />
       <FontChoice />
       <ExpertChanges />

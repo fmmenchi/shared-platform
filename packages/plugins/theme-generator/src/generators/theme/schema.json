@@ -53,6 +53,11 @@
       "enum": ["sharp", "medium", "soft"],
       "description": "How round the corners are, scaled from the installed tokens: none, as they are (the default), or double. Not with --gui or --from, which carry their own."
     },
+    "buttonText": {
+      "type": "string",
+      "enum": ["wcag", "apca"],
+      "description": "What decides the text on buttons. `wcag` (the default) keeps 4.5:1, so a coral gets dark text. `apca` keeps white for as long as APCA reads it, as Radix does: that text may be below WCAG AA, and the theme says so. Not with --gui or --from, which carry their own."
+    },
     "font": {
       "type": "string",
       "description": "Optional: the font for text, by name, such as Inter. Your app loads the file. Not with --gui or --from, which carry their own."

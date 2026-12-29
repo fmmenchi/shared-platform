@@ -34,7 +34,7 @@ with a button that discards it: a theme never holds something its page kept quie
 | 1 `routes/steps/colours/` | the fourteen bases — light and dark, one at a time — light validated as a SET |
 | 2 `routes/steps/palette/` | the ramp's ends and the palette they produce, per theme                       |
 | 3 `routes/steps/roles/`   | every role re-pointable, per theme, with each declared pair measured          |
-| 4 `routes/steps/style/`   | the corners and the fonts, one choice for both themes                         |
+| 4 `routes/steps/style/`   | the text on buttons, the corners and the fonts, one choice for both themes    |
 | 5 `routes/steps/review/`  | the validator's verdict, and the download                                     |
 
 ## Where things are

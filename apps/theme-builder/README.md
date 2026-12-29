@@ -51,7 +51,7 @@ theme. **Expert**, in the header, is the five steps below. Your choices carry ov
    them. Every declared pair shows its real sample and its measured contrast ratio beside the floor
    it has to clear.
 
-4. **Style** — how round the corners are, and the fonts, from a list or by name, once for both themes. The
+4. **Style** — whether button text follows WCAG or prefers white, how round the corners are, and the fonts, from a list or by name, once for both themes. The
    list and its preview load the font files from jsDelivr, so they need a connection.
 
 5. **Review and export** — the validator's verdict on the whole theme, then either **Install**, when

@@ -1,4 +1,4 @@
-import { generateTheme, validateTheme } from '@fmmenchi/theme';
+import { buttonTextOf, generateTheme, validateTheme } from '@fmmenchi/theme';
 import { useMemo } from 'react';
 
 import type { ThemePair } from '../../host/theme-host';
@@ -46,10 +46,12 @@ export function useBuiltTheme(): BuiltTheme {
         scheme: Scheme,
         ...of: Parameters<typeof generateTheme>
       ) =>
-        validateTheme(generateTheme(...of)).map(({ message }) => ({
-          scheme,
-          message,
-        }));
+        validateTheme(generateTheme(...of), buttonTextOf(of[0])).map(
+          ({ message }) => ({
+            scheme,
+            message,
+          }),
+        );
       const problems = [
         ...measure('light', light, bases, ramps.light),
         ...measure('dark', dark, darkBases, ramps.dark),

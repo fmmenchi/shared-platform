@@ -96,6 +96,24 @@ describe('the simple page', () => {
     expect(cells).toEqual(['#ff5a5f', rendered('light'), rendered('dark')]);
   });
 
+  it('puts white on a coral when asked, and does not call it accessible', () => {
+    pick('primary', '#ff5a5f');
+    fireEvent.click(screen.getByRole('radio', { name: 'Prefer white' }));
+
+    const { themes } = stores().built;
+    for (const scheme of ['light', 'dark'] as const) {
+      const { declarations } = themes?.[scheme] as {
+        declarations: Record<string, string>;
+      };
+      expect(declarations['--fm-button-text']).toBe('apca');
+    }
+    expect(screen.queryByText('Both themes pass.')).toBeNull();
+    expect(screen.getByText(/button text follows APCA/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Accessible' }));
+    expect(screen.getByText('Both themes pass.')).toBeTruthy();
+  });
+
   it('hands over the corners somebody chose, the same in both themes', () => {
     const corner = (scheme: 'light' | 'dark') =>
       stores().built.themes?.[scheme].declarations['--fm-radius-md'];

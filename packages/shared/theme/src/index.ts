@@ -90,7 +90,12 @@ export {
  * contrast should not have to run completeness to get there.
  */
 export { validateRoles } from './utils/validate-roles.js';
-export { validateContrast } from './utils/validate-contrast.js';
+export {
+  BUTTON_TEXT_FLOOR,
+  isButtonText,
+  lightnessContrast,
+  validateContrast,
+} from './utils/validate-contrast.js';
 export { validateStates } from './utils/validate-states.js';
 
 export type {
@@ -169,3 +174,10 @@ export { fontDeclarations, isFontName } from './utils/font-declarations.js';
 export type { Fonts } from './utils/font-declarations.js';
 export { RADII, withRadius } from './utils/with-radius.js';
 export type { Radius } from './utils/with-radius.js';
+export {
+  BUTTON_TEXTS,
+  BUTTON_TEXT_VAR,
+  buttonTextOf,
+  withButtonText,
+} from './utils/button-text.js';
+export type { ButtonText } from './utils/button-text.js';

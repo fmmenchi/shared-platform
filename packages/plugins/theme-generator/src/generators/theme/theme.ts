@@ -15,7 +15,12 @@ function assertOptions(options: ThemeGeneratorSchema): void {
     );
   }
   const choices = Object.keys(pickedFrom(options));
-  for (const choice of ['radius', 'font', 'headingFont'] as const) {
+  for (const choice of [
+    'radius',
+    'buttonText',
+    'font',
+    'headingFont',
+  ] as const) {
     if (options[choice]) choices.push(choice);
   }
   if (options.from && choices.length > 0) {

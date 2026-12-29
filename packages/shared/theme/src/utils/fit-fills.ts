@@ -14,6 +14,7 @@ import {
   MARK_FAMILIES,
   PALETTE_FAMILIES,
 } from '../tokens.types.js';
+import { buttonTextOf } from './button-text.js';
 import {
   baseChannels,
   channelsOf,
@@ -109,7 +110,8 @@ function* links(nearest: Iterable<Candidate>, ramp: Ramp, dark: boolean) {
  *
  * THE PICKED COLOUR WINS OVER THE COLOUR OF ITS TEXT. White is tried first at each
  * distance, so it is what a fill gets when it has to move anyway. A coral does not have
- * to: it stays, with dark text, because white on it is 3.1:1.
+ * to: it stays, with dark text, because white on it is 3.1:1. A theme that asks for APCA
+ * on its buttons gets white there (ADR-0033 §10).
  *
  * WRITTEN OFF THE THEME'S BASE, which in a dark theme is not the picked colour: that one
  * is made for a dark page, and the marks and the links are what need it.
@@ -235,6 +237,7 @@ export function fitFills(
   }
 
   const fitted = new Map(declared);
+  const buttonText = buttonTextOf(declared);
   const theme = toTheme(vars) as Record<string, string>;
   const advice = (candidate: Record<string, string>) =>
     adviseContrast(candidate).map(({ pair }) => pair.join());
@@ -242,7 +245,9 @@ export function fitFills(
   const settle = (candidates: Iterable<Candidate>, comfortable = false) => {
     // Judged on what it ADDS, so a problem elsewhere does not veto every candidate. One on
     // a role it sets is never excused, even when it reads the same as the one before.
-    const already = new Set(validateTheme(theme).map(({ message }) => message));
+    const already = new Set(
+      validateTheme(theme, buttonText).map(({ message }) => message),
+    );
     const advised = new Set(advice(theme));
     for (const candidate of candidates) {
       const resolved = candidate.map(
@@ -250,7 +255,7 @@ export function fitFills(
       );
       const next = { ...theme, ...Object.fromEntries(resolved) };
       const sets = new Set<string>(candidate.map(([role]) => role));
-      const legal = validateTheme(next).every(
+      const legal = validateTheme(next, buttonText).every(
         ({ message, role, pair }) =>
           already.has(message) &&
           !(pair ?? [role]).some((name) => name && sets.has(name)),

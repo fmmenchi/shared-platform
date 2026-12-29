@@ -1,8 +1,10 @@
 import {
   completeTheme,
   fontDeclarations,
+  withButtonText,
   withRadius,
   type Bases,
+  type Declarations,
   type RenderedFill,
 } from '@fmmenchi/theme';
 import { logger } from '@nx/devkit';
@@ -41,17 +43,22 @@ export function simpleThemes(
     text: options.font,
     heading: options.headingFont,
   });
+  const buttonText = options.buttonText ?? 'wcag';
+  const chosen = (declared: Declarations) =>
+    withButtonText(withRadius(declared, radius), buttonText);
   const completed = completeTheme(
-    {
-      light: withRadius(reference.light, radius),
-      dark: withRadius(reference.dark, radius),
-    },
+    { light: chosen(reference.light), dark: chosen(reference.dark) },
     picked,
   );
 
   remindOfFonts(
     [options.font, options.headingFont].filter((name) => name !== undefined),
   );
+  if (buttonText === 'apca') {
+    logger.warn(
+      'The text on buttons follows APCA, so it may be below WCAG AA (4.5:1). An accessibility checker will report it.',
+    );
+  }
   logger.info('Your colours, and the closest the contract allows:');
   return schemesOf(options).map(({ scheme, name }) => {
     report(scheme, completed[scheme].fills);

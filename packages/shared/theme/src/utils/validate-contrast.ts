@@ -16,6 +16,7 @@ import {
   STATUS_FAMILIES,
 } from '../tokens.types.js';
 import type { ColorRole } from '../tokens.types.js';
+import type { ButtonText } from './button-text.js';
 import type { ContrastAdvisory, ThemeViolation } from '../theme.types.js';
 
 type Parsed = NonNullable<ReturnType<typeof parseColor>>;
@@ -117,6 +118,8 @@ export const CONTRAST_PAIRS: ReadonlyArray<
 const TEXT_RATIO = 4.5;
 /** APCA hard floor: the large/bold tier, our smallest text being button labels. */
 const APCA_FLOOR = 45;
+/** What button text owes when a theme asks for APCA there: Radix's own threshold. */
+export const BUTTON_TEXT_FLOOR = 40;
 /** APCA body-text guideline. Advisory — reported, never failed. */
 const APCA_GUIDELINE = 60;
 
@@ -127,7 +130,7 @@ const APCA_GUIDELINE = 60;
  * display would. Absolute because only the magnitude is a floor; the sign
  * encodes which way round the pair is.
  */
-function lightnessContrast(
+export function lightnessContrast(
   foreground: string | undefined,
   background: string | undefined,
 ): number | undefined {
@@ -145,6 +148,15 @@ function lightnessContrast(
   if (fg === undefined || bg === undefined) return undefined;
   return Math.abs(Number(APCAcontrast(fg, bg)));
 }
+
+const BUTTON_FILLS = new Set<string>(
+  ACTION_FAMILIES.flatMap((f) => [f, `${f}-hover`, `${f}-active`]),
+);
+
+/** Whether a pair is the text on a button, at rest or in one of its states. */
+export const isButtonText = (bg: string, fg: string) =>
+  BUTTON_FILLS.has(bg) &&
+  fg === `${bg.replace(/-(hover|active)$/, '')}-foreground`;
 
 /**
  * Pairs that clear both hard floors but sit under the APCA body-text guideline.
@@ -180,6 +192,7 @@ export function adviseContrast(
 export function validateContrast(
   colors: Readonly<Record<string, string>>,
   parsable: ReadonlyMap<string, Parsed>,
+  buttonText: ButtonText = 'wcag',
 ): ThemeViolation[] {
   const violations: ThemeViolation[] = [];
 
@@ -188,8 +201,10 @@ export function validateContrast(
     const f = parsable.get(fg);
     if (!b || !f) continue;
 
+    const apcaOnly = buttonText === 'apca' && isButtonText(bg, fg);
+
     const ratio = wcagContrast(b, f);
-    if (ratio < minimum) {
+    if (ratio < minimum && !apcaOnly) {
       violations.push({
         kind: 'contrast',
         pair: [bg, fg],
@@ -202,14 +217,15 @@ export function validateContrast(
     // Text pairs carry the second floor. Ring and non-text pairs (minimum 3) do
     // not: APCA's tiers are about reading, and a focus ring is not read.
     if (minimum === TEXT_RATIO) {
+      const floor = apcaOnly ? BUTTON_TEXT_FLOOR : APCA_FLOOR;
       const lc = lightnessContrast(colors[fg], colors[bg]);
-      if (lc !== undefined && lc < APCA_FLOOR) {
+      if (lc !== undefined && lc < floor) {
         violations.push({
           kind: 'apca',
           pair: [bg, fg],
           lc,
-          lcFloor: APCA_FLOOR,
-          message: `${bg} × ${fg}: |Lc| ${lc.toFixed(1)} < ${APCA_FLOOR}`,
+          lcFloor: floor,
+          message: `${bg} × ${fg}: |Lc| ${lc.toFixed(1)} < ${floor}`,
         });
       }
     }
