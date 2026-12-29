@@ -31,6 +31,7 @@ import { writtenBase } from './utils/declare-theme.js';
 import { readAliases } from './utils/read-aliases.js';
 import { COLOR_ROLES, PALETTE_FAMILIES, colorVar } from './tokens.types.js';
 import { validateContrast } from './utils/validate-contrast.js';
+import type { ButtonText } from './utils/button-text.js';
 import { validateRoles } from './utils/validate-roles.js';
 import { validateStates } from './utils/validate-states.js';
 import type { Bases, Ramp } from './palette.js';
@@ -257,12 +258,14 @@ export type {
  */
 export function validateTheme(
   colors: Readonly<Record<string, string>>,
+  /** What the theme says of its button text: `buttonTextOf` its declarations. */
+  buttonText: ButtonText = 'wcag',
 ): ThemeViolation[] {
   const { parsable, violations } = validateRoles(colors);
 
   return [
     ...violations,
-    ...validateContrast(colors, parsable),
+    ...validateContrast(colors, parsable, buttonText),
     ...validateStates(parsable),
   ];
 }

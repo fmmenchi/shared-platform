@@ -1,8 +1,10 @@
 import {
+  buttonTextOf,
   generatePalette,
   generateTheme,
   validateTheme,
   type Bases,
+  type ButtonText,
   type Declarations,
   type Ramp,
 } from '@fmmenchi/theme';
@@ -31,6 +33,8 @@ export interface RoleVerdict {
   /** The failing pairs, as `background × foreground`. */
   readonly failing: ReadonlySet<string>;
   readonly violations: number;
+  /** What the text on buttons is measured by. */
+  readonly buttonText: ButtonText;
 }
 
 /** What one theme measures, computed with the functions CI runs. */
@@ -41,9 +45,10 @@ export function useRoleVerdict(
   ramp: Ramp,
 ): RoleVerdict {
   return useMemo(() => {
+    const buttonText = buttonTextOf(declared);
     try {
       const theme = generateTheme(declared, bases, ramp);
-      const violations = validateTheme(theme);
+      const violations = validateTheme(theme, buttonText);
       return {
         theme,
         startingTheme:
@@ -53,6 +58,7 @@ export function useRoleVerdict(
           violations.flatMap(({ pair }) => (pair ? [pair.join(' × ')] : [])),
         ),
         violations: violations.length,
+        buttonText,
       };
     } catch {
       // A hole the earlier steps report in detail. The groups still render, because
@@ -63,6 +69,7 @@ export function useRoleVerdict(
         palette: {},
         failing: new Set(),
         violations: 0,
+        buttonText,
       };
     }
   }, [declared, starting, bases, ramp]);

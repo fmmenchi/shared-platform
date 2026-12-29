@@ -3,7 +3,7 @@ import { Heading } from '@fmmenchi/ui/heading';
 import { Stack } from '../../../shared/components/layout/stack';
 import { HandOver } from '../../../shared/components/hand-over/hand-over';
 import { AboutTheFiles } from './components/about-the-files';
-import { BackToShape } from './components/back-to-shape';
+import { BackToStyle } from './components/back-to-style';
 import { useBuiltTheme } from '../../../shared/state/use-built-theme';
 import { VerdictAlert } from '../../../shared/components/hand-over/verdict-alert';
 
@@ -28,7 +28,7 @@ export default function Review() {
       <VerdictAlert {...built} />
       <AboutTheFiles />
       <HandOver themes={built.themes}>
-        <BackToShape />
+        <BackToStyle />
       </HandOver>
     </Stack>
   );

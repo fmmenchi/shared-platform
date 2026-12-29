@@ -88,14 +88,21 @@ the same brand read as two.
    `destructive` is a fill too.
 2. **A fill may be the base itself**, not only a rung: the pale rungs are washes, and the closest one to
    that yellow is a beige.
-3. **The text on a fill is white where white is legible, the page's dark ink where it is not.**
+3. **The picked colour wins over the colour of its text.** White where white is legible, the page's dark
+   ink where it is not. White on a coral is 3.1:1, so `#ff5a5f` keeps its colour and gets dark text.
+   Where neither is legible the fill has to move, and white is tried first.
 4. **States move away from the text**: darker under white, lighter under dark, and darker again for a
    fill too close to white, lighter for one too close to black. The validator asks that hover and active are distinct and move the same way.
-5. **No floor is lowered**: 4.5:1 for text, 3:1 for marks and the focus ring, and APCA.
+5. **No floor is lowered unless the theme asks for it** (§10): 4.5:1 for text, 3:1 for marks and the focus ring, and |Lc| 45 in APCA. Both
+   formulas are asked because neither is enough: WCAG 2 is what the law and the checkers read, and it
+   overstates dark pairs, which APCA does not. The themes shipped here also meet |Lc| 60, the body-text
+   guideline, and a generated mark takes the closest rung that does.
 6. **Dark follows the same rule.** The fill is the colour picked for light, not the lighter base dark derives
    for its marks and links. It owes 3:1 to the card as well, because a navy on a dark page has no hue to
    be seen by: `#1e3a8a` is lightened until it does.
-7. **There is no fallback.** A theme without the marks is refused like any incomplete one.
+7. **A link takes the rung closest to the brand** among those that read on every surface, and its hover the
+   next one. It used to take the button's fixed rung, at 8:1, where a coral came out burgundy.
+8. **There is no fallback.** A theme without the marks is refused like any incomplete one.
 
 Measured on 360 colours, changing only `primary` and validating the whole light theme: none refused, and
 the fill is the picked colour below lightness 0.60 and above 0.65. In between, neither white nor dark text
@@ -115,6 +122,32 @@ double. `--radius` and the wizard ask it the same way.
 - **Pills stay pills, and a native checkbox stays the browser's.** They say what the control is.
 - **No free value**: four numbers can be set by hand in the file.
 
+### 9 · A theme names its fonts, and only the ones somebody chose
+
+`--font` and `--headingFont`, or two menus in the wizard, state `--fm-font-sans` and `--fm-font-heading`.
+
+- **A name, not a file.** The app loads the font. The installed stack stays behind it for when it has not.
+- **Nothing when nobody chose**, unlike the corners: an app often sets its own font at `:root`, and a theme
+  that restated the installed one would undo it.
+- **The page has to use it.** Components inherit the page's font, and only headings name the token. The
+  optional `baseline.css` sets it, and the generator says so. Measured on 296 stories: with it, all text follows.
+- **The wizard's menu lists fonts an app can install**: fifteen open-source families, each a Fontsource
+  package on npm. The preview reads the same files from jsDelivr, only once somebody opens the menu or
+  picks one. Any other name can still be typed.
+- **One name, checked as a name.** Whether the font exists is the app's to know.
+
+### 10 · Whether button text follows WCAG or APCA is the brand's choice
+
+By WCAG 2 white on a coral is 3.1:1 and refused; by APCA it reads better than dark text. Radix keeps white
+there and many brands ship it. So a theme may ask for it: `--buttonText=apca`, or _Prefer white_ in the wizard.
+
+- **WCAG is the default.** The other one is below AA, and the generator, the wizard and the file's own header say so.
+- **Only the text on the four actions**, at rest and in their states. Links, statuses, marks and surfaces keep every floor.
+- **White while APCA gives |Lc| 40**, Radix's threshold, and dark text below it: a yellow keeps dark text either way.
+- **The theme states it**, as `--fm-button-text: apca`, so the generator, `--from` and CI judge one file by one
+  rule. A theme that says nothing is held to WCAG.
+- **An accessibility checker will report it**, and it is right to: this is not a way to pass one.
+
 ## Alternatives considered
 
 - **A solver that searches for where each role points.** The role map is read from the reference: there
@@ -123,10 +156,12 @@ double. `--radius` and the wizard ask it the same way.
   owed 3:1 to the page.
 - **One mark for all three families.** The current page is `accent` and a pressed toggle `secondary`: it
   would repaint them in the reference theme.
+- **Darkening a coral until white passes** (§7). It reads better by APCA, and it is `#da3642`: not the
+  colour somebody picked.
 
 ## Consequences
 
-- Coral gets dark text: with white it is 3.1:1, a pair brands often ship and this contract refuses.
+- Coral gets dark text: with white it is 3.1:1, a pair brands often ship and this contract refuses unless asked (§10).
 - A light fill stands out from the page by hue and not by contrast. Its label and focus ring still do.
 - A yellow brand shows two yellows, a bright one on actions and a dark one on states. In dark a blue one
   shows two blues, the lighter on states.
@@ -138,5 +173,3 @@ double. `--radius` and the wizard ask it the same way.
 
 1. Whether the preview's `@fmmenchi/ui` is tied to the person's by a peer range.
 2. Where the standalone wizard lives, and whether it also offers the CSS for download.
-3. Whether a theme carries the font's name. Body text inherits the page's, so a line in the theme is not
-   enough.

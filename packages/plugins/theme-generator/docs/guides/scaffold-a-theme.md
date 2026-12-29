@@ -63,6 +63,37 @@ pnpm nx g @fmmenchi/nx-theme-generator:theme acme-dark --project=web --from=acme
 This is the way to use in a pipeline, where `--gui` has nobody to wait for. If the file was made
 against another version of the tokens, the command says so.
 
+### With your font
+
+```bash
+pnpm nx g @fmmenchi/nx-theme-generator:theme acme --project=web --primary="#635bff" --font="Inter"
+```
+
+The theme carries the **name** and keeps the system font behind it. Two things stay with your app: loading
+the font, and using it for the page. The second is one import, after the tokens:
+
+```css
+@import '@fmmenchi/tokens/styles/baseline.css';
+```
+
+or `font-family: var(--fm-font-sans)` on the `body`. Without it only headings change, because every other
+component takes the font of the page. `--headingFont` gives headings one of their own.
+
+For an open-source font, [Fontsource](https://fontsource.org/) publishes the files on npm under the same name:
+
+```bash
+npm install @fontsource/inter
+```
+
+```ts
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+```
+
+Take that package and not `@fontsource-variable/inter`, whose font is called "Inter Variable".
+
 ## Step 2: Apply it
 
 The first two ways write `apps/web/src/themes/acme.css` and `acme-dark.css`. Import them with your

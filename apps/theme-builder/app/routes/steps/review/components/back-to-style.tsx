@@ -3,11 +3,11 @@ import { Link } from 'react-router';
 
 import { useStepLink } from '../../../../shared/logic/url/use-step-link';
 
-export function BackToShape() {
+export function BackToStyle() {
   const stepLink = useStepLink();
   return (
-    <Button as={Link} to={stepLink('shape')} variant="secondary">
-      Back to the shape
+    <Button as={Link} to={stepLink('style')} variant="secondary">
+      Back to the style
     </Button>
   );
 }

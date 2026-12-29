@@ -1,6 +1,7 @@
 import {
   fitFills,
   PALETTE_FAMILIES,
+  withButtonText,
   type Bases,
   type Declarations,
   type Ramp,
@@ -9,6 +10,7 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
 import { darkBasesOf } from '../logic/theme/bases';
 import { useBases } from './bases-store';
+import { useButtonText } from './button-text-store';
 import { useDeclarations, type Scheme } from './declarations';
 import { useRamp } from './ramp-store';
 
@@ -58,6 +60,19 @@ export function darkColours(bases: Bases, darkBases: Bases): Bases {
   ) as Bases;
 }
 
+/**
+ * The design system's declarations with the chosen rule for button text stated in them,
+ * which is where the fitting, the verdicts and the exported file all read it.
+ */
+export function useRuledDeclarations(scheme: Scheme): Declarations {
+  const declared = useDeclarations(scheme);
+  const { buttonText } = useButtonText();
+  return useMemo(
+    () => withButtonText(declared, buttonText),
+    [declared, buttonText],
+  );
+}
+
 const FittedContext = createContext<Readonly<
   Record<Scheme, Declarations>
 > | null>(null);
@@ -71,8 +86,8 @@ export function FittedDeclarationsProvider({
 }: {
   readonly children: ReactNode;
 }) {
-  const declared = useDeclarations('light');
-  const declaredDark = useDeclarations('dark');
+  const declared = useRuledDeclarations('light');
+  const declaredDark = useRuledDeclarations('dark');
   const { bases, darkBases, reference } = useBases();
   const { ramps } = useRamp();
 

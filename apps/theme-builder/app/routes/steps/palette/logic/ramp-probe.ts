@@ -1,5 +1,6 @@
 import {
   generateTheme,
+  buttonTextOf,
   validateTheme,
   type Bases,
   type Declarations,
@@ -73,7 +74,10 @@ export function probeShape(
   let violations;
 
   try {
-    violations = validateTheme(generateTheme(declared, bases, ramp));
+    violations = validateTheme(
+      generateTheme(declared, bases, ramp),
+      buttonTextOf(declared),
+    );
   } catch (error) {
     return {
       ramp,

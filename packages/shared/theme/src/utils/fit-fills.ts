@@ -14,6 +14,7 @@ import {
   MARK_FAMILIES,
   PALETTE_FAMILIES,
 } from '../tokens.types.js';
+import { buttonTextOf } from './button-text.js';
 import {
   baseChannels,
   channelsOf,
@@ -21,6 +22,7 @@ import {
   writtenBase,
 } from './declare-theme.js';
 import { resolveCssVar } from './parse-css.js';
+import { adviseContrast } from './validate-contrast.js';
 import type { Bases, Ramp } from '../palette.js';
 import type { ColorRole, PaletteFamily } from '../tokens.types.js';
 import type { Declarations } from '../theme.types.js';
@@ -88,8 +90,28 @@ function* rungs(
 }
 
 /**
- * The picked colour as a button, then ever further from it: at each distance with the
- * white text and with dark, and its states moving away from that text (ADR-0033 §7).
+ * A link on each rung, nearest to the brand first, its hover one rung further from the
+ * page. A button's label sits on the brand and a link sits on the page, so the link is
+ * where a brand is read as text (ADR-0033 §7).
+ */
+function* links(nearest: Iterable<Candidate>, ramp: Ramp, dark: boolean) {
+  const rung = (step: number) => `var(--fm-palette-primary-${step})`;
+  for (const candidate of nearest) {
+    const at = ramp.findIndex(({ step }) => rung(step) === candidate[0]?.[1]);
+    const further = ramp[at + (dark ? -1 : 1)];
+    if (!further) continue;
+    yield [...candidate, ['link-hover', rung(further.step)]] as Candidate;
+  }
+}
+
+/**
+ * The picked colour as a button, then ever further from it, its states moving away from
+ * the text (ADR-0033 §7).
+ *
+ * THE PICKED COLOUR WINS OVER THE COLOUR OF ITS TEXT. White is tried first at each
+ * distance, so it is what a fill gets when it has to move anyway. A coral does not have
+ * to: it stays, with dark text, because white on it is 3.1:1. A theme that asks for APCA
+ * on its buttons gets white there (ADR-0033 §10).
  *
  * WRITTEN OFF THE THEME'S BASE, which in a dark theme is not the picked colour: that one
  * is made for a dark page, and the marks and the links are what need it.
@@ -215,38 +237,61 @@ export function fitFills(
   }
 
   const fitted = new Map(declared);
+  const buttonText = buttonTextOf(declared);
   const theme = toTheme(vars) as Record<string, string>;
-  const problems = (candidate: Record<string, string>) =>
-    validateTheme(candidate).map((violation) => violation.message);
+  const advice = (candidate: Record<string, string>) =>
+    adviseContrast(candidate).map(({ pair }) => pair.join());
 
-  const settle = (candidates: Iterable<Candidate>) => {
-    // Judged on what it ADDS, so a problem elsewhere does not veto every candidate.
-    const already = new Set(problems(theme));
+  const settle = (candidates: Iterable<Candidate>, comfortable = false) => {
+    // Judged on what it ADDS, so a problem elsewhere does not veto every candidate. One on
+    // a role it sets is never excused, even when it reads the same as the one before.
+    const already = new Set(
+      validateTheme(theme, buttonText).map(({ message }) => message),
+    );
+    const advised = new Set(advice(theme));
     for (const candidate of candidates) {
       const resolved = candidate.map(
         ([role, value]) => [role, resolveCssVar(value, vars)] as const,
       );
       const next = { ...theme, ...Object.fromEntries(resolved) };
-      if (!problems(next).every((message) => already.has(message))) continue;
+      const sets = new Set<string>(candidate.map(([role]) => role));
+      const legal = validateTheme(next, buttonText).every(
+        ({ message, role, pair }) =>
+          already.has(message) &&
+          !(pair ?? [role]).some((name) => name && sets.has(name)),
+      );
+      if (!legal) continue;
+      if (comfortable && !advice(next).every((pair) => advised.has(pair)))
+        continue;
 
       Object.assign(theme, next);
       for (const [role, value] of candidate) fitted.set(colorVar(role), value);
-      return;
+      return true;
     }
+    return false;
   };
 
   const nearest = (family: PaletteFamily, role: ColorRole) =>
     rungs(family, role, palette[family], ramp, bases[family]);
 
+  /** The closest rung that also meets the body-text guideline, or the closest legal one. */
+  const settleRung = (family: PaletteFamily, role: ColorRole) =>
+    settle(nearest(family, role), true) || settle(nearest(family, role));
+
   for (const family of MARK_FAMILIES) {
-    if (picked.includes(family)) settle(nearest(family, `${family}-mark`));
+    if (picked.includes(family)) settleRung(family, `${family}-mark`);
+  }
+  if (picked.includes('primary')) {
+    const dark = (toOklch(parse(theme['background'] as string))?.l ?? 1) < 0.5;
+    const candidates = () => links(nearest('primary', 'link'), ramp, dark);
+    if (!settle(candidates(), true)) settle(candidates());
   }
   for (const [family, role] of ACTIONS) {
     if (!picked.includes(family)) continue;
     settle(fills(family, role, colours[family], ramp, vars));
   }
   for (const [family, role] of STATUSES) {
-    if (picked.includes(family)) settle(nearest(family, role));
+    if (picked.includes(family)) settleRung(family, role);
   }
 
   return fitted;

@@ -2,7 +2,7 @@ import { completeTheme } from '@fmmenchi/theme';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { formatHex } from 'culori';
 import { MemoryRouter } from 'react-router';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import Simple from '../app/routes/simple/route';
 import { modeOf, useModeLink } from '../app/shared/logic/url/mode';
@@ -69,6 +69,8 @@ const discardButton = () =>
 
 describe('the simple page', () => {
   let stores: () => Stores;
+  afterEach(() => vi.restoreAllMocks());
+
   beforeEach(() => {
     stores = openPage();
   });
@@ -94,6 +96,24 @@ describe('the simple page', () => {
     expect(cells).toEqual(['#ff5a5f', rendered('light'), rendered('dark')]);
   });
 
+  it('puts white on a coral when asked, and does not call it accessible', () => {
+    pick('primary', '#ff5a5f');
+    fireEvent.click(screen.getByRole('radio', { name: 'Prefer white' }));
+
+    const { themes } = stores().built;
+    for (const scheme of ['light', 'dark'] as const) {
+      const { declarations } = themes?.[scheme] as {
+        declarations: Record<string, string>;
+      };
+      expect(declarations['--fm-button-text']).toBe('apca');
+    }
+    expect(screen.queryByText('Both themes pass.')).toBeNull();
+    expect(screen.getByText(/button text follows APCA/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Accessible' }));
+    expect(screen.getByText('Both themes pass.')).toBeTruthy();
+  });
+
   it('hands over the corners somebody chose, the same in both themes', () => {
     const corner = (scheme: 'light' | 'dark') =>
       stores().built.themes?.[scheme].declarations['--fm-radius-md'];
@@ -103,6 +123,64 @@ describe('the simple page', () => {
 
     expect([corner('light'), corner('dark')]).toEqual(['0.75rem', '0.75rem']);
     expect(discardButton()).toBeNull();
+  });
+
+  it('hands over the fonts by name, and says nothing of one left alone', () => {
+    const font = (scheme: 'light' | 'dark', which: string) =>
+      stores().built.themes?.[scheme].declarations[`--fm-font-${which}`];
+    expect(font('light', 'sans')).toBeUndefined();
+
+    fireEvent.change(screen.getByLabelText('Text font'), {
+      target: { value: 'Inter' },
+    });
+
+    for (const scheme of ['light', 'dark'] as const) {
+      expect(font(scheme, 'sans')).toMatch(/^'Inter', ui-sans-serif/);
+      expect(font(scheme, 'heading')).toBe('var(--fm-font-sans)');
+    }
+  });
+
+  it('says what the app has to install for a font from the list', () => {
+    expect(screen.queryByText(/npm install/)).toBeNull();
+
+    fireEvent.change(screen.getByLabelText('Text font'), {
+      target: { value: 'Inter' },
+    });
+
+    expect(screen.getByText(/npm install @fontsource\/inter/)).toBeTruthy();
+  });
+
+  it('goes back to the system font from the list', () => {
+    // jsdom lays nothing out, and the list closes on a field that takes no room.
+    vi.spyOn(Element.prototype, 'getClientRects').mockReturnValue([
+      {},
+    ] as unknown as DOMRectList);
+    const field = screen.getByLabelText<HTMLInputElement>('Text font');
+    const choose = (name: string) => {
+      fireEvent.click(field);
+      // By its text: jsdom shows no popover, so its rows have no accessible name.
+      fireEvent.mouseDown(
+        screen.getByText(name, { selector: '[role=option] *' }),
+      );
+    };
+
+    choose('Inter');
+    expect(field.value).toBe('Inter');
+
+    choose('System font');
+    expect(field.value).toBe('System font');
+    expect(screen.queryByText(/npm install/)).toBeNull();
+  });
+
+  it('hands over nothing while a font is not one name', () => {
+    fireEvent.change(screen.getByLabelText('Heading font'), {
+      target: { value: 'Inter, Arial' },
+    });
+
+    expect(
+      screen.getByText('Write one font name, such as Inter.'),
+    ).toBeTruthy();
+    expect(stores().built.themes).toBeNull();
   });
 
   it('names what the expert mode changed, and discards only that', () => {

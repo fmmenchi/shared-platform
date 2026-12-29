@@ -3,12 +3,14 @@ import { useMemo, type ReactNode } from 'react';
 
 import { basesOf } from '../logic/theme/bases';
 import { BasesProvider } from './bases-store';
+import { ButtonTextProvider } from './button-text-store';
 import {
   DeclarationsProvider,
   hydrateDeclarations,
   type SerializedDeclarations,
 } from './declarations';
 import { FittedDeclarationsProvider } from './fitted-declarations';
+import { FontsProvider } from './fonts-store';
 import { RadiusProvider } from './radius-store';
 import { RampProvider } from './ramp-store';
 import { RoleOverridesProvider } from './role-overrides';
@@ -46,11 +48,15 @@ export function WizardStores({
     <DeclarationsProvider declarations={declarations}>
       <BasesProvider reference={bases}>
         <RampProvider reference={ramps}>
-          <FittedDeclarationsProvider>
-            <RadiusProvider>
-              <RoleOverridesProvider>{children}</RoleOverridesProvider>
-            </RadiusProvider>
-          </FittedDeclarationsProvider>
+          <ButtonTextProvider>
+            <FittedDeclarationsProvider>
+              <RadiusProvider>
+                <FontsProvider>
+                  <RoleOverridesProvider>{children}</RoleOverridesProvider>
+                </FontsProvider>
+              </RadiusProvider>
+            </FittedDeclarationsProvider>
+          </ButtonTextProvider>
         </RampProvider>
       </BasesProvider>
     </DeclarationsProvider>

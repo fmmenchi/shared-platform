@@ -2,13 +2,11 @@ import type { Declarations, Ramp } from '@fmmenchi/theme';
 import { useCallback } from 'react';
 
 import { useBases } from '../../../../shared/state/bases-store';
-import {
-  useDeclarations,
-  type Scheme,
-} from '../../../../shared/state/declarations';
+import type { Scheme } from '../../../../shared/state/declarations';
 import {
   darkColours,
   fitToBrand,
+  useRuledDeclarations,
 } from '../../../../shared/state/fitted-declarations';
 import {
   repoint,
@@ -25,7 +23,7 @@ import {
 export function useDeclarationsUnder(
   scheme: Scheme,
 ): (ramp: Ramp) => Declarations {
-  const declared = useDeclarations(scheme);
+  const declared = useRuledDeclarations(scheme);
   const { bases, darkBases, reference } = useBases();
   const { overrides } = useRoleOverrides(scheme);
 

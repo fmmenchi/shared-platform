@@ -1,4 +1,4 @@
-import type { Radius } from '@fmmenchi/theme';
+import type { ButtonText, Radius } from '@fmmenchi/theme';
 
 export interface ThemeGeneratorSchema {
   /** Theme name — becomes the `data-theme` attribute value. */
@@ -15,6 +15,12 @@ export interface ThemeGeneratorSchema {
   info?: string;
   /** How round the corners are, scaled from the installed tokens. `medium` keeps them. */
   radius?: Radius;
+  /** What decides the text on buttons. `wcag`, the default, or `apca`, which is below AA. */
+  buttonText?: ButtonText;
+  /** The font for text, by name. The app loads the file. */
+  font?: string;
+  /** The font for headings, when it is not the text's. */
+  headingFont?: string;
   /** Open the wizard on the installed tokens, and wait for its theme. */
   gui?: boolean;
   /** A theme file to install. Its `declarations` are written as they are. */

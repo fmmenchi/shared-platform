@@ -1,3 +1,5 @@
+import { BUTTON_TEXT_VAR, buttonTextOf } from './button-text.js';
+
 /**
  * What a theme file is made of. The VALUES ARRIVE AS DATA and none of them live
  * here, which is the rule this package states about itself: "the moment something
@@ -55,6 +57,12 @@ export interface ThemeArtefact {
  * that and must not claim it. Each of those three is optional and each takes its
  * sentence with it.
  */
+/** The header must not claim WCAG for a theme that says its buttons follow APCA. */
+const exception = (roles: ThemeArtefact['roles']) =>
+  buttonTextOf(new Map(roles)) === 'apca'
+    ? `\n *\n * THE TEXT ON BUTTONS FOLLOWS APCA, as ${BUTTON_TEXT_VAR} says, and may be below\n * WCAG AA. Every other pair keeps it.`
+    : '';
+
 export function emitTheme(theme: ThemeArtefact): string {
   const { name, roles, scheme, generatedBy, tokensVersion, validateWith } =
     theme;
@@ -76,7 +84,7 @@ export function emitTheme(theme: ThemeArtefact): string {
  * \`${name}\` theme for @fmmenchi/ui${attribution}
  *
  * A theme is a COMPLETE assignment of every color role: edit the values,
- * never remove a role. ${checked} Apply with \`<html data-theme="${name}">\`.
+ * never remove a role. ${checked} Apply with \`<html data-theme="${name}">\`.${exception(roles)}
  */
 [data-theme='${name}'] {
   /* The parts the BROWSER paints — a select's popup, a native checkbox — take

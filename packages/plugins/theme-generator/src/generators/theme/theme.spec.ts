@@ -181,6 +181,61 @@ describe('theme generator — a few colours', () => {
     expect(corners('acme-dark')).toEqual(corners('acme'));
   });
 
+  it('puts white on a coral only when asked, and says so in the theme', async () => {
+    const coral = { ...simple, primary: '#ff5a5f' };
+    const ink = (name: string) =>
+      /--fm-color-primary-foreground:\s*([^;]+);/.exec(read(name))?.[1];
+
+    await themeGenerator(tree, coral);
+    const accessible = ink('acme');
+    expect(read('acme')).not.toContain('--fm-button-text');
+
+    await themeGenerator(tree, { ...coral, buttonText: 'apca' });
+    for (const name of ['acme', 'acme-dark']) {
+      expect(read(name)).toContain('--fm-button-text: apca;');
+    }
+    expect(ink('acme')).toBe('var(--fm-palette-neutral-0)');
+    expect(ink('acme')).not.toBe(accessible);
+  });
+
+  it('names the fonts asked for in both themes, and none otherwise', async () => {
+    await themeGenerator(tree, { ...simple, primary: '#635bff' });
+    expect(read('acme')).not.toContain('--fm-font-');
+
+    await themeGenerator(tree, {
+      ...simple,
+      primary: '#635bff',
+      font: 'Inter',
+      headingFont: 'Playfair Display',
+    });
+    for (const name of ['acme', 'acme-dark']) {
+      expect(read(name)).toMatch(/--fm-font-sans:\s*'Inter', ui-sans-serif/);
+      expect(read(name)).toMatch(
+        /--fm-font-heading:\s*'Playfair Display', var\(--fm-font-sans\);/,
+      );
+    }
+  });
+
+  it('REFUSES a font that is not one name, and writes nothing', async () => {
+    await expect(
+      themeGenerator(tree, {
+        ...simple,
+        primary: '#635bff',
+        font: 'Inter; } body {',
+      }),
+    ).rejects.toThrow('Not a font name');
+    expect(tree.exists('apps/web/src/themes/acme.css')).toBe(false);
+  });
+
+  it.each(['font', 'headingFont'])(
+    'REFUSES --%s beside --from, which carries its own',
+    async (option) => {
+      await expect(
+        themeGenerator(tree, { ...simple, [option]: 'Inter', from: 'a.json' }),
+      ).rejects.toThrow(`cannot be combined with --${option}`);
+    },
+  );
+
   it('REFUSES corners beside --from and --gui, which carry their own', async () => {
     for (const other of [{ from: 'a.json' }, { gui: true }]) {
       await expect(
