@@ -1,3 +1,21 @@
+## 0.0.47 (2026-12-29)
+
+### 🚀 Features
+
+- **theme:** write links on the rung closest to the brand ([a625a4a2](https://github.com/fmmenchi/shared-platform/commit/a625a4a2))
+
+### 🩹 Fixes
+
+- **tokens:** lift the dark theme's weak text to the body-text guideline ([81e4dd5a](https://github.com/fmmenchi/shared-platform/commit/81e4dd5a))
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/theme to 0.0.12
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.46 (2026-12-28)
 
 ### 🚀 Features

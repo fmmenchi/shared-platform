@@ -1,3 +1,10 @@
+## 0.7.28 (2026-12-29)
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/tokens to 0.0.47
+- Updated @fmmenchi/theme to 0.0.12
+
 ## 0.7.27 (2026-12-28)
 
 ### 🚀 Features

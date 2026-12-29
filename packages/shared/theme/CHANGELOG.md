@@ -1,3 +1,19 @@
+## 0.0.12 (2026-12-29)
+
+### 🚀 Features
+
+- **theme-builder:** let a brand prefer white text on its buttons ([50e11781](https://github.com/fmmenchi/shared-platform/commit/50e11781))
+- **theme:** write links on the rung closest to the brand ([a625a4a2](https://github.com/fmmenchi/shared-platform/commit/a625a4a2))
+- **theme-builder:** let a theme name its fonts ([ad0deb8f](https://github.com/fmmenchi/shared-platform/commit/ad0deb8f))
+
+### 🩹 Fixes
+
+- **theme:** lift generated marks and links to the body-text guideline ([c3a3eeb2](https://github.com/fmmenchi/shared-platform/commit/c3a3eeb2))
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.11 (2026-12-28)
 
 ### 🚀 Features

@@ -1,3 +1,20 @@
+## 0.0.31 (2026-12-29)
+
+### 🚀 Features
+
+- **theme-builder:** let a brand prefer white text on its buttons ([50e11781](https://github.com/fmmenchi/shared-platform/commit/50e11781))
+- **theme-builder:** pick the fonts from a menu ([1306f6cd](https://github.com/fmmenchi/shared-platform/commit/1306f6cd))
+- **theme-builder:** let a theme name its fonts ([ad0deb8f](https://github.com/fmmenchi/shared-platform/commit/ad0deb8f))
+
+### 🧱 Updated Dependencies
+
+- Updated @fmmenchi/tokens to 0.0.47
+- Updated @fmmenchi/theme to 0.0.12
+
+### ❤️ Thank You
+
+- fmmenchi @fmmenchi
+
 ## 0.0.30 (2026-12-28)
 
 ### 🚀 Features
